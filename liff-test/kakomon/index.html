@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>これまでの過去問｜耳で覚える宅建2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* /kakomon（過去問まとめ）。見た目と過去問を解く部分は、回のページ（templates/ep-index.html・ep-line-full.js）と同じ。
+   ライム（--lime）は「正解・済み」の状態だけ。不正解はグレーの×。 */
+:root{
+  --sky:#17C5E8; --ink:#0A6477; --soft:#E3F8FC; --bg:#F4FAFC; --text:#141B21; --sub:#6B6B76; --line:#DCEEF3;
+  --gray-bg:#F1F3F4; --gray-ink:#6B6B76;
+  --sheet:#8E3B3B;
+  --lime:#D6F034; --lime-soft:#F4FBD2; --lime-dark:#4F6300;
+  --font:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --shadow:0 2px 8px rgba(20,27,33,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+html,body{background:var(--bg)}
+body{font-family:var(--font);word-break:auto-phrase;overflow-wrap:anywhere;color:var(--text);line-height:1.5;font-size:16px;overflow-x:hidden}
+@media (max-width:520px){html{scrollbar-width:none}html::-webkit-scrollbar{display:none}}
+.page{max-width:430px;margin:0 auto;background:var(--bg);padding:18px 16px 36px}
+.page>*+*{margin-top:12px}
+
+.sec-h{font-size:24px;font-weight:900;color:var(--ink);line-height:1.3;display:flex;align-items:center;gap:10px}
+.sec-h::before{content:"";flex:none;width:6px;height:24px;border-radius:3px;background:var(--sky)}
+.lead{font-size:16px;line-height:1.7}
+.sum{font-size:16px;font-weight:700;line-height:1.6;color:var(--ink)}
+.gate{background:#fff;border:1.5px solid var(--sky);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.7}
+.gate a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 0;margin:-10px 0}
+
+/* 絞り込み */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font:inherit;font-size:17px;font-weight:700;line-height:1.2;color:var(--ink);background:#fff;border:1px solid var(--sky);border-radius:999px;min-width:76px;padding:10px 22px;cursor:pointer;min-height:48px}
+.pill:hover:not(:disabled){background:var(--soft)}
+.pill:disabled{cursor:default;color:var(--sub);border-color:var(--line);background:#fafafa}
+.pill.chosen:disabled{color:var(--ink);border-color:var(--sky);background:var(--soft)}
+.pill.ghost{font-size:15px;min-width:0;padding:8px 18px;min-height:44px}
+.pill:focus-visible,.kh:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.filters .pill{font-size:15px;min-width:0;padding:8px 14px;min-height:44px}
+.filters .pill[aria-pressed="true"]{background:var(--soft);border-color:var(--sky);color:var(--ink)}
+.empty{font-size:15px;line-height:1.7;color:var(--sub)}
+
+/* 分野の見出し（小さな印だけ分野の色。ロードマップと同じ） */
+.p1{--pc:#17C5E8}.p2{--pc:#9B8CE8}.p3{--pc:#4CC9A4}.p4{--pc:#F5A54A}.p5{--pc:#F2788F}
+.ph{display:flex;align-items:center;gap:8px;margin:20px 0 8px;font-size:17px;font-weight:900;line-height:1.4;color:var(--text)}
+.ph i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--pc)}
+.rows{list-style:none;display:flex;flex-direction:column;gap:8px}
+.row{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);scroll-margin-top:12px}
+.kh{appearance:none;-webkit-appearance:none;width:100%;display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--text);background:none;border:0;padding:12px 12px;min-height:56px;cursor:pointer}
+div.kh{cursor:default}
+.km{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kt{font-size:16px;font-weight:700;line-height:1.5}
+.ks{font-size:13px;line-height:1.4;color:#4F5963}
+.chv{flex:none;width:9px;height:9px;border-top:2px solid var(--ink);border-right:2px solid var(--ink);transform:rotate(135deg);margin:0 4px 3px 0;transition:transform .15s}
+.row.open .chv{transform:rotate(-45deg);margin-bottom:-3px}
+/* 状態の印：正解＝ライムの丸にチェック／不正解＝グレーの×／まだ＝枠だけの丸 */
+.st{flex:none;position:relative;width:28px;height:28px;border-radius:50%;display:block}
+.st0{border:2px solid #B9C4C9;background:#fff}
+.st1{background:var(--lime)}
+.st1::after{content:"";position:absolute;left:10px;top:5px;width:7px;height:13px;border:solid var(--lime-dark);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.st2{background:#E3E6E8}
+.st2::before,.st2::after{content:"";position:absolute;left:7px;top:12.5px;width:14px;height:3px;border-radius:2px;background:var(--gray-ink)}
+.st2::before{transform:rotate(45deg)}
+.st2::after{transform:rotate(-45deg)}
+.kb{padding:0 12px 14px}
+.zlink{display:inline-block;margin-top:6px;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+.other{margin-top:8px}
+.foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;line-height:1.8;color:var(--text)}
+.foot a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 0;margin:-10px 0}
+
+/* ===== 過去問1選（回のページと同じ） ===== */
+.qcard{margin:0}
+.kk-src{display:block;margin:0 0 6px;font-size:13px;font-weight:400;color:#4F5963;line-height:1.6}
+.kk-stem{margin:0 0 10px;font-size:16px;line-height:1.8}
+.kk-item{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;font-size:16px;line-height:1.75}
+.kk-mark{flex:none;min-width:1.4em;font-weight:700;color:var(--ink)}
+.kk-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.kk-btns.wide{grid-template-columns:repeat(2,1fr)}
+.kk-btns .pill{min-width:0;padding:10px 6px;text-align:center}
+.kk-lines{list-style:none;margin:8px 0 0;padding:0;font-size:15px;line-height:1.75}
+.kk-lines li{display:flex;gap:8px;align-items:flex-start;margin:0 0 6px}
+.qres{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.8}
+.qres p{margin:0}
+.qres .verdict{font-weight:900;font-size:17px}
+.qres .answer{font-weight:700}
+.qres.ok{background:var(--lime-soft);border:1px solid var(--lime);color:var(--text)}
+.qres.ok .verdict{color:var(--lime-dark)}
+.qres.ng{background:#f4f4f6;border:1px solid #e4e4e8;color:var(--text)}
+.qres.ng .verdict{color:var(--sub)}
+.qres .kk-tail{margin-top:6px;font-size:14px;font-weight:700}
+.qres .kk-onair-l{margin-top:10px;font-size:14px;font-weight:700;color:var(--sub)}
+.qres .kk-onair{font-size:15px;line-height:1.75}
+.kk-again{margin-top:10px}
+/* 過去問の朱入れ（答えたあと。色は赤シートと同じ --sheet。字は足さず、本文の字は DOM に残す）。もとは build-ep.mjs の shuireVals（SHUIRE_STYLE='after'） */
+.kk-item .sh-mk{text-decoration:underline;text-decoration-color:var(--sheet);text-decoration-thickness:2px;text-underline-offset:4px}
+.kk-item del{text-decoration:line-through;text-decoration-color:var(--sheet);text-decoration-thickness:2px}
+.kk-item ins{text-decoration:none;color:var(--sheet);font-weight:700;font-size:12px;margin-left:3px}
+.kk-no{position:relative;display:inline-block;z-index:0}
+.kk-jg{position:absolute;left:50%;top:50%;width:1.9em;height:1.9em;box-sizing:border-box;transform:translate(-50%,-50%);pointer-events:none}
+.kk-jg-o{border:2.5px solid var(--sheet);border-radius:50%}
+.kk-jg-x{width:2em;height:2em;z-index:-1}
+.kk-jg-x::before,.kk-jg-x::after{content:"";position:absolute;left:0;top:50%;width:100%;height:2.5px;margin-top:-1.25px;border-radius:2px;background:var(--sheet)}
+.kk-jg-x::before{transform:rotate(45deg)}
+.kk-jg-x::after{transform:rotate(-45deg)}
+.kk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (min-width:820px){
+  html,body{background:#E6F0F3}
+  body{font-size:17px}
+  .page{max-width:680px;margin:28px auto 40px;padding:22px 32px 32px;border-radius:20px;box-shadow:0 2px 18px rgba(20,27,33,.06)}
+  .kk-stem{font-size:17px}
+}
+</style>
+</head>
+<body>
+<main class="page" id="app">
+  <h1 class="sec-h">これまでの過去問</h1>
+  <p class="lead">図解と3問で出た過去問を、まとめて解き直せます。</p>
+  <p class="gate" id="gate" hidden>第2回からは、LINEかメールの登録（無料）で解けます。<br><a href="/account.html" data-umami-event="kakomon-login">登録済の方はこちら</a></p>
+  <p class="sum" id="sum" aria-live="polite"></p>
+  <div class="filters" id="filters" role="group" aria-label="絞り込み">
+    <button type="button" class="pill ghost" data-f="all" aria-pressed="true">すべて</button>
+    <button type="button" class="pill ghost" data-f="ng" aria-pressed="false">不正解</button>
+    <button type="button" class="pill ghost" data-f="none" aria-pressed="false">未解答</button>
+  </div>
+  <div id="list"></div>
+  <p class="foot">全41回の放送にあわせて、1問ずつ増えていきます。<br><a href="/roadmap">ロードマップを見る</a></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var DATA = {"eps":[{"n":1,"d":20270104,"label":"宅建業と免許","part":1,"kk":{"year":"令和5年","no":29,"revised":true,"stem":"宅地建物取引業の免許（以下この問において「免許」という。）に関する次の記述のうち、宅地建物取引業法の規定によれば、正しいものはどれか。","items":[{"m":"1","t":"宅地建物取引業者Ａ社の使用人であって、Ａ社の宅地建物取引業を行う支店の代表者であるものが、道路交通法の規定に違反したことにより拘禁刑に処せられたとしても、Ａ社の免許は取り消されることはない。","ok":false,"r":[{"mark":"拘禁刑"},{"del":"取り消されることはない","to":"取り消される"}]},{"m":"2","t":"宅地建物取引業者Ｂ社の取締役が、所得税法の規定に違反したことにより罰金の刑に処せられたとしても、Ｂ社の免許は取り消されることはない。","ok":true,"r":[{"mark":"所得税法"}]},{"m":"3","t":"宅地建物取引業者である個人Ｃが、宅地建物取引業法の規定に違反したことにより罰金の刑に処せられたとしても、Ｃの免許は取り消されることはない。","ok":false,"r":[{"mark":"宅地建物取引業法"},{"del":"取り消されることはない","to":"取り消される"}]},{"m":"4","t":"宅地建物取引業者Ｄ社の非常勤の取締役が、刑法第222条（脅迫）の罪を犯したことにより罰金の刑に処せられたとしても、Ｄ社の免許は取り消されることはない。","ok":false,"r":[{"mark":"非常勤"},{"del":"取り消されることはない","to":"取り消される"}]}],"buttons":["1","2","3","4"],"answer":2,"lines":[{"m":"1","t":"誤り。拘禁刑以上は罪の種類を問わず欠格で、使用人が該当すれば免許取消し（法5条1項5号、66条1項3号）。"},{"m":"2","t":"正しい。所得税法違反は、罰金で欠格になる罪（業法・暴対法・刑法の一部・暴力行為等処罰法）に入らない（法5条1項6号）。"},{"m":"3","t":"誤り。宅建業法違反の罰金は欠格で、個人が該当すれば取消し（法5条1項6号、66条1項1号）。"},{"m":"4","t":"誤り。脅迫（刑法222条）の罰金は欠格で、役員は常勤・非常勤を問わない（法5条1項6号・12号、66条1項3号）。"}],"onair":"第1回の後半「免許の基準」で解ける（拘禁刑以上は罪の種類を問わない、罰金で欠格になる罪、役員は常勤・非常勤を問わない）。"}},{"n":2,"d":20270112,"label":"営業保証金と保証協会","part":1,"kk":{"year":"令和8年","no":30,"revised":false,"stem":"宅地建物取引業法の規定に基づく営業保証金に関する次の記述のうち、誤っているものはどれか。","items":[{"m":"1","t":"国土交通大臣又は都道府県知事は、免許をした日から3か月以内に宅地建物取引業者が営業保証金を供託した旨の届出を行わない場合には催告をしなければならず、当該催告が到達した日から1か月以内に届出がされなければ免許を取り消すことができる。","ok":true,"r":[{"mark":"催告をしなければならず"}]},{"m":"2","t":"宅地建物取引業者は、本店の移転によるその最寄りの供託所の変更に伴い新たに営業保証金を供託した場合において、従前の営業保証金を取り戻すときは、営業保証金の還付を請求する権利を有する者に対し、6か月以上の期間を定めて申し出るべき旨の公告をしなければならない。","ok":false,"r":[{"mark":"新たに営業保証金を供託した場合"},{"del":"公告をしなければならない","to":"公告をしなくてよい"}]},{"m":"3","t":"宅地建物取引業者は、本店を移転し最寄りの供託所が変更した場合において、金銭のみをもって営業保証金を供託しているときは、遅滞なく、費用を予納して、従前の本店の最寄りの供託所に対し、営業保証金の保管替えを請求しなければならない。","ok":true,"r":[{"mark":"金銭のみ"}]},{"m":"4","t":"新たに事務所を2か所増設するための営業保証金の供託を国債証券と地方債証券で充てる場合、地方債証券の額面が600万円のときは、国債証券の額面は460万円のものが必要となる。","ok":true,"r":[{"mark":"460万円"}]}],"buttons":["1","2","3","4"],"answer":2,"lines":[{"m":"1","t":"正しい。免許をした日から3か月以内に届出がなければ催告をしなければならず、到達から1か月以内に届出がなければ免許を取り消すことができる（法25条6項・7項）。"},{"m":"2","t":"誤り。本店の移転で新たに供託した場合、移転前の供託所の営業保証金の取戻しに公告は要らない（法29条1項、30条2項）。"},{"m":"3","t":"正しい。金銭のみで供託しているときは、遅滞なく、費用を予納して、従前の供託所に保管替えを請求する（法29条1項）。"},{"m":"4","t":"正しい。事務所1か所につき500万円で2か所なら1,000万円（法26条1項、施行令2条の4）。地方債証券は額面の100分の90で600万円が540万円、残る460万円を額面どおりの国債証券で充てる（施行規則15条1項1号・2号）。"}],"onair":"第2回の前半で解ける（3か月・1か月の催告と取消し／二重供託したときの移転前の供託所の分は公告が要らない／保管替えは金銭のみ／支店1つにつき500万円・国債は額面の100%・地方債は90%）。"}},{"n":3,"d":20270118,"label":"登録と登録の移転","part":1,"kk":{"year":"令和4年","no":33,"revised":false,"stem":"宅地建物取引士に関する次の記述のうち、宅地建物取引業法の規定によれば、正しいものはいくつあるか。","items":[{"m":"ア","t":"宅地建物取引士資格試験は未成年者でも受験することができるが、宅地建物取引士の登録は成年に達するまでいかなる場合にも受けることができない。","ok":false,"r":[{"mark":"いかなる場合にも"}]},{"m":"イ","t":"甲県知事登録の宅地建物取引士が、宅地建物取引業者（乙県知事免許）の専任の宅地建物取引士に就任するためには、宅地建物取引士の登録を乙県に移転しなければならない。","ok":false,"r":[{"del":"移転しなければならない","to":"移転を申請することができる"}]},{"m":"ウ","t":"丙県知事登録の宅地建物取引士が、事務の禁止の処分を受けた場合、丁県に所在する宅地建物取引業者の事務所の業務に従事しようとするときでも、その禁止の期間が満了するまで、宅地建物取引士の登録の移転を丁県知事に申請することができない。","ok":true,"r":[{"mark":"その禁止の期間が満了するまで"}]},{"m":"エ","t":"戊県知事登録の宅地建物取引士が、己県へ登録の移転の申請とともに宅地建物取引士証の交付を申請した場合、己県知事が宅地建物取引士証を交付するときは、戊県で交付された宅地建物取引士証の有効期間が経過するまでの期間を有効期間とする宅地建物取引士証を交付しなければならない。","ok":true,"r":[{"mark":"有効期間が経過するまでの期間"}]}],"buttons":["1 一つ","2 二つ","3 三つ","4 四つ"],"answer":2,"lines":[{"m":"ア","t":"誤り。登録を受けられないのは、営業に関し成年者と同一の行為能力を有しない未成年者だけ（法18条1項1号）。"},{"m":"イ","t":"誤り。登録の移転は「申請することができる」で任意（法19条の2）。"},{"m":"ウ","t":"正しい。事務禁止の期間が満了していないときは移転を申請できない（法19条の2ただし書）。"},{"m":"エ","t":"正しい。移転後の知事は、従前の宅建士証の有効期間が経過するまでの期間を有効期間とする証を交付する（法22条の2第5項）。"}],"onair":"肢ア・イ・ウは第3回（図5の未成年者・図6の任意と事務禁止中）で解ける。肢エ（移転と同時に交付される宅建士証の有効期間）は第4回で扱う","tail":"正しいものは ウ・エ の二つ。"}},{"n":4,"d":20270125,"label":"宅建士証と変更の登録","part":1,"kk":{"year":"令和4年","no":29,"revised":true,"stem":"宅地建物取引士に関する次の記述のうち、宅地建物取引業法の規定によれば、誤っているものはどれか。","items":[{"m":"1","t":"宅地建物取引士は、拘禁刑以上の刑に処せられた場合、刑に処せられた日から30日以内に、その旨を宅地建物取引士の登録を受けた都道府県知事に届け出なければならない。","ok":true,"r":[{"mark":"30日以内"}]},{"m":"2","t":"宅地建物取引士は、業務に関して事務禁止の処分を受けた場合、速やかに、宅地建物取引士証をその交付を受けた都道府県知事に提出しなければならず、これを怠った場合には罰則の適用を受けることがある。","ok":true,"r":[{"mark":"提出しなければならず"}]},{"m":"3","t":"宅地建物取引士は、有効期間の満了日が到来する宅地建物取引士証を更新する場合、国土交通大臣が指定する講習を受講しなければならず、また、当該宅地建物取引士証の有効期間は5年である。","ok":false,"r":[{"del":"国土交通大臣","to":"登録をしている都道府県知事"}]},{"m":"4","t":"宅地建物取引士は、宅地建物取引士の信用を害するような行為をしてはならず、信用を害するような行為には、宅地建物取引士の職務に必ずしも直接関係しない行為や私的な行為も含まれる。","ok":true,"r":[{"mark":"私的な行為"}]}],"buttons":["1","2","3","4"],"answer":3,"lines":[{"m":"1","t":"正しい。欠格事由に当たるに至ったら本人が30日以内に届出（法21条2号、18条1項6号）。"},{"m":"2","t":"正しい。事務禁止は返納ではなく提出で、違反は10万円以下の過料（法22条の2第7項、86条）。"},{"m":"3","t":"誤り。更新の講習は登録をしている都道府県知事が指定するもの（法22条の3第2項、22条の2第2項）。有効期間5年は正しい（法22条の2第3項）。"},{"m":"4","t":"正しい。信用失墜行為の禁止（法15条の2）。私的な行為も含むのは運用上の解釈（条文外）。"}],"onair":"第3回と第4回で解ける（肢1は第3回、肢2・3・4は第4回）"}},{"n":5,"d":20270201,"label":"媒介契約と広告のルール","part":1,"kk":{"year":"令和4年","no":42,"revised":false,"stem":"宅地建物取引業者Ａが、ＢからＢ所有の宅地の売却を依頼され、Ｂと専属専任媒介契約（以下この問において「本件媒介契約」という。）を締結した場合に関する次の記述のうち、宅地建物取引業法の規定によれば、正しいものはどれか。","items":[{"m":"1","t":"ＡはＢに対して、契約の相手方を探索するために行った措置など本件媒介契約に係る業務の処理状況を2週間に1回以上報告しなければならない。","ok":false,"r":[{"del":"2週間に1回以上","to":"1週間に1回以上"}]},{"m":"2","t":"ＡがＢに対し当該宅地の価額又は評価額について意見を述べるときは、その根拠を明らかにしなければならないが、根拠の明示は口頭でも書面を用いてもどちらでもよい。","ok":true,"r":[{"mark":"どちらでもよい"}]},{"m":"3","t":"本件媒介契約の有効期間について、あらかじめＢからの書面による申出があるときは、3か月を超える期間を定めることができる。","ok":false,"r":[{"del":"定めることができる","to":"定められない"}]},{"m":"4","t":"Ａは所定の事項を指定流通機構に登録した場合、Ｂから引渡しの依頼がなければ、その登録を証する書面をＢに引き渡さなくてもよい。","ok":false,"r":[{"del":"依頼がなければ","to":"依頼がなくても"},{"del":"引き渡さなくてもよい","to":"引き渡さなければならない"}]}],"buttons":["1","2","3","4"],"answer":2,"lines":[{"m":"1","t":"誤り。専属専任は1週間に1回以上で、2週間は専任（法34条の2第9項）。"},{"m":"2","t":"正しい。根拠を明らかにする義務はあるが、方法の定めはない（法34条の2第2項）。"},{"m":"3","t":"誤り。専任・専属専任の有効期間は3か月が上限で、書面の申出があっても超えられない（法34条の2第3項・10項）。"},{"m":"4","t":"誤り。登録をしたら、登録を証する書面を遅滞なく引き渡す。依頼は要らない（法34条の2第6項）。"}],"onair":"第5回の前半で4肢とも解ける（専属専任は1週間に1回・根拠は口頭でも書面でも・有効期間は3か月まで・登録証は遅滞なく引き渡す）"}},{"n":6,"d":20270208,"label":"35条書面と重要事項説明","part":1,"kk":{"year":"令和4年","no":34,"revised":true,"stem":"宅地建物取引業者が建物の売買の媒介の際に行う宅地建物取引業法第35条に規定する重要事項の説明に関する次の記述のうち、誤っているものはどれか。なお、説明の相手方は宅地建物取引業者ではないものとする。","items":[{"m":"1","t":"当該建物が既存の建物であるときは、宅地建物取引業法第34条の2第1項第4号に規定する建物状況調査を過去1年以内に実施しているかどうか、及びこれを実施している場合におけるその結果の概要を説明しなければならない。","ok":true,"r":[{"mark":"結果の概要"}]},{"m":"2","t":"当該建物が宅地造成及び特定盛土等規制法の規定により指定された造成宅地防災区域内にあるときは、その旨を説明しなければならない。","ok":true,"r":[{"mark":"造成宅地防災区域内"}]},{"m":"3","t":"当該建物について、石綿の使用の有無の調査の結果が記録されているときは、その内容を説明しなければならない。","ok":true,"r":[{"mark":"石綿の使用の有無"}]},{"m":"4","t":"当該建物（昭和56年5月31日以前に新築の工事に着手したもの）が指定確認検査機関、建築士、登録住宅性能評価機関又は地方公共団体による耐震診断を受けたものであるときは、その旨を説明しなければならない。","ok":false,"r":[{"del":"その旨","to":"その内容"}]}],"buttons":["1","2","3","4"],"answer":4,"lines":[{"m":"1","t":"正しい。建物状況調査の実施の有無と結果の概要（法35条1項6号の2イ、施行規則16条の2の2）。"},{"m":"2","t":"正しい。造成宅地防災区域内にあるときはその旨（施行規則16条の4の3第1号）。"},{"m":"3","t":"正しい。石綿の使用の有無の調査結果が記録されているときはその内容（施行規則16条の4の3第4号）。"},{"m":"4","t":"誤り。耐震診断は「その旨」ではなく「その内容」を説明する（施行規則16条の4の3第5号）。"}],"onair":"第6回の後半（災害の区域・石綿・耐震診断「その内容」・建物状況調査1年以内）で4肢とも解ける"}},{"n":7,"d":20270215,"label":"重要事項説明の分かれ目","part":1,"kk":{"year":"令和7年","no":37,"revised":false,"stem":"宅地建物取引業者が行う宅地建物取引業法第35条に規定する重要事項の説明に関する次の記述のうち、正しいものはどれか。なお、説明の相手方は宅地建物取引業者ではないものとする。","items":[{"m":"1","t":"建物の貸借の媒介を行う場合、当該建物が都市計画法の準防火地域内にあり、建築基準法第61条第1項に基づく建物の構造に係る制限があるときは、その概要を説明しなければならない。","ok":false,"r":[{"mark":"建物の貸借"},{"del":"説明しなければならない","to":"説明しなくてよい"}]},{"m":"2","t":"マンションの分譲を行う場合、建物の区分所有等に関する法律第2条第3項に規定する専用部分の用途その他の利用の制限に関する規約の定めが案の段階であるときは、説明する必要はない。","ok":false,"r":[{"mark":"案の段階"},{"del":"説明する必要はない","to":"説明する必要がある"}]},{"m":"3","t":"建物の貸借の媒介を行う場合、借賃以外に授受される金銭の額、授受の目的及び保管方法を説明しなければならない。","ok":false,"r":[{"mark":"保管方法"}]},{"m":"4","t":"鉄筋コンクリート造の既存の共同住宅の販売を行う場合、宅地建物取引業法第34条の2第1項第4号に規定する建物状況調査を1年6か月前に実施したときは、建物状況調査を実施したこと、その結果の概要について説明しなくてはならない。","ok":true,"r":[{"mark":"1年6か月前"}]}],"buttons":["1","2","3","4"],"answer":4,"lines":[{"m":"1","t":"誤り。建物の貸借で説明する法令上の制限は新住宅市街地開発法等の3つだけ（令3条3項）。建築基準法61条は入らない。"},{"m":"2","t":"誤り。規約の定めは「案」を含み、案の段階でも説明する（施行規則16条の2第2号括弧書）。"},{"m":"3","t":"誤り。説明するのは授受される金銭の額と目的で、保管方法は入らない（法35条1項7号）。"},{"m":"4","t":"正しい。RC造等の共同住宅等は、建物状況調査が実施後2年以内なら対象で、1年6か月前なら対象（施行規則16条の2の2）。"}],"onair":"第6回と第7回で解ける（肢2が第7回＝規約は案を含む。肢1・3・4は第6回）"}},{"n":8,"d":20270222,"label":"37条書面と35条書面","part":1,"kk":{"year":"令和5年","no":43,"revised":false,"stem":"宅地建物取引業者Ａが媒介により宅地の売買契約を成立させた場合における宅地建物取引業法第37条の規定により交付すべき書面（以下この問において「37条書面」という。）に関する次の記述のうち、正しいものはどれか。","items":[{"m":"1","t":"Ａは、買主が宅地建物取引業者であるときは、37条書面に移転登記の申請時期を記載しなくてもよい。","ok":false,"r":[{"mark":"買主が宅地建物取引業者であるとき"},{"del":"記載しなくてもよい","to":"記載しなければならない"}]},{"m":"2","t":"Ａは、37条書面を売買契約成立前に、各当事者に交付しなければならない。","ok":false,"r":[{"del":"成立前","to":"成立後"}]},{"m":"3","t":"Ａは、37条書面を作成したときは、専任の宅地建物取引士をして37条書面に記名させる必要がある。","ok":false,"r":[{"mark":"専任の"}]},{"m":"4","t":"Ａは、天災その他不可抗力による損害の負担に関する定めがあるときは、その内容を37条書面に記載しなければならない。","ok":true,"r":[{"mark":"定めがあるとき"}]}],"buttons":["1","2","3","4"],"answer":4,"lines":[{"m":"1","t":"誤り。業者間取引でも37条は適用除外にならず、移転登記の申請の時期は書かなければならない（法78条2項、37条1項5号）。"},{"m":"2","t":"誤り。37条書面は成立後、遅滞なく交付する（法37条1項）。成立前に交付するのは35条書面。"},{"m":"3","t":"誤り。記名するのは宅建士で、専任は不要（法37条3項）。"},{"m":"4","t":"正しい。不可抗力による損害の負担は、定めがあるときだけ書く（法37条1項10号）。"}],"onair":"第8回の前半（成立後・遅滞なく／記名は専任でなくてよい／業者相手でも省略できない）と後半（不可抗力は定めがあるときだけ）で4肢とも解ける"}},{"n":9,"d":20270301,"label":"クーリングオフと手付","part":1,"kk":{"year":"令和4年","no":38,"revised":false,"stem":"宅地建物取引業者が自ら売主となる宅地の売買契約について、買受けの申込みを喫茶店で行った場合における宅地建物取引業法第37条の2の規定に基づくいわゆるクーリング・オフに関する次の記述のうち、正しいものはどれか。","items":[{"m":"1","t":"買受けの申込みをした者が、売買契約締結後、当該宅地の引渡しを受けた場合、クーリング・オフによる当該売買契約の解除を行うことができない。","ok":false,"r":[{"mark":"引渡しを受けた"},{"del":"行うことができない","to":"行うことができる"}]},{"m":"2","t":"買受けの申込みをした者が宅地建物取引業者であった場合、クーリング・オフについて告げられていなくても、申込みを行った日から起算して8日を経過するまでは、書面により買受けの申込みの撤回をすることができる。","ok":false,"r":[{"mark":"宅地建物取引業者であった場合"}]},{"m":"3","t":"売主業者の申出により、買受けの申込みをした者の勤務先で売買契約を行った場合、クーリング・オフによる当該売買契約の解除を行うことはできない。","ok":false,"r":[{"mark":"売主業者の申出"},{"del":"行うことはできない","to":"行うことができる"}]},{"m":"4","t":"クーリング・オフによる売買契約の解除がなされた場合において、宅地建物取引業者は、買受けの申込みをした者に対し、速やかに、当該売買契約の締結に際し受領した手付金その他の金銭を返還しなければならない。","ok":true,"r":[{"mark":"速やかに"}]}],"buttons":["1","2","3","4"],"answer":4,"lines":[{"m":"1","t":"誤り。できなくなるのは、引渡しを受け、かつ代金の全部を支払ったとき（法37条の2第1項2号）。"},{"m":"2","t":"誤り。買主が宅建業者なら37条の2は適用されない（法78条2項）。"},{"m":"3","t":"誤り。勤務先が事務所等になるのは買主の申出があった場合だけで、売主業者の申出なら解除できる（施行規則16条の5第2号）。"},{"m":"4","t":"正しい。解除されたら速やかに手付金その他の金銭を返還する（法37条の2第3項）。"}],"onair":"第9回の前半（できなくなるとき・白紙に戻したら・場所の図）で4肢とも解ける"}},{"n":10,"d":20270308,"label":"保全措置と8種制限","part":1,"kk":{"year":"令和6年","no":34,"revised":false,"stem":"宅地建物取引業者Ａが、自ら売主として、宅地建物取引業者ではない個人Ｂとの間で、土地付建物を4,000万円で売却する売買契約（所有権の登記は当該土地付建物の引渡し時に行うものとする。）を締結する場合における宅地建物取引業法（以下この問において「法」という。）第41条又は第41条の2の規定に基づく手付金等の保全措置（以下この問において「保全措置」という。）に関する次の記述のうち、誤っているものはどれか。","items":[{"m":"1","t":"Ａが、保全措置を講じずにＢから手付金100万円を受領する場合、その旨を、法第35条の規定に基づく重要事項説明書に記載する必要があるが、法第37条の規定により交付する書面に記載する必要はない。","ok":true,"r":[{"mark":"記載する必要はない"}]},{"m":"2","t":"当該建物が建築工事の完了後の建物である場合、ＡがＢから手付金100万円を受領する際には保全措置は不要であるが、その後、当該土地付建物を引き渡す前に中間金400万円を受領するためには、手付金100万円と合わせて保全措置を講じた後でなければ、その中間金を受領することができない。","ok":true,"r":[{"mark":"合わせて保全措置を講じた後でなければ"}]},{"m":"3","t":"当該建物が建築工事の完了前の建物である場合において、Ａは、保全措置を講じずに、Ｂから手付金300万円を受領することができる。","ok":false,"r":[{"del":"受領することができる","to":"保全措置が必要"}]},{"m":"4","t":"当該土地付建物の引渡し前に、ＢはＡに対して2,000万円を中間金として支払う契約になっていたが、Ａがその中間金について保全措置を講じていないときは、Ｂはこの中間金の支払いを拒むことができる。","ok":true,"r":[{"mark":"支払いを拒むことができる"}]}],"buttons":["1","2","3","4"],"answer":3,"lines":[{"m":"1","t":"正しい。保全措置の概要は重要事項説明の事項（法35条1項10号）。37条書面の記載事項に保全措置は入らない（法37条1項）。"},{"m":"2","t":"正しい。完成物件は代金4,000万円の10%＝400万円以下なら不要。中間金を足すと500万円で10%を超えるので、受け取る前に保全が必要（法41条の2第1項ただし書：すでに受領した額を加える）。"},{"m":"3","t":"誤り。未完成物件は代金4,000万円の5%＝200万円を超える300万円なので、保全措置が必要（法41条1項ただし書）。"},{"m":"4","t":"正しい。2,000万円は5%・10%・1,000万円のどれも超える。必要な保全措置を講じないとき、買主は手付金等を支払わないことができる（法41条4項・41条の2第5項）。"}],"onair":"第10回の前半（5%と1,000万円の線・合計で見る・払わなくてよい・重要事項説明の事項）で解ける。肢1の37条書面は第8回"}},{"n":11,"d":20270315,"label":"報酬計算を耳で解く","part":1,"kk":{"year":"令和2年10月","no":30,"revised":false,"stem":"宅地建物取引業者A及び宅地建物取引業者B（ともに消費税課税事業者）が受領する報酬に関する次の記述のうち、宅地建物取引業法の規定によれば、正しいものはどれか。なお、借賃には消費税等相当額を含まないものとする。","items":[{"m":"1","t":"Aは売主から代理の依頼を、Bは買主から媒介の依頼を、それぞれ受けて、代金5,000万円の宅地の売買契約を成立させた場合、Aは売主から343万2,000円、Bは買主から171万6,000円、合計で514万8,000円の報酬を受けることができる。","ok":false,"r":[{"del":"514万8,000円","to":"343万2,000円まで"}]},{"m":"2","t":"Aが単独で行う居住用建物の貸借の媒介に関して、Aが依頼者の一方から受けることができる報酬の上限額は、当該媒介の依頼者から報酬請求時までに承諾を得ている場合には、借賃の1.1か月分である。","ok":false,"r":[{"del":"報酬請求時までに","to":"依頼を受けるに当たって"}]},{"m":"3","t":"Aが単独で貸主と借主の双方から店舗用建物の貸借の媒介の依頼を受け、1か月の借賃25万円、権利金330万円（権利設定の対価として支払われるもので、返還されないものをいい、消費税等相当額を含む。）の賃貸借契約を成立させた場合、Aが依頼者の一方から受けることができる報酬の上限額は、30万8,000円である。","ok":false,"r":[{"mark":"依頼者の一方から"},{"mark":"30万8,000円"}]},{"m":"4","t":"Aが単独で行う事務所用建物の貸借の媒介に関し、Aが受ける報酬の合計額が借賃の1.1か月分以内であれば、Aは依頼者の双方からどのような割合で報酬を受けてもよく、また、依頼者の一方のみから報酬を受けることもできる。","ok":true,"r":[{"mark":"どのような割合で報酬を受けてもよく"}]}],"buttons":["1","2","3","4"],"answer":4,"lines":[{"m":"1","t":"誤り。代理と媒介の2社がかかわっても、報酬の合計は媒介1人分の2倍まで。5,000万円なら税込343万2,000円で、514万8,000円は超えている（告示第二・第三、解釈運用の考え方 第46条第1項関係2(2)）。"},{"m":"2","t":"誤り。承諾が要るのは、媒介の依頼を受けるに当たっての時点。報酬請求時までではない（告示第四後段、解釈運用の考え方 第46条第1項関係1(3)⑤）。"},{"m":"3","t":"誤り。権利金は税抜300万円。権利金で計算すると、一方につき15万4,000円（300万円×4%＋2万円＝14万円、×1.1）。借賃で計算しても、合計で27万5,000円まで。30万8,000円には届かない（告示第四・第六）。"},{"m":"4","t":"正しい。居住用以外の貸借の媒介は、合計が借賃1か月分（税込1.1か月分）以内なら、割合は自由で、一方のみからでもよい（告示第四前段、解釈運用の考え方 第46条第1項関係1(3)①）。"}],"onair":"第11回の前半（代理・2社の合計）と後半（居住用の承諾・権利金・貸借の合計）で4肢とも解ける"}},{"n":12,"d":20270323,"label":"監督処分と住宅瑕疵担保履行法","part":1,"kk":{"year":"令和8年","no":45,"revised":false,"stem":"特定住宅瑕疵担保責任の履行の確保等に関する法律に基づく住宅販売瑕疵担保保証金の供託又は住宅販売瑕疵担保責任保険契約の締結に関する次の記述のうち、正しいものはどれか。","items":[{"m":"1","t":"宅地建物取引業者は、自ら売主として宅地建物取引業者である買主との間で新築住宅の売買契約を締結し、その住宅を引き渡した場合、住宅販売瑕疵担保保証金の供託又は住宅販売瑕疵担保責任保険契約の締結等の義務を負う。","ok":false,"r":[{"del":"宅地建物取引業者である買主","to":"宅地建物取引業者ではない買主"}]},{"m":"2","t":"宅地建物取引業者は、自ら売主として宅地建物取引業者ではない買主との間で新築住宅の売買契約を締結し、その住宅を引き渡した場合、基準日に係る住宅販売瑕疵担保保証金の供託及び住宅販売瑕疵担保責任保険契約の締結の状況について届出をしなければ、当該基準日の翌日から起算して50日を経過した日以後においては、新たに自ら売主となる新築住宅の売買契約を締結してはならない。","ok":true,"r":[{"mark":"届出をしなければ"},{"mark":"50日を経過した日以後"}]},{"m":"3","t":"宅地建物取引業者が住宅販売瑕疵担保保証金の供託をし、その額が、基準日において、販売新築住宅の合計戸数を基礎として算定する基準額を超えることとなった場合、当該宅地建物取引業者の事業所の所在地を管轄する市町村長の承認を受けた上で、その超過額を取り戻すことができる。","ok":false,"r":[{"del":"事業所の所在地を管轄する市町村長","to":"免許を受けた国土交通大臣又は都道府県知事"}]},{"m":"4","t":"住宅販売瑕疵担保責任保険契約は、新築住宅の買主が保険料を支払うことを約し、住宅瑕疵担保責任保険法人と締結する保険契約である。","ok":false,"r":[{"del":"新築住宅の買主が","to":"宅地建物取引業者が"}]}],"buttons":["1","2","3","4"],"answer":2,"lines":[{"m":"1","t":"誤り。買主が宅建業者のときは対象外。資力確保措置は、宅建業者ではない買主に引き渡した新築住宅について必要になる（履行法2条7項2号ロ・11条1項）。"},{"m":"2","t":"正しい。届出をしなければ、基準日の翌日から起算して50日を経過した日以後は、新たに自ら売主となる新築住宅の売買契約を締結してはならない（履行法13条）。"},{"m":"3","t":"誤り。超過額の取戻しには、免許を受けた国土交通大臣又は都道府県知事の承認が要る。市町村長ではない（履行法16条が準用する9条2項）。"},{"m":"4","t":"誤り。保険料を支払うのは宅建業者で、買主ではない（履行法2条7項1号）。"}],"onair":"肢1（買主が宅建業者なら対象外）・肢2（基準日の翌日から50日）・肢4（保険料を払うのは宅建業者）は第12回の後半で解ける"}}],"parts":["第1部 業法","第2部 権利関係","第3部 法令上の制限","第4部 税・その他","第5部 直前総復習"]};
+  var LIFF_ID = '2011606963-hH0DzETc';
+  var OPEN_ALL = true; /* 登録なしでも解ける回（第1回） */
+  var K_KAKO = 'takken2027-kako', MAIL_FLAG = 'takken2027-mail', LAST_KEY = 'takken2027-kakomon-last';
+  var MAIL_HASH = '9c2e406fb93d733f23f2febad03a14b64b236f2fae72c765510e0b3314ddbd10';
+  var qs = new URLSearchParams(location.search);
+  var IN_LINE = /\sLine\//i.test(navigator.userAgent || '');
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+  var mihon = null, forcedToday = null;
+  /*TEST_START*/
+  /* 試し用だけ：?mihon=touroku で登録者として表示／?today=YYYY-MM-DD で日付を上書き／?demo=1 で仮の記録（端末に何も無いときだけ） */
+  mihon = qs.get('mihon');
+  var tm = /^(\d{4})-(\d\d)-(\d\d)$/.exec(qs.get('today') || '');
+  if (tm) { forcedToday = +tm[1] * 10000 + +tm[2] * 100 + +tm[3]; }
+  if (qs.get('demo') === '1' && !Object.keys(readKako()).length) { try { localStorage.setItem(K_KAKO, JSON.stringify({'1': 1, '2': 2, '3': 1, '4': 2, '6': 1})); } catch (_) {} }
+  /*TEST_END*/
+
+  /* ---------- 端末の記録（takken2027-kako：{回: 1正解|2不正解}） ---------- */
+  function readKako() {
+    var o = {};
+    try { o = JSON.parse(localStorage.getItem(K_KAKO) || '{}'); } catch (_) { o = {}; }
+    return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+  }
+  /* 回のページ（ep-line-full.js の saveKako）と同じ書き方：端末に書き、ログインしている人はサーバーにも置く */
+  function saveKako(n, ok) {
+    var v = ok ? 1 : 2;
+    try {
+      var o = readKako();
+      o[String(n)] = v;
+      localStorage.setItem(K_KAKO, JSON.stringify(o));
+    } catch (_) {}
+    try { if (window.TakkenProgress) { window.TakkenProgress.set('kako', String(n), v); } } catch (_) {}
+  }
+  function stateOf(n) { var v = readKako()[String(n)]; return v === 1 ? 1 : (v === 2 ? 2 : 0); }
+
+  /* ---------- 見られる人（回のページの過去問1選と同じ線引き） ---------- */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+  function localMember() {
+    if (mihon === 'touroku') { return true; }
+    if (lsGet(MAIL_FLAG) === '1') { return true; }
+    /* 第1回は誰でも解けて記録が残るので、「記録がある」は第1回以外で数える */
+    var o = readKako();
+    return Object.keys(o).some(function (k) { return k !== '1'; });
+  }
+  var member = localMember(), settled = false, progressMember = false;
+  function isMember() { return member || progressMember; }
+  function canOpen(n) { return isMember() || (OPEN_ALL && n === 1); }
+  /* メールのリンクの合言葉（回のページの mailCheck と同じ） */
+  function mailCheck() {
+    var m = qs.get('m');
+    if (!m || !(window.crypto && window.crypto.subtle && window.TextEncoder)) { return Promise.resolve(); }
+    return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(m)).then(function (buf) {
+      var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      if (hex !== MAIL_HASH) { return; }
+      try { localStorage.setItem(MAIL_FLAG, '1'); } catch (_) {}
+      member = true;
+      try { var u = new URL(location.href); u.searchParams.delete('m'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (_) {}
+    }, function () {});
+  }
+
+  /* ---------- 出ている回（配信日を過ぎた回だけ。第1回は見本でいつも出す） ---------- */
+  function todayNum() {
+    if (forcedToday) { return forcedToday; }
+    var d = new Date();
+    return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  }
+  function visibleEps() {
+    var t = todayNum();
+    return DATA.eps.filter(function (e) { return e.n === 1 || t >= e.d; });
+  }
+
+  /* ---------- 朱入れ・過去問を解く部分（ep-line-full.js と同じ） ---------- */
+  function shuireHtml(it) {
+    var t = it.t, list = [];
+    it.r.forEach(function (a) {
+      var w = a.mark || a.del, i = t.indexOf(w);
+      if (i >= 0) { list.push({i: i, w: w, a: a}); }
+    });
+    list.sort(function (x, y) { return x.i - y.i; });
+    var out = '', pos = 0;
+    list.forEach(function (x) {
+      var a = x.a;
+      out += esc(t.slice(pos, x.i));
+      out += a.mark ? '<span class="sh-mk">' + esc(a.mark) + '</span>' : '<span class="sh-g" role="group" aria-label="' + esc('誤り「' + a.del + '」。正しくは「' + a.to + '」') + '"><del>' + esc(a.del) + '</del><ins aria-hidden="true">' + esc(a.to) + '</ins></span>';
+      pos = x.i + x.w.length;
+    });
+    return out + esc(t.slice(pos));
+  }
+  function buildKakomon(n, k, onSolved) {
+    var box = document.createElement('div');
+    box.className = 'kk';
+    var items = k.items.map(function (it) {
+      return '<div class="kk-item"><span class="kk-mark">' + esc(it.m) + '</span><span>' + esc(it.t) + '</span></div>';
+    }).join('');
+    var wide = k.buttons.some(function (b) { return b.length > 1; });
+    var btnHtml = k.buttons.map(function (b, i) {
+      return '<button type="button" class="pill" data-n="' + (i + 1) + '">' + esc(b) + '</button>';
+    }).join('');
+    box.innerHTML =
+      '<div class="qcard">' +
+      '<span class="kk-src">' + esc(k.year + ' 問' + k.no + (k.revised ? '（改題）' : '')) + '</span>' +
+      '<p class="kk-stem">' + esc(k.stem) + '</p>' +
+      '<div>' + items +
+      '<div class="kk-btns' + (wide ? ' wide' : '') + '">' + btnHtml + '</div>' +
+      '<div class="qres" hidden aria-live="polite"></div>' +
+      '<div class="kk-again" hidden><button type="button" class="pill ghost">もう一度</button></div>' +
+      '</div></div>';
+    var btns = box.querySelectorAll('.kk-btns .pill');
+    var tspans = box.querySelectorAll('.kk-item > span:last-child');
+    var kkNums = box.querySelectorAll('.kk-item > .kk-mark');
+    var res = box.querySelector('.qres');
+    var again = box.querySelector('.kk-again');
+    function shuire(on) {
+      Array.prototype.forEach.call(tspans, function (s, i) {
+        var it = k.items[i];
+        if (it.r) { s.innerHTML = on ? shuireHtml(it) : esc(it.t); }
+        var mk = kkNums[i];
+        if (mk) {
+          mk.innerHTML = on
+            ? '<span class="kk-no">' + esc(it.m) + '<span class="kk-jg ' + (it.ok ? 'kk-jg-o' : 'kk-jg-x') + '" aria-hidden="true"></span><span class="kk-sr">（' + (it.ok ? '正しい' : '誤り') + '）</span></span>'
+            : esc(it.m);
+        }
+      });
+    }
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener('click', function () {
+        var ok = (parseInt(b.getAttribute('data-n'), 10) === k.answer);
+        saveKako(n, ok);
+        Array.prototype.forEach.call(btns, function (x) { x.disabled = true; });
+        b.classList.add('chosen');
+        var lines = k.lines.map(function (l) {
+          return '<li><span class="kk-mark">' + esc(l.m) + '</span><span>' + esc(l.t) + '</span></li>';
+        }).join('');
+        res.className = 'qres ' + (ok ? 'ok' : 'ng');
+        res.innerHTML =
+          '<p class="verdict">' + (ok ? '正解' : '不正解') + '</p>' +
+          '<p class="answer">正答　' + esc(k.buttons[k.answer - 1]) + '</p>' +
+          '<ul class="kk-lines">' + lines + '</ul>' +
+          (k.tail ? '<p class="kk-tail">' + esc(k.tail) + '</p>' : '') +
+          (k.onair ? '<p class="kk-onair-l">この回の放送のどこで解けるか</p><p class="kk-onair">' + esc(k.onair) + '</p>' : '');
+        res.hidden = false; shuire(true);
+        again.hidden = false;
+        onSolved();
+      });
+    });
+    again.querySelector('button').addEventListener('click', function () {
+      Array.prototype.forEach.call(btns, function (x) { x.disabled = false; x.classList.remove('chosen'); });
+      res.hidden = true; res.innerHTML = ''; again.hidden = true; shuire(false);
+      box.scrollIntoView({block: 'nearest'});
+    });
+    return box;
+  }
+
+  /* ---------- 一覧 ---------- */
+  var $list = document.getElementById('list'), $sum = document.getElementById('sum'), $gate = document.getElementById('gate'), $filters = document.getElementById('filters');
+  var filter = 'all', openN = 0, randomMode = false;
+  var STNAME = ['まだ解いていない', '正解', '不正解'];
+
+  function epOf(n) { for (var i = 0; i < DATA.eps.length; i++) { if (DATA.eps[i].n === n) { return DATA.eps[i]; } } return null; }
+  function passes(n) {
+    var s = stateOf(n);
+    return filter === 'all' || (filter === 'ng' && s === 2) || (filter === 'none' && s === 0);
+  }
+  function renderList() {
+    var vis = visibleEps().filter(function (e) { return passes(e.n) || e.n === openN; });
+    $list.textContent = '';
+    if (!vis.length) {
+      var p = document.createElement('p'); p.className = 'empty';
+      p.textContent = filter === 'ng' ? '不正解だった問題はありません。' : (filter === 'none' ? 'まだ解いていない問題はありません。' : 'まだ出ている過去問はありません。');
+      $list.appendChild(p); return;
+    }
+    DATA.parts.forEach(function (pn, pi) {
+      var rows = vis.filter(function (e) { return e.part === pi + 1; });
+      if (!rows.length) { return; }
+      var sec = document.createElement('section');
+      var h = document.createElement('h2'); h.className = 'ph p' + (pi + 1);
+      h.innerHTML = '<i aria-hidden="true"></i>' + esc(pn);
+      sec.appendChild(h);
+      var ul = document.createElement('ul'); ul.className = 'rows';
+      rows.forEach(function (e) { ul.appendChild(buildRow(e)); });
+      sec.appendChild(ul);
+      $list.appendChild(sec);
+    });
+  }
+  function buildRow(e) {
+    var li = document.createElement('li');
+    li.className = 'row'; li.id = 'ep-' + e.n; li.setAttribute('data-n', e.n);
+    var can = canOpen(e.n), s = stateOf(e.n);
+    var inner =
+      '<span class="st st' + s + '" role="img" aria-label="' + STNAME[s] + '"></span>' +
+      '<span class="km"><span class="kt">第' + e.n + '回　' + esc(e.label) + '</span><span class="ks">' + esc(e.kk.year + ' 問' + e.kk.no + (e.kk.revised ? '（改題）' : '')) + '</span></span>';
+    if (can) {
+      li.innerHTML = '<button type="button" class="kh" aria-expanded="false" aria-controls="kb-' + e.n + '">' + inner + '<i class="chv" aria-hidden="true"></i></button>';
+    } else {
+      li.innerHTML = '<div class="kh">' + inner + '</div>';
+    }
+    if (can && openN === e.n) { fillBody(li, e); }
+    return li;
+  }
+  function fillBody(li, e) {
+    li.classList.add('open');
+    li.querySelector('.kh').setAttribute('aria-expanded', 'true');
+    var kb = document.createElement('div'); kb.className = 'kb'; kb.id = 'kb-' + e.n;
+    kb.appendChild(buildKakomon(e.n, e.kk, function () { refresh(); }));
+    var a = document.createElement('a'); a.className = 'zlink'; a.href = '/ep/' + e.n; a.textContent = 'この回の図解と3問へ';
+    kb.appendChild(a);
+    if (randomMode) {
+      var wrap = document.createElement('div'); wrap.className = 'other';
+      wrap.innerHTML = '<button type="button" class="pill ghost" data-other="1">別の問題へ</button>';
+      kb.appendChild(wrap);
+    }
+    li.appendChild(kb);
+  }
+  function closeRow(li) {
+    li.classList.remove('open');
+    var b = li.querySelector('.kh'); if (b && b.setAttribute) { b.setAttribute('aria-expanded', 'false'); }
+    var kb = li.querySelector('.kb'); if (kb) { li.removeChild(kb); }
+  }
+  /* 集計・印・案内だけ書き換える（開いている問題は作り直さない） */
+  function refresh() {
+    var vis = visibleEps(), done = 0, ok = 0, ng = 0;
+    vis.forEach(function (e) { var s = stateOf(e.n); if (s) { done++; } if (s === 1) { ok++; } if (s === 2) { ng++; } });
+    $sum.textContent = done ? (vis.length + '問中、解いた ' + done + '問（正解 ' + ok + '・不正解 ' + ng + '）') : 'まだ解いた問題はありません。';
+    $gate.hidden = !(settled && !isMember());
+    Array.prototype.forEach.call($list.querySelectorAll('.row'), function (li) {
+      var s = stateOf(parseInt(li.getAttribute('data-n'), 10));
+      var st = li.querySelector('.st'); st.className = 'st st' + s; st.setAttribute('aria-label', STNAME[s]);
+    });
+  }
+  function rerender() { renderList(); refresh(); }
+
+  function openEp(n, scroll) {
+    var e = epOf(n);
+    if (!e || visibleEps().indexOf(e) < 0) { return; }
+    filter = 'all'; setFilterButtons();
+    openN = canOpen(n) ? n : 0;
+    rerender();
+    if (scroll) {
+      var li = document.getElementById('ep-' + n);
+      if (li) { setTimeout(function () { try { li.scrollIntoView({block: 'start'}); } catch (_) {} }, 0); }
+    }
+  }
+  function setFilterButtons() {
+    Array.prototype.forEach.call($filters.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === filter ? 'true' : 'false'); });
+  }
+  /* ランダム：出ている回のうち開ける回から1つ。直前に開いた回は避ける（sessionStorage）。登録していない人は第1回 */
+  function pickRandom() {
+    var pool = visibleEps().filter(function (e) { return canOpen(e.n); }).map(function (e) { return e.n; });
+    if (!pool.length) { return 1; }
+    var last = 0; try { last = parseInt(sessionStorage.getItem(LAST_KEY) || '0', 10) || 0; } catch (_) {}
+    var cand = pool.filter(function (n) { return n !== last; });
+    if (!cand.length) { cand = pool; }
+    var n = cand[Math.floor(Math.random() * cand.length)];
+    try { sessionStorage.setItem(LAST_KEY, String(n)); } catch (_) {}
+    return n;
+  }
+  /* 入口：#ep-N ／ ?random=1。登録の確認が済んだあとにもう一度走らせる（最初は登録なしに見えた人が、確認後に登録者とわかる場合がある） */
+  function applyEntry() {
+    var m = /^#ep-(\d+)$/.exec(location.hash || '');
+    if (qs.get('random') === '1') { randomMode = true; openEp(pickRandom(), true); }
+    else if (m) { openEp(parseInt(m[1], 10), true); }
+  }
+
+  $list.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var other = t.closest ? t.closest('[data-other]') : null;
+    if (other) { randomMode = true; openEp(pickRandom(), true); return; }
+    var head = t.closest ? t.closest('button.kh') : null;
+    if (!head) { return; }
+    var li = head.parentNode, n = parseInt(li.getAttribute('data-n'), 10);
+    if (openN === n) { openN = 0; closeRow(li); return; }
+    var prev = $list.querySelector('.row.open'); if (prev) { closeRow(prev); }
+    openN = n; randomMode = false;
+    fillBody(li, epOf(n));
+    try { li.scrollIntoView({block: 'nearest'}); } catch (_) {}
+  });
+  $filters.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('button[data-f]') : null;
+    if (!b) { return; }
+    filter = b.getAttribute('data-f'); setFilterButtons(); openN = 0; randomMode = false; rerender();
+  });
+  window.addEventListener('hashchange', function () { var m = /^#ep-(\d+)$/.exec(location.hash || ''); if (m) { openEp(parseInt(m[1], 10), true); } });
+
+  /* ---------- 記録の同期（ロードマップと同じ：LINEの中だけSDKを読み、init の onChange で描き直す） ---------- */
+  function load(src) {
+    return new Promise(function (ok, ng) {
+      var sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc);
+    });
+  }
+  function settle() {
+    if (settled) { return; }
+    settled = true;
+    try { progressMember = progressMember || !!(window.TakkenProgress && window.TakkenProgress.provider()); } catch (_) {}
+  }
+  function hasEntry() { return qs.get('random') === '1' || /^#ep-\d+$/.test(location.hash || ''); }
+  function onSync() {
+    try { progressMember = progressMember || !!(window.TakkenProgress && window.TakkenProgress.provider()); } catch (_) {}
+    if (filter !== 'all' && !openN) { rerender(); } else { refresh(); }
+  }
+  function startProgress() {
+    var before = isMember();
+    mailCheck().then(function () {
+      return IN_LINE ? load('https://static.line-scdn.net/liff/edge/2/sdk.js').catch(function () {}) : null;
+    }).then(function () { return load('/progress-sync.js'); }).then(function () {
+      if (!window.TakkenProgress) { return; }
+      return window.TakkenProgress.init({liffId: LIFF_ID, cookieHint: true, onChange: onSync});
+    }).catch(function () {}).then(function () {
+      settle();
+      /* 確認の結果、登録者とわかった：入口（#ep-N・random）をもう一度、開ける状態で */
+      if (!before && isMember()) { if (hasEntry()) { applyEntry(); } else { rerender(); } } else { refresh(); }
+    });
+    /* 部品が読めなくても、4秒たてば登録なしとして案内を出す */
+    setTimeout(function () { if (!settled) { settle(); refresh(); } }, 4000);
+  }
+
+  /* ---------- 起動 ---------- */
+  setFilterButtons();
+  rerender();
+  /* 登録の確認が早く終わる人（LINEの外・ログインの印なし）は待たせずに案内を出す */
+  if (!IN_LINE && !lsGet('takken2027-login-hint')) { settled = true; refresh(); }
+  applyEntry();
+  startProgress();
+})();
+</script>
+</body>
+</html>
