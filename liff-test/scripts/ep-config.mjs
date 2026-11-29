@@ -41,6 +41,9 @@ export const UMAMI_SCRIPT = '<script defer src="https://cloud.umami.is/script.js
 // 第1回にしかない言い方（見本の回）。第2回以降は出さない
 export const SAMPLE_EPS = [1];
 
+// 検索に出す回（本番だけ）。ここに無い回は noindex のまま。回を配信したら番号を足し、build-ep.mjs でその回を作り直し、sitemap.xml にも1行足す
+export const SEARCH_EPS = [1];
+
 // 登録なしの人にも、登録者と同じ続き（図の続き・今日のポイント・過去問1選）を全部開ける回。第1回だけ（第2回からは今までどおり、LINE・メールの登録で開く）。
 // ここを増やす・外すだけで、その回のページの「全部開ける」が切り替わる（回の番号の決め打ちはここ1か所）。
 export const OPEN_ALL_EPS = [1];

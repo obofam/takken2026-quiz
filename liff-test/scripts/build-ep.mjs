@@ -672,6 +672,25 @@ export function tcountHtml({ A, B }) {
   if (!parts.length) return '';
   return '<span class="tcount">' + ['この回は、', ...parts.map((p, i) => p + (i < parts.length - 1 ? '、' : '。'))].map(x => `<span class="nk">${x}</span>`).join('') + '</span>';
 }
+/* 検索に出す回（本番で、CFG.SEARCH_EPS に入っている回）：正の住所・説明文・回の情報（PodcastEpisode）。それ以外と試し用は noindex */
+function seoHead(ep, json, sec, test, spotifyUrl, standfmUrl) {
+  if (test || !CFG.SEARCH_EPS.includes(ep)) return '<meta name="robots" content="noindex, nofollow">';
+  const url = `${CFG.SITE}/ep/${ep}`;
+  const themes = [...new Set(sec.map(x => x.theme))].join('、');
+  const desc = `第${ep}回「${json.sub}」の図解と○×3問。${themes}。耳で覚える宅建2027は、毎週月曜配信の無料の宅建ポッドキャストです。`;
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'PodcastEpisode',
+    name: `第${ep}回 ${json.sub}`, episodeNumber: ep, url, inLanguage: 'ja', description: desc, isAccessibleForFree: true,
+    partOfSeries: { '@type': 'PodcastSeries', '@id': 'https://www.mimiobo.com/#podcast', name: '耳で覚える宅建2027', url: 'https://www.mimiobo.com/' },
+    author: { '@type': 'Person', name: '松永慶', jobTitle: '宅地建物取引士', url: 'https://www.mimiobo.com/' },
+  };
+  const same = [spotifyUrl, standfmUrl].filter(Boolean);
+  if (same.length) ld.sameAs = same;
+  return `<link rel="canonical" href="${url}">
+<meta name="description" content="${escAttr(desc)}">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\u003c')}</script>`;
+}
+
 /* 下の固定バーの前・次。ページが無い回（built に入っていない／TOTAL_EPS の外）は <span aria-disabled>。配信日がまだの回は、端末の日付で画面の側が <span> に替える（data-open＝材料 json の date。第1回は閉じないので付けない）。 */
 function navVals(ep, built, test, selfDate) {
   /* 今日の日付（8桁）。配信日の比べ方は gateVals と同じ：試し用は ?today=YYYY-MM-DD だけ（付けなければ閉じない）、本番は端末の日付 */
@@ -756,6 +775,7 @@ export function buildPages(m, text, ex, mode, built) {
     UMAMI: test ? '' : `<!-- Umami analytics (page: ep${ep}${sample ? ' 見本' : ''}) -->\n` + CFG.UMAMI_SCRIPT,
     DATE: date, DATE_YMD: fmtYmd(json.date),
     SMP: sample ? '<span class="smp">2027年版の見本</span>' : '',
+    HEAD_SEO: seoHead(ep, json, sec, test, spotifyUrl, standfmUrl),
     TITLE_HTML: titleHtml(data.title), LISTEN: listen, HAISHIN: haishin,
     HALF1_H: T(half(0)), TARGET1: targetDiv(ep, 1, sec[0].scope),
     FIG1_TEMPLATE: fig1Template, QUIZ_JSON: jsJson(quizJs(data)),
