@@ -42,5 +42,31 @@ def main():
         except Exception as e:
             print(f"\n== {label} == 取得失敗: {e}")
 
+    # 検索・AIから（2026-11-29 追加）。参照元と utm_source から拾う。メール（mail.google.com など）は検索に数えない
+    try:
+        refs = get(f"{GW}/websites/{WID}/metrics?{q}&type=referrer&limit=200", h)
+        qs = get(f"{GW}/websites/{WID}/metrics?{q}&type=query&limit=300", h)
+        AI = ("chatgpt", "openai", "perplexity", "gemini", "copilot", "claude", "felo", "genspark", "phind", "you.com")
+        SEARCH = ("google.", "bing.", "yahoo.", "duckduckgo.")
+        NOT_SEARCH = ("mail.", "android.gm", "gemini.")
+        ai, search = {}, {}
+        for r in refs:
+            x = (r["x"] or "").lower()
+            if any(k in x for k in AI):
+                ai[x] = ai.get(x, 0) + r["y"]
+            elif any(k in x for k in SEARCH) and not any(k in x for k in NOT_SEARCH):
+                search[x] = search.get(x, 0) + r["y"]
+        for r in qs:
+            x = (r["x"] or "").lower()
+            if "utm_source=" in x and any(k in x for k in AI):
+                ai[x] = ai.get(x, 0) + r["y"]
+        fmt = lambda d: "、".join(f"{k} {v}" for k, v in sorted(d.items(), key=lambda t: -t[1])) or "0"
+        print("\n== 検索・AIから ==")
+        print(f"検索: {sum(search.values())}（{fmt(search)}）")
+        print(f"AI: {sum(ai.values())}（{fmt(ai)}）")
+    except Exception as e:
+        print(f"\n== 検索・AIから == 取得失敗: {e}")
+
+
 if __name__ == "__main__":
     main()
