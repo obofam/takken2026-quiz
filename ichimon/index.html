@@ -69,6 +69,9 @@ a{color:var(--cyan-dark)}
 .daynav .d small{font-size:11px;font-weight:700;color:var(--cyan-dark);background:var(--cyan-soft);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
 a.btn{display:inline-block;text-decoration:none;line-height:1.6}
 .cta .btn{margin-top:4px}
+.cta-list{margin:6px 0 12px;padding-left:1.2em;font-size:15px;line-height:1.8}
+.cta-list li{margin:2px 0}
+.h1-sub{font-size:.6em;font-weight:700;color:#6B6B76;margin-left:2px}
 .cta .login-line{margin:10px 0 0;font-size:14px;line-height:1.7;color:#6B6B76}
 .cta .login-line a{color:var(--ink,#141B21);text-decoration:underline;text-underline-offset:2px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -78,7 +81,7 @@ a.btn{display:inline-block;text-decoration:none;line-height:1.6}
 </head>
 <body>
 <main>
-<h1>○×1日1問</h1>
+<h1>○×1日1問<small class="h1-sub">（毎日更新）</small></h1>
 <div class="view" id="v-today"><div class="daynav" id="daynav"></div><section class="card" id="today"></section><section class="card cta" id="cta" hidden></section></div>
 <div class="view" id="v-kiroku" hidden><section class="card" id="record"></section></div>
 <div class="view" id="v-fukushu" hidden><section class="card" id="redo"></section></div>
@@ -275,7 +278,13 @@ function renderCta(){
   c.hidden = !isGuest();
   if(!isGuest()) return;
   c.appendChild(el("h2",null,"続きは、LINE登録（無料）で"));
-  c.appendChild(el("p",null,"これまでの問題・記録・復習が使えます。毎朝の1問もLINEから開けます。"));
+  c.appendChild(el("p",null,"これまでの問題・記録・復習が使えます。"));
+  /* 登録すると届くもの（Kei 11/30）。7日間は11/30から配信中・放送は2027-01-04から */
+  var ul=el("ul","cta-list");
+  ["登録から7日間、毎朝「今日やること」が1つ届きます。",
+   "1月4日からは毎週月曜に、音声と図解、テーマに沿った○×3問が届きます。学習のペースづくりに。",
+   "毎日の○×1問も、LINEから開けます。"].forEach(function(t){ ul.appendChild(el("li",null,t)); });
+  c.appendChild(ul);
   var a=el("a","btn","LINEで登録する"); a.href=ICHIMON_LINE_URL; a.target="_blank"; a.rel="noopener";
   c.appendChild(a);
   /* 登録済の方の入口（LINE の外で開いた登録者向け。Kei 11/30）。本番は /login?next=/ichimon、試し用は /account.html */
