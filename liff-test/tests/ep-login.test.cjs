@@ -57,7 +57,7 @@ test('login: LINEの外でも「LINEでログイン」で入れる（via=line �
   const f=login.slice(login.indexOf('function viaLineReturn'),login.indexOf('function start()'));
   assert.ok(f.includes("liff.init({ liffId: LIFF_ID })"));
   assert.ok(!f.includes('isInClient'));
-  assert.match(f,/liff\.isLoggedIn\(\)/);
+  assert.match(f,/L\.isLoggedIn\(\)/);
   assert.match(f,/api\('\/api\/session', 'POST', \{ idToken: tok \}\)/);
   assert.ok(f.indexOf('liff.init')<f.indexOf("q.delete('via')"));// init が終わるまで via を消さない
   assert.ok(f.includes('history.replaceState'));
