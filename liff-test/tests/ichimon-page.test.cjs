@@ -20,7 +20,7 @@ test('ichimon page: loads /progress-sync.js, init with the production LIFF ID, o
   assert.ok(!h.includes('takken2027-progress-queue') && h.includes('takken2027-ichimon-day'));
   assert.ok(!/LINEのアカウントに保存/.test(h), '説明は足さない');
   // 同期の部品が無い・読めない：pgSet は待たせるだけで例外を出さない／pgStart は握りつぶす
-  assert.match(h, /\.catch\(function\(\)\{\}\);\s*\}\s*if\(document\.readyState/);
+  assert.match(h, /\.catch\(function\(\)\{\}\)\.then\(onAccess\);\s*\}\s*if\(document\.readyState/);
 });
 
 test('ichimon page: the inline script is valid and the sync file is the one the page expects (set accepts kind ox)', () => {
@@ -128,4 +128,56 @@ test('the production ichimon folder is the same as the test copy (Kei 11/17「�
     const b = fs.readFileSync(path.resolve(root, 'ichimon', f), 'utf8').replace(/\r\n/g, '\n');
     assert.equal(a, b, f);
   }
+});
+
+test('ichimon page: 登録なしは今日の1問だけ＋LINE登録の案内、登録ずみは今までどおり', () => {
+  const h = copy('index.html');
+  // 案内の文・ボタン・行き先（図解と3問と同じ経路リンクを1か所の定数に）
+  assert.ok(h.includes('続きは、LINE登録（無料）で') && h.includes('これまでの問題・記録・復習が使えます。毎朝の1問もLINEから開けます。') && h.includes('LINEで登録する'));
+  assert.equal((h.match(/lin\.ee\//g) || []).length, 1);
+  assert.match(h, /var ICHIMON_LINE_URL = "https:\/\/lin\.ee\/q7FbZoo";/);
+  assert.ok(h.includes('1日1問用の経路リンクができたら差し替え'));
+  const noCom = h.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.ok(!/[→▼]/.test(noCom) && !/今だけ|お得/.test(noCom));
+  // 判定：ログインの部品の provider。本番ホストでは ?guest=1 は効かない
+  assert.match(h, /TakkenProgress\.provider\(\)/);
+  assert.match(h, /var FORCE_GUEST = \(location\.hostname !== "takken\.mimiobo\.com"\) && /);
+  // 動かして確かめる（最小の DOM）
+  const src = h.match(/<script>([\s\S]*?)<\/script>\s*<\/body>/)[1];
+  function run(host, search, provider, hash) {
+    const els = {};
+    const mk = () => ({ children: [], style: {}, hidden: false, dataset: {}, className: '', attrs: {}, listeners: {},
+      appendChild(c) { this.children.push(c); return c; }, removeChild(c) { this.children = this.children.filter(x => x !== c); return c; },
+      get firstChild() { return this.children[0] || null; }, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; },
+      addEventListener(t, f) { this.listeners[t] = f; }, querySelectorAll() { return this.children; }, querySelector() { return null; }, scrollIntoView() { this.scrolled = true; } });
+    const doc = { getElementById(id) { return els[id] || (els[id] = mk()); }, createElement() { return mk(); }, createTextNode(t) { return { text: t }; },
+      head: mk(), readyState: 'loading' };
+    const storage = {};
+    const sb = { window: { ICHIMON: null, addEventListener() {} , TakkenProgress: provider === undefined ? undefined : { provider: () => provider, init: () => Promise.resolve(), set() {} } },
+      document: doc, location: { hostname: host, search, hash: hash || '', pathname: '/ichimon' },
+      navigator: { userAgent: '' }, history: { replaceState() {} }, localStorage: { getItem: k => storage[k] || null, setItem: (k, v) => { storage[k] = v; } },
+      Intl, Date, JSON, Promise, setTimeout, console };
+    vm.createContext(sb);
+    vm.runInContext(copy('questions.js'), sb);
+    sb.window.ICHIMON = sb.window.ICHIMON; // questions.js が設定
+    vm.runInContext(src.replace(/^if\(document\.readyState.*$/m, ''), sb);
+    return { els, sb };
+  }
+  const text = n => { let o = ''; (function w(x) { if (!x) return; if (x.text) o += x.text; if (x.textContent) o += x.textContent; (x.children || []).forEach(w); })(n); return o; };
+  // 未登録（?guest=1・試し用ホスト）：案内が出て、日の行き来は空、固定帯の記録は開かない
+  const g = run('localhost', '?guest=1&today=2027-01-12', null, '#kiroku');
+  assert.equal(g.els.cta.hidden, false);
+  assert.ok(text(g.els.cta).includes('続きは、LINE登録（無料）で'));
+  assert.equal(g.els.daynav.children.length, 0, '過去の日への行き来なし');
+  assert.equal(g.els['v-kiroku'].hidden, true); assert.equal(g.els['v-fukushu'].hidden, true); assert.equal(g.els['v-subete'].hidden, true);
+  assert.equal(g.els['v-today'].hidden, false);
+  // 本番ホストでは ?guest=1 は効かない（確認が終わるまでは今までの見え方）
+  const p = run('takken.mimiobo.com', '?guest=1', undefined, '');
+  assert.equal(p.els.cta.hidden, true);
+  assert.ok(p.els.daynav.children.length > 0);
+  // 登録ずみ（確認前・今までどおり）：案内なし・日の行き来あり・記録の画面が開く
+  const m = run('localhost', '?today=2027-01-12', 'line', '#kiroku');
+  assert.equal(m.els.cta.hidden, true);
+  assert.ok(m.els.daynav.children.length > 0);
+  assert.equal(m.els['v-kiroku'].hidden, false);
 });

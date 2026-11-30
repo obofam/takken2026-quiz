@@ -19,7 +19,7 @@
   let target='/roadmap';
   try{
     const n=JSON.parse(localStorage.getItem('takken2027-login-next'));
-    if(n&&typeof n.path==='string'&&n.expires>Date.now()&&/^(\/ep\/\d{1,3}|\/roadmap|\/kounyu\.html)$/.test(n.path))target=n.path;
+    if(n&&typeof n.path==='string'&&n.expires>Date.now()&&/^(\/ep\/\d{1,3}|\/roadmap|\/kounyu\.html|\/ichimon)$/.test(n.path))target=n.path;
   }catch{}
   try{localStorage.removeItem('takken2027-login-next');}catch{}
   location.replace(result==='ok'?target:'/login?auth='+encodeURIComponent(result));

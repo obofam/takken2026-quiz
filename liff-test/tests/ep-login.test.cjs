@@ -6,12 +6,12 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),prod=path.join(root,'..');
 const read=p=>fs.readFileSync(p,'utf8');
 const login=read(path.join(prod,'login/index.html')),cb=read(path.join(prod,'auth-callback.js'));
-const re=src=>{const m=src.match(/\/\^\(\\\/ep\\\/\\d\{1,3\}\|\\\/roadmap\|\\\/kounyu\\\.html\)\$\//);assert.ok(m,'許可リストの正規表現');return new RegExp(m[0].slice(1,-1));};
+const re=src=>{const m=src.match(/\/\^\(\\\/ep\\\/\\d\{1,3\}\|\\\/roadmap\|\\\/kounyu\\\.html\|\\\/ichimon\)\$\//);assert.ok(m,'許可リストの正規表現');return new RegExp(m[0].slice(1,-1));};
 
 test('login next: only /ep/<digits>, /roadmap and /kounyu.html are accepted (login page and auth-callback use the same rule)',()=>{
   for(const r of [re(login),re(cb)]){
-    for(const ok of ['/ep/2','/ep/10','/ep/999','/roadmap','/kounyu.html'])assert.ok(r.test(ok),ok);
-    for(const ng of ['//evil.example','https://evil.example/ep/2','/ep/2/../x','/api/session','/ep/abc','/ep/','/ep/2?x=1','/ep/2/','/roadmap/x','/ep/1234','','ep/2','/\\evil','/ep/2\n/x','/kounyu','/kounyuXhtml','/kounyu.html?x=1','/kounyu.html/','/kounyu.htmlx','//evil.example/kounyu.html','/x/kounyu.html'])assert.ok(!r.test(ng),JSON.stringify(ng));
+    for(const ok of ['/ep/2','/ep/10','/ep/999','/roadmap','/kounyu.html','/ichimon'])assert.ok(r.test(ok),ok);
+    for(const ng of ['//evil.example','https://evil.example/ep/2','/ep/2/../x','/api/session','/ep/abc','/ep/','/ep/2?x=1','/ep/2/','/roadmap/x','/ep/1234','','ep/2','/\\evil','/ep/2\n/x','/ichimon/','/ichimon?x=1','/ichimonx','/kounyu','/kounyuXhtml','/kounyu.html?x=1','/kounyu.html/','/kounyu.htmlx','//evil.example/kounyu.html','/x/kounyu.html'])assert.ok(!r.test(ng),JSON.stringify(ng));
   }
   // 売り場から来てログイン済みなら、LINEの外でもそのまま売り場へ戻る（回のページ・ロードマップは今までどおり戻さない）
   assert.match(login,/if \(NEXT === '\/kounyu\.html' && r\.json\.userId\) \{ location\.replace\(NEXT\); return; \}/);

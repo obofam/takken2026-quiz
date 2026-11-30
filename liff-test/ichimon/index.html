@@ -67,6 +67,10 @@ a{color:var(--cyan-dark)}
 .daynav button:disabled{color:#c9c9d0;cursor:default}
 .daynav .d{font-size:15px;font-weight:700;text-align:center}
 .daynav .d small{font-size:11px;font-weight:700;color:var(--cyan-dark);background:var(--cyan-soft);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+a.btn{display:inline-block;text-decoration:none;line-height:1.6}
+.cta .btn{margin-top:4px}
+.cta .login-line{margin:10px 0 0;font-size:14px;line-height:1.7;color:#6B6B76}
+.cta .login-line a{color:var(--ink,#141B21);text-decoration:underline;text-underline-offset:2px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{flex:1 1 0;height:56px;font:inherit;font-size:13px;font-weight:400;color:var(--sub);background:none;border:0;cursor:pointer;touch-action:manipulation}
 .tabs button[aria-current="page"]{color:var(--cyan);font-weight:700}
@@ -75,13 +79,16 @@ a{color:var(--cyan-dark)}
 <body>
 <main>
 <h1>○×1日1問</h1>
-<div class="view" id="v-today"><div class="daynav" id="daynav"></div><section class="card" id="today"></section></div>
+<div class="view" id="v-today"><div class="daynav" id="daynav"></div><section class="card" id="today"></section><section class="card cta" id="cta" hidden></section></div>
 <div class="view" id="v-kiroku" hidden><section class="card" id="record"></section></div>
 <div class="view" id="v-fukushu" hidden><section class="card" id="redo"></section></div>
 <div class="view" id="v-subete" hidden><section class="card" id="all"></section></div>
 </main>
 <nav class="tabs" id="tabs" aria-label="画面の切り替え"></nav>
-<script src="questions.js"></script>
+<script data-loader>
+/* 住所の最後に / が無い（/ichimon）と、相対の questions.js が1つ上を読みにいって404になる。どちらの住所でも同じ場所から読む */
+(function(){ var p=location.pathname.replace(/index\.html$/,""); if(p.slice(-1)!=="/") p+="/"; document.write('<script src="'+p+'questions.js"><\/script>'); })();
+</script>
 <script>
 (function(){
 "use strict";
@@ -110,6 +117,22 @@ function getToday(){
   return t;
 }
 var TODAY = getToday();
+
+/* LINE登録の有無。登録ずみ＝ログインの記録の部品（TakkenProgress）がログインを確認できた人（provider が入る）。
+   確認が終わるまでは今までの見え方のまま（登録ずみの人の画面を一瞬でも変えない）。
+   確認が終わって provider が無い・部品が読めない人は「登録なし」＝今日の1問だけ。
+   ?guest=1 は本番ホスト以外でだけ有効（登録なしの見え方を強制）。 */
+var ICHIMON_LINE_URL = "https://lin.ee/q7FbZoo"; /* いまは「図解と3問」と同じ友だち追加の経路リンク。1日1問用の経路リンクができたら差し替え */
+var access = {known:false, guest:false};
+var FORCE_GUEST = (location.hostname !== "takken.mimiobo.com") && /[?&]guest=1(?:&|$)/.test(location.search);
+if(FORCE_GUEST){ access.known = true; access.guest = true; }
+function isGuest(){ return access.known && access.guest; }
+function settleAccess(){
+  var who = null;
+  if(!FORCE_GUEST){ try{ who = window.TakkenProgress && TakkenProgress.provider(); }catch(e){} }
+  /* 案内を出すのは LINE の外から開いた人だけ（Kei 11/30）。LINE の中（リッチメニュー）では出さない */
+  access.known = true; access.guest = FORCE_GUEST || (!who && !/\sLine\//i.test(navigator.userAgent || ""));
+}
 function jpDate(s){
   var a=s.split("-"), d=new Date(Date.UTC(+a[0],+a[1]-1,+a[2]));
   return (+a[1])+"月"+(+a[2])+"日（"+WD[d.getUTCDay()]+"）";
@@ -236,6 +259,7 @@ function canNext(){ return canView(addDays(viewDay,1)); }
 function goDay(day){ viewDay=day; renderToday(); }
 function renderDayNav(){
   var nav=document.getElementById("daynav"); clear(nav);
+  if(isGuest()) return;   /* 登録なしは今日の1問だけ */
   var pb=el("button",null,"‹ 前の日"); pb.type="button"; pb.disabled=!canPrev();
   pb.addEventListener("click",function(){ if(canPrev()) goDay(prevDay()); });
   var d=el("span","d",jpDate(viewDay));
@@ -246,7 +270,21 @@ function renderDayNav(){
 }
 
 /* 1日1問（表示中の日の1問） */
+function renderCta(){
+  var c=document.getElementById("cta"); clear(c);
+  c.hidden = !isGuest();
+  if(!isGuest()) return;
+  c.appendChild(el("h2",null,"続きは、LINE登録（無料）で"));
+  c.appendChild(el("p",null,"これまでの問題・記録・復習が使えます。毎朝の1問もLINEから開けます。"));
+  var a=el("a","btn","LINEで登録する"); a.href=ICHIMON_LINE_URL; a.target="_blank"; a.rel="noopener";
+  c.appendChild(a);
+  /* 登録済の方の入口（LINE の外で開いた登録者向け。Kei 11/30）。本番は /login?next=/ichimon、試し用は /account.html */
+  var lp=el("p","login-line"); var la=el("a",null,"登録済の方はログイン"); la.href=(location.hostname==="takken.mimiobo.com")?"/login?next=/ichimon":"/account.html";
+  lp.appendChild(la); lp.appendChild(document.createTextNode("（初回は認証画面が出ます）")); c.appendChild(lp);
+}
 function renderToday(){
+  if(isGuest()) viewDay=TODAY;
+  renderCta();
   renderDayNav();
   var card = document.getElementById("today"); clear(card);
   var isToday = (viewDay===TODAY);
@@ -263,7 +301,7 @@ function renderToday(){
     id = D.schedule[viewDay];
   }
   if(!id){
-    card.appendChild(el("p",null,"まだ解いた問題がありません。「すべて」から解けます。"));
+    card.appendChild(el("p",null,(isGuest()?"まだ解いた問題がありません。":"まだ解いた問題がありません。「すべて」から解けます。")));
     return;
   }
   var host = el("div"); card.appendChild(host);
@@ -393,6 +431,7 @@ function refreshAll(){ renderRecord(); if(!redoQueue) renderRedo(); renderAllLis
 var TABS=[{k:"ichimon",n:"1日1問",v:"v-today"},{k:"kiroku",n:"記録",v:"v-kiroku"},{k:"fukushu",n:"復習",v:"v-fukushu"},{k:"subete",n:"すべて",v:"v-subete"}];
 function hashKey(){
   var h=(location.hash||"").replace(/^#/,"");
+  if(isGuest()) return "ichimon";   /* 登録なしは記録・復習・すべてを開かない */
   for(var j=0;j<TABS.length;j++) if(TABS[j].k===h) return h;
   return "ichimon";
 }
@@ -409,6 +448,13 @@ function showTab(key){
   TABS.forEach(function(t){
     var b=el("button",null,t.n); b.type="button"; b.dataset.k=t.k;
     b.addEventListener("click",function(){
+      if(isGuest() && t.k!=="ichimon"){
+        /* 登録なし：画面は開かず、今日の1問の下の案内へ寄せる */
+        try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+        showTab("ichimon");
+        var cta=document.getElementById("cta"); if(cta && cta.scrollIntoView) cta.scrollIntoView({block:"center"});
+        return;
+      }
       try{ history.replaceState(null,"",t.k==="ichimon"?location.pathname+location.search:"#"+t.k); }catch(e){}
       showTab(t.k); window.scrollTo(0,0);
     });
@@ -425,6 +471,12 @@ function pgLoad(src){
     var sc = document.createElement("script"); sc.src = src; sc.async = true; sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc);
   });
 }
+/* ログインの確認が終わったとき（と記録が届いたとき）に、登録の有無で画面を描き直す */
+function onAccess(){
+  var was = access.known ? access.guest : null;
+  if(!FORCE_GUEST) settleAccess();
+  if(was !== access.guest || was === null){ renderToday(); refreshAll(); showTab(hashKey()); }
+}
 function pgStart(){
   var prod = location.hostname === "takken.mimiobo.com";
   /* 本番の LIFF ID はロードマップと同じ。試し用のホストでは試し用の LIFF ID */
@@ -438,7 +490,7 @@ function pgStart(){
       pgReady = true;
       pgQueue.splice(0).forEach(function(q){ TakkenProgress.set("ox", q[0], q[1]); });
       return p;
-    }).catch(function(){});
+    }).catch(function(){}).then(onAccess);
 }
 if(document.readyState === "complete"){ setTimeout(pgStart, 0); } else { window.addEventListener("load", function(){ setTimeout(pgStart, 0); }); }
 })();
