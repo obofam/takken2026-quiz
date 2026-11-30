@@ -61,6 +61,7 @@
       <p class="msg err" id="authErr" role="alert" hidden>ログインできませんでした。もう一度、メールアドレスを入れてください。</p>
       <div id="lineBox">
         <a class="btn" id="lineLink" href="https://liff.line.me/2012583516-7vmvMorb/roadmap" data-umami-event="login-line">LINEで開く</a>
+        <button type="button" class="btn o" id="btnLineLogin" data-umami-event="login-line-web">LINEでログイン</button>
         <p class="or">または、メールで</p>
       </div>
       <label for="email">メールアドレス</label>
@@ -87,6 +88,7 @@
   var NEXT_KEY = 'takken2027-login-next';
   var validNext = function (v) { return typeof v === 'string' && /^(\/ep\/\d{1,3}|\/roadmap|\/kounyu\.html|\/ichimon)$/.test(v); };
   var NEXT = (function () { var v = new URLSearchParams(location.search).get('next'); return validNext(v) ? v : ''; })();
+  var VIA = new URLSearchParams(location.search).get('via') === 'line';
   function say(t, err) { var m = $('msg'); m.textContent = t || ''; m.hidden = !t; m.className = 'msg' + (err ? ' err' : ''); }
   function lget(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
   function api(url, method, body) {
@@ -166,6 +168,19 @@
     });
   }
 
+  /* LINEの外で「LINEでログイン」を押して戻ってきたとき：自分でLINEログインを選んだので、LINEの外でもIDトークンでセッションを作る。
+     liff.init が終わるまで via / next は消さない（init が liff.state や code を読むため） */
+  function viaLineReturn() {
+    return loadScript('https://static.line-scdn.net/liff/edge/2/sdk.js').then(function () { return window.liff.init({ liffId: LIFF_ID }); }).then(function () {
+      var q = new URLSearchParams(location.search); q.delete('via');
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+      var L = window.liff;
+      if (!L.isLoggedIn()) { return 'none'; }
+      var tok = L.getIDToken(); if (!tok) { return 'none'; }
+      return api('/api/session', 'POST', { idToken: tok }).then(function (r) { return r.ok ? 'ok' : 'none'; });
+    });
+  }
+
   function start() {
     captureLink();
     if (NEXT) {
@@ -177,12 +192,13 @@
     authFailed = !!code && code !== 'ok';
     var link = pendingLink();
     if (link === null) { clearLink(); say('まとめられませんでした。もう一度、はじめからお試しください。', true); link = undefined; }
-    var step = link ? viaLine(link) : (inLine ? viaLine(null) : Promise.resolve(lget(HINT) ? 'ok' : 'none'));
+    var step = link ? viaLine(link) : (VIA ? viaLineReturn() : inLine ? viaLine(null) : Promise.resolve(lget(HINT) ? 'ok' : 'none'));
     step.catch(function () { return lget(HINT) ? 'ok' : 'none'; }).then(function (r) {
       if (r === 'redirect') { return; }
       if (r === 'linkfail') { say('まとめられませんでした。もう一度、はじめからお試しください。', true); }
       if (r === 'linked') { say('LINEとメールの記録を、1つにまとめました。'); }
-      if (r === 'none') { showOut(); return; }
+      if (r === 'none') { if (VIA) { authFailed = true; } showOut(); return; }
+      if (VIA && NEXT) { location.replace(NEXT); return; }
       return paintSession();
     });
   }
@@ -205,6 +221,13 @@
       try { sessionStorage.setItem(SLOT, JSON.stringify({ token: r.json.linkToken, expires: Date.now() + 600000 })); } catch (_) {}
       location.href = 'https://liff.line.me/' + LIFF_ID + '/login#link=' + r.json.linkToken;
     }, function () { say(fail, true); });
+  });
+  $('btnLineLogin').addEventListener('click', function () {
+    var b = $('btnLineLogin'), fail = 'LINEでログインできませんでした。時間をおいて、もう一度お試しください。';
+    b.disabled = true;
+    loadScript('https://static.line-scdn.net/liff/edge/2/sdk.js').then(function () { return window.liff.init({ liffId: LIFF_ID }); }).then(function () {
+      window.liff.login({ redirectUri: location.origin + '/login?via=line' + (NEXT ? '&next=' + encodeURIComponent(NEXT) : '') });
+    }).catch(function () { say(fail, true); b.disabled = false; });
   });
   $('btnOut').addEventListener('click', function () {
     api('/api/session', 'DELETE', {}).then(function () {}, function () {}).then(function () {

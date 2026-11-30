@@ -50,3 +50,19 @@ test('ep pages: 3 entrances for the not-registered view (top row, figure box, pa
   // 試し用の型は account.html を指す（試し用には /login が無い）。本番の型は /login?next=
   assert.ok(!fs.existsSync(path.join(root,'login')));
 });
+test('login: LINEの外でも「LINEでログイン」で入れる（via=line で戻ったら isInClient に関係なく idToken を POST し、成功したら next へ）',()=>{
+  assert.match(login,/<button type="button" class="btn o" id="btnLineLogin"[^>]*>LINEでログイン<\/button>/);
+  assert.ok(login.indexOf('id="btnLineLogin"')>login.indexOf('id="lineBox"'));// lineBox の中（LINEの中では出ない）
+  assert.match(login,/liff\.login\(\{ redirectUri: location\.origin \+ '\/login\?via=line' \+ \(NEXT \? '&next=' \+ encodeURIComponent\(NEXT\) : ''\) \}\)/);
+  const f=login.slice(login.indexOf('function viaLineReturn'),login.indexOf('function start()'));
+  assert.ok(f.includes("liff.init({ liffId: LIFF_ID })"));
+  assert.ok(!f.includes('isInClient'));
+  assert.match(f,/liff\.isLoggedIn\(\)/);
+  assert.match(f,/api\('\/api\/session', 'POST', \{ idToken: tok \}\)/);
+  assert.ok(f.indexOf('liff.init')<f.indexOf("q.delete('via')"));// init が終わるまで via を消さない
+  assert.ok(f.includes('history.replaceState'));
+  assert.match(login,/VIA \? viaLineReturn\(\)/);
+  assert.match(login,/if \(VIA && NEXT\) \{ location\.replace\(NEXT\); return; \}/);
+  assert.match(login,/inLine \? viaLine\(null\)/);// LINEの中の流れは今までどおり
+  assert.match(login,/if \(!link && !L\.isInClient\(\)\) \{ return 'none'; \}/);
+});
