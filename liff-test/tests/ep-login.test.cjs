@@ -20,6 +20,10 @@ test('login next: only /ep/<digits>, /roadmap and /kounyu.html are accepted (log
   assert.match(login,/id="lineLink" href="https:\/\/liff\.line\.me\/2012583516-7vmvMorb\/roadmap"/);// 無いときは今までどおり
   assert.match(login,/localStorage\.setItem\(NEXT_KEY/);assert.match(cb,/takken2027-login-next/);
   assert.match(cb,/let target='\/roadmap'/);// 既定の行き先は変えない
+  assert.match(login,/next: NEXT/);// メールのリンク自体に戻り先を載せる
+  assert.match(cb,/new URLSearchParams\(location\.search\)\.get\('next'\)/);
+  assert.ok(cb.indexOf("get('next')")<cb.indexOf('history.replaceState'));// クエリが消える前に読む
+  assert.match(cb,/if\(typeof queryNext==='string'&&OK\.test\(queryNext\)\)target=queryNext;\s*else try\{/);// クエリが localStorage より先
   assert.match(login,/<p class="or" id="mailNote" hidden>メールで受け取っている方は、メールの中のリンクから開くと、続きが出ます。<\/p>/);
   assert.match(login,/mailNote'\)\.hidden = !\/\^\\\/ep\\\/\/\.test\(NEXT\)/);// /ep/ のときだけ出す
 });

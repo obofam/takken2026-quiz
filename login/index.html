@@ -194,7 +194,7 @@
     b.disabled = true;
     /* メールのリンクを同じブラウザで開いたとき、ログインのあとで戻る先（1時間だけ有効） */
     try { if (NEXT) { localStorage.setItem(NEXT_KEY, JSON.stringify({ path: NEXT, expires: Date.now() + 3600000 })); } else { localStorage.removeItem(NEXT_KEY); } } catch (_) {}
-    api('/api/email', 'POST', { email: inp.value, link: false }).then(function (r) {
+    api('/api/email', 'POST', NEXT ? { email: inp.value, link: false, next: NEXT } : { email: inp.value, link: false }).then(function (r) {
       if (r.ok) { say('メールを送りました。届いたリンクを押してください。'); } else { say(fail, true); }
     }, function () { say(fail, true); }).then(function () { b.disabled = false; });
   });

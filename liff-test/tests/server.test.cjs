@@ -134,6 +134,15 @@ test('email request uses normalized allowlist and fixed callback and clears any 
   const line=res.headers['Set-Cookie'][0];assert.match(line,/HttpOnly; SameSite=Lax/);
   assert.match(line,/^mimiobo_email_flow=;.*Max-Age=0/);
 });
+test('email request carries a whitelisted next in redirect_to; invalid next is silently ignored',async()=>{
+  const seen=[];
+  mock((u)=>{if(u.pathname.endsWith('/allowlist'))return [{}];seen.push(u.searchParams.get('redirect_to'));return {};});
+  for(const next of ['/kounyu.html','/ep/12','/roadmap','/ichimon','//evil.example','https://evil.example','/ep/1234','/kounyu.html?x=1',123,null,{}]){
+    const res=response();await emailApi(request({email:address,next}),res);assert.equal(res.code,200);
+  }
+  const base='http://localhost:3000/auth-callback.html';
+  assert.deepEqual(seen,[base+'?next=%2Fkounyu.html',base+'?next=%2Fep%2F12',base+'?next=%2Froadmap',base+'?next=%2Fichimon',base,base,base,base,base,base,base]);
+});
 test('disallowed email never requests an OTP',async()=>{
   mock(u=>{assert.equal(u.pathname,'/rest/v1/allowlist');return [];});
   const res=response();await emailApi(request({email:address}),res);assert.equal(res.code,403);
