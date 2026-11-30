@@ -14,7 +14,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans JP",system-ui,"Hiragino Sans","Yu Gothic",sans-serif;font-size:15px;line-height:1.8}
-main{max-width:720px;margin:0 auto;padding:20px 16px calc(56px + env(safe-area-inset-bottom) + 24px)}
+main{max-width:720px;margin:0 auto;padding:20px 16px calc(72px + env(safe-area-inset-bottom) + 24px)}
 h1{font-size:20px;font-weight:900;line-height:1.4;margin:0 0 14px}
 [hidden]{display:none!important}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 8px rgba(20,27,33,.04);padding:16px;margin:0 0 14px}
@@ -74,15 +74,22 @@ a.btn{display:inline-block;text-decoration:none;line-height:1.6}
 .h1-sub{font-size:.6em;font-weight:700;color:#6B6B76;margin-left:2px}
 .cta .login-line{margin:10px 0 0;font-size:14px;line-height:1.7;color:#6B6B76}
 .cta .login-line a{color:var(--ink,#141B21);text-decoration:underline;text-underline-offset:2px}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{flex:1 1 0;height:56px;font:inherit;font-size:13px;font-weight:400;color:var(--sub);background:none;border:0;cursor:pointer;touch-action:manipulation}
-.tabs button[aria-current="page"]{color:var(--cyan);font-weight:700}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:8px;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+/* 下の帯は4つのボタン（押せると分かる形に。Kei 11/30）。選んでいる所は水色で塗る */
+.tabs button{flex:1 1 0;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:12px;font-weight:700;line-height:1.2;color:var(--cyan-dark);background:#fff;border:1.5px solid var(--cyan);border-radius:12px;box-shadow:0 2px 0 var(--cyan-soft);cursor:pointer;touch-action:manipulation;transition:transform .08s,box-shadow .08s}
+.tabs button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button:active{transform:translateY(2px);box-shadow:none}
+.tabs button[aria-current="page"]{color:#fff;background:var(--cyan);box-shadow:0 2px 0 var(--cyan-dark)}
+/* 記録の見え方の見本（登録なしの人にだけ） */
+.sample .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin-left:8px;vertical-align:middle}
+.sample .row{cursor:default}
+.sample .sub{margin:0 0 12px}
 </style>
 </head>
 <body>
 <main>
 <h1>○×1日1問<small class="h1-sub">（毎日更新）</small></h1>
-<div class="view" id="v-today"><div class="daynav" id="daynav"></div><section class="card" id="today"></section><section class="card cta" id="cta" hidden></section></div>
+<div class="view" id="v-today"><div class="daynav" id="daynav"></div><section class="card" id="today"></section><section class="card cta" id="cta" hidden></section><section class="card sample" id="sample" hidden></section></div>
 <div class="view" id="v-kiroku" hidden><section class="card" id="record"></section></div>
 <div class="view" id="v-fukushu" hidden><section class="card" id="redo"></section></div>
 <div class="view" id="v-subete" hidden><section class="card" id="all"></section></div>
@@ -274,6 +281,7 @@ function renderDayNav(){
 
 /* 1日1問（表示中の日の1問） */
 function renderCta(){
+  renderSample();
   var c=document.getElementById("cta"); clear(c);
   c.hidden = !isGuest();
   if(!isGuest()) return;
@@ -281,7 +289,7 @@ function renderCta(){
   c.appendChild(el("p",null,"これまでの問題・記録・復習が使えます。"));
   /* 登録すると届くもの（Kei 11/30）。7日間は11/30から配信中・放送は2027-01-04から */
   var ul=el("ul","cta-list");
-  ["登録から7日間、毎朝「今日やること」が1つ届きます。",
+  ["登録から7日間、毎朝「今日はこれだけ」が1つ届きます。",
    "1月4日からは毎週月曜に、音声と図解、テーマに沿った○×3問が届きます。学習のペースづくりに。",
    "毎日の○×1問も、LINEから開けます。"].forEach(function(t){ ul.appendChild(el("li",null,t)); });
   c.appendChild(ul);
@@ -290,6 +298,33 @@ function renderCta(){
   /* 登録済の方の入口（LINE の外で開いた登録者向け。Kei 11/30）。本番は /login?next=/ichimon、試し用は /account.html */
   var lp=el("p","login-line"); var la=el("a",null,"登録済の方はログイン"); la.href=(location.hostname==="takken.mimiobo.com")?"/login?next=/ichimon":"/account.html";
   lp.appendChild(la); lp.appendChild(document.createTextNode("（初回は認証画面が出ます）")); c.appendChild(lp);
+}
+/* 記録の見え方の見本（登録なしの人にだけ。数字は見本で、本人の記録ではない。Kei 11/30） */
+function renderSample(){
+  var c=document.getElementById("sample"); if(!c) return; clear(c);
+  c.hidden = !isGuest();
+  if(!isGuest()) return;
+  c.appendChild(el("p","lab","SAMPLE"));
+  var h=el("h2",null,"記録の見え方"); h.appendChild(el("span","tag","見本")); c.appendChild(h);
+  c.appendChild(el("p","sub","登録すると、解いた問題と正解・不正解がこのように残ります。"));
+  var nums=el("div","nums");
+  var a=el("div"); a.appendChild(el("b",null,"12問")); a.appendChild(el("span",null,"解いた問題")); nums.appendChild(a);
+  var b=el("div"); b.appendChild(el("b",null,"75%")); b.appendChild(el("span",null,"正解率")); nums.appendChild(b);
+  c.appendChild(nums);
+  var S={gyoho:[5,4],kenri:[4,3],horei:[2,1],zei:[1,1]};
+  FIELDS.forEach(function(f){
+    var p=S[f.k], row=el("div","fr "+f.c);
+    row.appendChild(el("span","n",f.n));
+    row.appendChild(el("span",null,p[0]+"問中"+p[1]+"問正解"));
+    var bar=el("div","bar"), fill=el("i"); fill.style.width=Math.round(p[1]/p[0]*100)+"%"; bar.appendChild(fill);
+    row.appendChild(bar); c.appendChild(row);
+  });
+  [[0,1],[-1,0],[-2,1]].forEach(function(x){
+    var r=el("div","row");
+    r.appendChild(el("span","t",jpDate(addDays(TODAY,x[0]))));
+    r.appendChild(el("span","s "+(x[1]?"ok":"ng"),x[1]?"正解":"不正解"));
+    c.appendChild(r);
+  });
 }
 function renderToday(){
   if(isGuest()) viewDay=TODAY;
@@ -444,6 +479,7 @@ function hashKey(){
   for(var j=0;j<TABS.length;j++) if(TABS[j].k===h) return h;
   return "ichimon";
 }
+var TAB_ICON={ichimon:'<circle cx="7.5" cy="12" r="4.5"/><path d="M15 7.5l6 9M21 7.5l-6 9"/>',kiroku:'<path d="M5 20v-7M12 20V5M19 20v-11"/>',fukushu:'<path d="M19 12a7 7 0 1 1-2.2-5.1"/><path d="M19 4v4h-4"/>',subete:'<path d="M5 7h14M5 12h14M5 17h14"/>'};
 function showTab(key){
   var bs=document.getElementById("tabs").querySelectorAll("button");
   TABS.forEach(function(t,j){
@@ -455,7 +491,8 @@ function showTab(key){
 (function(){
   var bar=document.getElementById("tabs");
   TABS.forEach(function(t){
-    var b=el("button",null,t.n); b.type="button"; b.dataset.k=t.k;
+    var b=el("button"); b.type="button"; b.dataset.k=t.k;
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(TAB_ICON[t.k]||"")+'</svg>'; b.appendChild(el("span",null,t.n));
     b.addEventListener("click",function(){
       if(isGuest() && t.k!=="ichimon"){
         /* 登録なし：画面は開かず、今日の1問の下の案内へ寄せる */
