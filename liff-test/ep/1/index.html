@@ -330,6 +330,10 @@ body.member .kk-gate{display:none}
 .tcard .tt{display:block;font-size:19px;font-weight:900;color:var(--ink);line-height:1.4}
 .tcard .td{display:block;font-size:16px;line-height:1.7;margin-top:4px}
 .tcard .tgo{display:block;margin-top:14px;text-align:center;background:var(--ink);color:#fff;font-weight:900;font-size:16px;line-height:1.4;border-radius:999px;padding:12px 18px}
+.tbox .tcard{margin-top:22px}
+.tbuy{display:block;margin-top:10px;text-align:center;background:#fff;color:var(--ink);border:2px solid var(--ink);font-weight:900;font-size:16px;line-height:1.4;border-radius:999px;padding:10px 18px;text-decoration:none}
+.is-buyer .tbuy{display:none !important}
+@media print{.tbuy{display:none !important}}
 .line-inv,.line-card{background:#fff;border:1.5px solid var(--sky);border-radius:14px;padding:12px 14px}
 .line-inv{margin-top:10px}
 .line-inv p,.line-card p{margin:0 0 10px;font-size:14px;line-height:1.7}
@@ -779,12 +783,14 @@ span.rs:not(.pill):not(.go),b.rs{padding:.1em 2px;margin:0 -1px}
     <h2 class="sec-h">過去問1選</h2>
     <div class="next-box only-a"><p><a href="https://lin.ee/q7FbZoo" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">LINE</a><span class="nk">か</span><a href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="ep-mail" data-umami-event-ep="1" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">メール</a><span class="nk">に登録すると、</span><span class="nk">この回のテーマに沿った過去問を</span><span class="nk">解いていただけます。</span></p><p class="login-line"><a href="/account.html" data-umami-event="ep-login" data-umami-event-ep="1">登録済の方はこちら</a></p></div>
     <div class="slot" id="slot-kk"></div><div class="next-box only-open1" id="open1-note"><p><span class="nk">第2回からは、</span><span class="nk"><a href="https://lin.ee/q7FbZoo" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">LINE</a>か<a href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="ep-mail" data-umami-event-ep="1" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">メール</a>の</span><span class="nk">登録（無料）で</span><span class="nk">開きます。</span></p></div>
-    <a class="tcard" href="https://takken.mimiobo.com/ep/1/text" data-umami-event="ep-text" data-umami-event-ep="1">
+    <div class="tbox"><a class="tcard" href="https://takken.mimiobo.com/ep/1/text" data-umami-event="ep-text" data-umami-event-ep="1">
       <span class="tlab">有料版の見本</span>
       <span class="tbody"><img src="https://takken.mimiobo.com/ep/1/text/a4-p1.webp" alt="" width="800" height="1133" loading="lazy">
         <span class="tmid"><span class="tt">やさしいテキスト</span><span class="td"><span class="nk">放送を聴きながら</span><span class="nk">見られるテキストです。</span><br><span class="nk">図をすべて・</span><span class="nk">今回の数字・</span><span class="nk">赤シートつき。</span></span><span class="tcount"><span class="nk">この回は、</span><span class="nk">図解があと3枚、</span><span class="nk">赤シートが30か所。</span></span></span></span>
       <span class="tgo">見本を見る</span>
     </a>
+    <a class="tbuy" href="/kounyu.html" data-umami-event="ep-text-buy" data-umami-event-ep="1">購入する</a>
+    </div>
   </section>
 
   <section class="sec" id="plan">
@@ -931,7 +937,7 @@ span.rs:not(.pill):not(.go),b.rs{padding:.1em 2px;margin:0 -1px}
       kb.hidden = false;
     } else {
       if (oxDid.card) { return; }
-      var card = document.querySelector('#honban a.tcard'), kr = document.getElementById('kirokuBox');
+      var card = document.querySelector('#honban a.tcard'), kr = document.getElementById('kirokuBox'); if (card && card.parentNode && card.parentNode.classList.contains('tbox')) { card = card.parentNode; } /* 売り場への入口がある（購入する）ときは、囲みごと動かす */
       if (!card || !kr || !kr.parentNode) { return; }
       oxDid.card = true;
       card.setAttribute('data-umami-event', 'ep-ox-text');

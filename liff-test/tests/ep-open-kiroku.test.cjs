@@ -28,7 +28,7 @@ test('open-all: only episode 1 is opened to everyone (OPEN_ALL true + the one-li
   assert.ok(note[0].includes('<a href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="ep-mail" data-umami-event-ep="1" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">メール</a>'));
   assert.doesNotMatch(note[0],NG);
   // 置き場所：過去問1選（#slot-kk）のすぐ下、やさしいテキストのカードの上
-  assert.match(h1,/<div class="slot" id="slot-kk"><\/div><div class="next-box only-open1" id="open1-note">[\s\S]*?<\/div>\s*<a class="tcard"/);
+  assert.match(h1,/<div class="slot" id="slot-kk"><\/div><div class="next-box only-open1" id="open1-note">[\s\S]*?<\/div>\s*(?:<div class="tbox">)?<a class="tcard"/);// 売り場への入口がオンのときは、カードが div.tbox に入る
   // 登録なしで全部開けた状態（is-open1）：一文は出す／下の登録の案内（line-card）は残す／登録済の入口が line-card の中に1つ
   assert.match(h1,/\.only-open1\{display:none\}/);
   assert.match(h1,/\.is-open1 \.only-open1\{display:block\}/);

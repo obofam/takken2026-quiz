@@ -27,6 +27,8 @@ a{color:var(--ink);text-underline-offset:2px}
 .smp-h{font-size:22px;font-weight:900;line-height:1.4;margin-top:8px;color:var(--text)}
 .smp-lead{font-size:15px;line-height:1.8;margin-top:8px;text-align:left}
 .smp-prep{font-size:13px;line-height:1.7;color:#4F5963;margin-top:6px;text-align:left}
+.smp-prep.smp-open{font-size:15px}
+.smp-buy{display:block;width:fit-content;margin:14px auto 0;background:var(--ink);color:#fff;font-weight:900;font-size:16px;line-height:1.4;border-radius:999px;padding:12px 32px;text-decoration:none}
 /* 違いの表（roadmap/index.html と同じ） */
 .tiers{--card:#fff;--line:#D9E0E6;--muted:#56636E;--cyan-dark:#0EA2C2;--text:#2B3A46;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px rgba(43,58,70,.08);padding:12px 16px 6px;color:var(--text);line-height:1.75}
 .tiers h2{font-size:1rem;font-weight:700;margin-bottom:4px;line-height:1.5}
@@ -202,13 +204,14 @@ a.lbtn,.lbtn.gate-btn{cursor:pointer;text-decoration:none}
     <span class="smp-tag">有料版の見本</span>
     <h1 class="smp-h">やさしいテキスト　第1回　<span class="nb">宅建業と免許</span></h1>
     <p class="smp-lead">これを見ながら放送を聴くと、より理解が深まるように作っています。無料の図解は、このテキストからの抜粋です。</p>
-    <p class="smp-prep">このテキストは準備中です。第1回を、見本として公開しています。</p>
+    <p class="smp-prep smp-open">第1回を、見本として公開しています。</p>
+    <a class="smp-buy" href="/kounyu.html" data-umami-event="text-sample-buy" data-umami-event-ep="1">購入する</a>
   </header>
 
   <section class="tiers" aria-label="図解と3問のページで見られるもの">
     <h2><span class="nb">【図解と3問】のページで</span><span class="nb">見られるもの</span></h2>
     <table class="tt">
-      <thead><tr><th></th><th><span class="nb">登録</span><span class="nb">なし</span></th><th><span class="nb">LINE・</span><span class="nb">メール</span><small><span class="nb">登録・</span><span class="nb">無料</span></small></th><th><span class="nb">やさしい</span><span class="nb">テキスト</span><small><span class="nb">有料・</span><span class="nb">準備中</span></small></th></tr></thead>
+      <thead><tr><th></th><th><span class="nb">登録</span><span class="nb">なし</span></th><th><span class="nb">LINE・</span><span class="nb">メール</span><small><span class="nb">登録・</span><span class="nb">無料</span></small></th><th><span class="nb">やさしい</span><span class="nb">テキスト</span><small><span class="nb">有料</span></small></th></tr></thead>
       <tbody>
         <tr><th>図解</th><td class="w"><span class="nb">最初の</span><span class="nb">1枚</span></td><td class="w"><span class="nb">続き</span><span class="nb">あり</span></td><td class="w">全部</td></tr>
         <tr><th>○×3問</th><td class="y"><span aria-label="見られる">○</span></td><td class="y"><span aria-label="見られる">○</span></td><td class="y"><span aria-label="見られる">○</span></td></tr>
