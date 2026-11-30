@@ -276,8 +276,17 @@ test('sample page (ep/1/text): wording rules - no 寄り道 as a selling point, 
   assert.match(html,/登録無料です。/);
   assert.match(html,/有料版の見本/);assert.match(html,/やさしいテキスト　第1回　<span class="nb">宅建業と免許<\/span><\/h1>/);
   assert.match(html,/これを見ながら放送を聴くと、より理解が深まるように作っています。無料の図解は、このテキストからの抜粋です。/);
-  assert.match(html,/このテキストは準備中です。第1回を、見本として公開しています。/);
-  assert.match(html,/テキスト<\/span><small><span class="nb">有料・<\/span><span class="nb">準備中/);
+  // 売り場への入口（ep-config.mjs の URIBA_OPEN）：オフ＝「準備中」のまま・売り場へのリンクなし／オン＝「準備中」なし・「購入する」で売り場へ
+  const uribaOpen=/export const URIBA_OPEN = true;/.test(fs.readFileSync(path.join(__dirname,'../scripts/ep-config.mjs'),'utf8'));
+  if(uribaOpen){
+    assert.match(html,/<p class="smp-prep smp-open">第1回を、見本として公開しています。<\/p>/);
+    assert.match(html,/<a class="smp-buy" href="\/kounyu\.html"[^>]*>購入する<\/a>/);
+    assert.doesNotMatch(html,/準備中/);
+  }else{
+    assert.match(html,/このテキストは準備中です。第1回を、見本として公開しています。/);
+    assert.match(html,/テキスト<\/span><small><span class="nb">有料・<\/span><span class="nb">準備中/);
+    assert.doesNotMatch(html,/kounyu/);
+  }
   // 検索に出さない・計測は残す（名前は今までどおり）
   assert.match(html,/<meta name="robots" content="noindex, nofollow">/);
   assert.match(html,/<title>やさしいテキスト 第1回（見本）｜耳で覚える宅建2027<\/title>/);
@@ -289,7 +298,7 @@ test('sample page (ep/1/text): wording rules - no 寄り道 as a selling point, 
   assert.ok(fs.existsSync(path.join(sampleDir,'yasashii-text-01-a4.pdf')));
 });
 test('sample page (ep/1/text): the table has the 7 rows and the same marks as roadmap; the LINE/mail box has the same words',()=>{
-  const html=sample(),road=fs.readFileSync(path.join(__dirname,'../../roadmap/index.html'),'utf8');
+  const html=sample(),road=fs.readFileSync(path.join(__dirname,'../../roadmap/index.html'),'utf8').replace(/<!--\/?uriba:[a-z-]+-->/g,'');// 売り場への入口の出し分けの印（コメント）は比べない
   const table=h=>h.match(/<section class="tiers"[\s\S]*?<\/section>/)[0].replace(/\s*<p class="tt-note">[\s\S]*?<\/p>/,'');
   assert.equal(table(html),table(road));
   const body=table(html).match(/<tbody>[\s\S]*<\/tbody>/)[0];
@@ -298,7 +307,8 @@ test('sample page (ep/1/text): the table has the 7 rows and the same marks as ro
   assert.deepEqual(rows.map(r=>[...r.matchAll(/<td class="([yn])">/g)].map(m=>m[1]).join('')),['','yyy','nyy','nny','nny','nny','nny']);
   assert.deepEqual(plainText(rows[0]).replace(/^図解/,''),'最初の1枚続きあり全部');
   assert.doesNotMatch(table(html),/復習|使い方|寄り道/);
-  assert.match(plainText(table(html).match(/<thead>[\s\S]*?<\/thead>/)[0]),/^登録なしLINE・メール登録・無料やさしいテキスト有料・準備中$/);
+  assert.match(plainText(table(html).match(/<thead>[\s\S]*?<\/thead>/)[0]),/^登録なしLINE・メール登録・無料やさしいテキスト有料(・準備中)?$/);
+  assert.equal(/準備中/.test(plainText(table(html))),!/export const URIBA_OPEN = true;/.test(fs.readFileSync(path.join(__dirname,'../scripts/ep-config.mjs'),'utf8')));
   const cta=h=>h.match(/<section class="line-cta">[\s\S]*?<\/section>/)[0];
   const w=h=>plainText(cta(h).replace(/ data-umami[^>]*/g,''));
   assert.equal(w(html),w(road));

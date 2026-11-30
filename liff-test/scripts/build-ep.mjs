@@ -18,6 +18,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as CFG from './ep-config.mjs';
+import { applyUriba } from './uriba-switch.mjs';
 import { loadEpisodes } from './build-ep-yokoku.mjs';
 import { EP1_CSS_TAIL, ep1FixPage2, ep1WrapTm } from './ep-legacy.mjs';
 
@@ -753,7 +754,22 @@ const stripKiroku = js => js
   .replace(/    oxCount\(\);[^\n]*\n/, '');
 
 /* 回のページ一式（index.html・line-full.html・line-full.js）。mode は 'prod'（本番）か 'test'（試し用） */
-export function buildPages(m, text, ex, mode, built) {
+/* 売り場（/kounyu.html）への入口：スイッチは ep-config.mjs の URIBA_OPEN。uriba を渡すと、その回だけ上書きできる（試しの確認用・テスト用）。
+   オフのときは、型に入れる4つの値が全部空＝入口を付ける前と1バイトも変わらない。購入者の見え方（body.is-buyer）では「購入する」を出さない */
+const uribaVals = (ep, uriba) => uriba ? {
+  URIBA_CSS: `
+.tbox .tcard{margin-top:22px}
+.tbuy{display:block;margin-top:10px;text-align:center;background:#fff;color:var(--ink);border:2px solid var(--ink);font-weight:900;font-size:16px;line-height:1.4;border-radius:999px;padding:10px 18px;text-decoration:none}
+.is-buyer .tbuy{display:none !important}
+@media print{.tbuy{display:none !important}}`,
+  TBOX_A: '<div class="tbox">',
+  TBOX_B: `
+    <a class="tbuy" href="${CFG.URIBA_PATH}" data-umami-event="ep-text-buy" data-umami-event-ep="${ep}">購入する</a>
+    </div>`,
+  TBOX_JS: ` if (card && card.parentNode && card.parentNode.classList.contains('tbox')) { card = card.parentNode; } /* 売り場への入口がある（購入する）ときは、囲みごと動かす */`,
+} : { URIBA_CSS: '', TBOX_A: '', TBOX_B: '', TBOX_JS: '' };
+
+export function buildPages(m, text, ex, mode, built, uriba = CFG.URIBA_OPEN) {
   const { ep, json, data } = m;
   const test = mode === 'test';
   const sec = data.sections;
@@ -789,6 +805,7 @@ export function buildPages(m, text, ex, mode, built) {
     ...gateVals(ep, json.date, date, test, !!m.freeOnly),
     ...loginVals(ep, sample, test),
     MIHON_QS: test ? " + (mihon === 'kounyu' ? '&mihon=1' : '')" : '',
+    ...uribaVals(ep, uriba),
   });
   /* 先行公開の回：主ボタンは Spotify のまま。「他：」の行の stand.fm だけ、番組ページでなく stand.fm の回の住所に向ける */
   let index = indexRaw;
@@ -903,7 +920,7 @@ ${buyerBaseCss}${sheetCss}
   return { viewJsOut, viewCssOut, sheetJs, sheetCss, jumpBlock, pdfCss, dan };
 }
 
-export function buildSample(m, text, pages, shared) {
+export function buildSample(m, text, pages, shared, uriba = CFG.URIBA_OPEN) {
   const { json } = m;
   const { sheetJs, sheetCss, jumpBlock, pdfCss } = shared;
   const read = rel => readText(path.join(TEST_ROOT, rel));
@@ -913,7 +930,7 @@ export function buildSample(m, text, pages, shared) {
   const keyText = h => must(h.match(/<div class="key">[\s\S]*?<span class="t">([\s\S]*?)<\/span><\/div>/), '芯')[1];
   const cores = [pages.points.c1, pages.points.c2].map(p => pointCore(p.text));
   [p1, p2].forEach((p, i) => { if (plain(keyText(p)) !== plain(cores[i].replace(/<h2>[^<]*<\/h2>/, ''))) throw new Error('見本ページ：今日のポイントが芯と違う ' + (i + 1)); });
-  const road = read('../roadmap/index.html');
+  const road = applyUriba(read('../roadmap/index.html'), ['road-thead'], uriba).replace(/<!--\/?uriba:[a-z-]+-->/g, ''); /* 表の「有料・準備中」も、売り場への入口のスイッチに合わせる（印の注記は見本に持ち込まない） */
   const tiers = must(road.match(/<section class="tiers"[\s\S]*?<\/section>/), 'roadmap の表')[0].replace(/\s*<p class="tt-note">[\s\S]*?<\/p>/, '');
   if ((tiers.match(/<tbody>[\s\S]*<\/tbody>/)[0].match(/<tr>/g) || []).length !== 7) throw new Error('見本ページ：表の行は7つのはず');
   /* ○×3問・過去問1選：本番（ep/1/index.html・ep/1/line-full.js）のデータと動きとCSSをそのまま取り込む（手で二重に持たない） */
@@ -940,7 +957,9 @@ a{color:var(--ink);text-underline-offset:2px}
 .smp-tag{display:inline-block;font-size:13px;font-weight:700;color:var(--ink);background:var(--soft);border:1px solid var(--sky);border-radius:999px;padding:1px 14px;line-height:1.6}
 .smp-h{font-size:22px;font-weight:900;line-height:1.4;margin-top:8px;color:var(--text)}
 .smp-lead{font-size:15px;line-height:1.8;margin-top:8px;text-align:left}
-.smp-prep{font-size:13px;line-height:1.7;color:#4F5963;margin-top:6px;text-align:left}
+.smp-prep{font-size:13px;line-height:1.7;color:#4F5963;margin-top:6px;text-align:left}${uriba ? `
+.smp-prep.smp-open{font-size:15px}
+.smp-buy{display:block;width:fit-content;margin:14px auto 0;background:var(--ink);color:#fff;font-weight:900;font-size:16px;line-height:1.4;border-radius:999px;padding:12px 32px;text-decoration:none}` : ''}
 /* 違いの表（roadmap/index.html と同じ） */
 .tiers{--card:#fff;--line:#D9E0E6;--muted:#56636E;--cyan-dark:#0EA2C2;--text:#2B3A46;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px rgba(43,58,70,.08);padding:12px 16px 6px;color:var(--text);line-height:1.75}
 .tiers h2{font-size:1rem;font-weight:700;margin-bottom:4px;line-height:1.5}
@@ -1076,7 +1095,8 @@ ${CFG.UMAMI_SCRIPT.trimEnd()}
     <span class="smp-tag">有料版の見本</span>
     <h1 class="smp-h">やさしいテキスト　第1回　<span class="nb">宅建業と免許</span></h1>
     <p class="smp-lead">これを見ながら放送を聴くと、より理解が深まるように作っています。無料の図解は、このテキストからの抜粋です。</p>
-    <p class="smp-prep">このテキストは準備中です。第1回を、見本として公開しています。</p>
+    ${uriba ? `<p class="smp-prep smp-open">第1回を、見本として公開しています。</p>
+    <a class="smp-buy" href="${CFG.URIBA_PATH}" data-umami-event="text-sample-buy" data-umami-event-ep="1">購入する</a>` : '<p class="smp-prep">このテキストは準備中です。第1回を、見本として公開しています。</p>'}
   </header>
 
   ${tiers}

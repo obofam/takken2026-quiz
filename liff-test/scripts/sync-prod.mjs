@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { expectedStatic } from './uriba-switch.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const test = path.resolve(here, '..'), prod = path.resolve(here, '..', '..');
 const HEADER = '// 自動生成：liff-test/scripts/sync-prod.mjs。直さない（正本は liff-test 側）。\n';
@@ -23,6 +24,8 @@ export function expected() {
       .replaceAll("require('../lib/", "require('./_lib/").replaceAll("require('../quiz-catalog')", "require('./_lib/quiz-catalog')");
     out.set(path.join(prod, 'api', f), HEADER + src);
   }
+  // 売り場への入口の出し分け（ep-config.mjs の URIBA_OPEN）：ロードマップ・2027pass・kyozai.html の印の間を書き換える
+  for (const [f, t] of expectedStatic()) out.set(f, t);
   return out;
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

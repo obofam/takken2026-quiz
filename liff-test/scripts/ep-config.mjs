@@ -73,3 +73,11 @@ export const BUYER_EARLY_MAX = 5;
 // この1か所だけが元。build-ep.mjs が ep<N>.meta.json に buyerOpen（その日の日付）を書き、api/ep-text.js・api/ep-pdf.js はそれを読む（API 側に数字は持たない）。
 // 回のページ側（買った方の確認を始める日）も同じ値から決まる。買っていない方の見え方・API の返し方は変わらない。
 export const BUYER_EARLY_DAYS = 7;
+
+// 売り場（/kounyu.html）への入口のスイッチ（やさしいテキストの購入の入口）。ここ1か所で、入口をまとめて出し入れする。
+// false＝入口なし（いま。売り場へのリンクは1本も無い）。true＝入口が出る（購入者には出さない）。
+// 出る所：回のページ（/ep/N）の見本カードの「購入する」・見本（/ep/1/text）の「購入する」・ロードマップ・2027pass・kyozai.html。
+// 開ける日の手順：このスイッチを true → node scripts/build-ep.mjs all（回のページと見本）→ node scripts/sync-prod.mjs（ロードマップ・2027pass・kyozai.html の書き換えと本番の写し）→ npm test → コミット → vercel --prod。
+// 静的なページ（roadmap/index.html・2027pass.html・kyozai.html）の出し分けは scripts/uriba-switch.mjs の表が元（sync-prod.mjs が書き換える）。
+export const URIBA_OPEN = false;
+export const URIBA_PATH = '/kounyu.html';

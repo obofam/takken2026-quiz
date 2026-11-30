@@ -11,6 +11,7 @@ const skip=fs.existsSync(mat)?false:'材料が無い';
 let B,shared;
 const lib=async()=>{if(!B){B=await import(require('node:url').pathToFileURL(path.join(root,'scripts/build-ep.mjs')).href);shared=B.buildShared();}return B;};
 const norm=b=>b;
+const uribaOpen=()=>/export const URIBA_OPEN = true;/.test(fs.readFileSync(path.join(root,'scripts/ep-config.mjs'),'utf8'));
 const bytes=d=>Buffer.isBuffer(d)?d:Buffer.from(d);
 
 test('build-ep: ep-release.json lists 1-9; production has ep/1-9 (4 files each, no text/ except ep 1) and api/_ep-text/ep1-9',{skip},()=>{
@@ -82,7 +83,8 @@ test('build-ep: trial pages carry the trial LIFF id and a buyer preview entrance
     assert.match(h,new RegExp('/ep/'+n+'/tsuzuki\\.html'));
   }
   const p=fs.readFileSync(path.join(prod,'ep/1/index.html'),'utf8');
-  assert.match(p,/2012583516-7vmvMorb/);assert.doesNotMatch(p,/2011606963|kounyu|__epMihon/);
+  assert.match(p,/2012583516-7vmvMorb/);assert.doesNotMatch(p,/2011606963|__epMihon/);
+  assert.equal(/kounyu/.test(p),uribaOpen(),'売り場への入口はスイッチ（URIBA_OPEN）どおり：オフなら本番の回のページに kounyu は無い／オンなら有る');
   assert.doesNotMatch(fs.readFileSync(path.join(root,'ep/2/index.html'),'utf8'),/2027年版の見本/);
 });
 
@@ -98,7 +100,8 @@ test('build-ep: production ep/2-9 (先に開ける回) get html.ep-early until t
     const prev=new Date(Date.UTC(y,m-1,d-1));
     assert.equal(closedAt(code,prev.getUTCFullYear(),prev.getUTCMonth()+1,prev.getUTCDate()),true,'前日は閉');
     assert.equal(closedAt(code,y,m,d),false,'当日は開');assert.equal(closedAt(code,y,m,d+1>28?d:d+1),false);
-    assert.doesNotMatch(h,/today|__epMihon|kounyu/);
+    assert.doesNotMatch(h,/today|__epMihon/);
+    assert.equal(/kounyu/.test(h),uribaOpen(),'ep'+n+'：売り場への入口はスイッチどおり');
     assert.match(h,/2012583516-7vmvMorb/);assert.match(h,/cloud\.umami\.is/);
     assert.doesNotMatch(h,/ep-closed|closed-box/,'先に開ける回は閉じない');
     assert.match(h,/<p class="pnote early-note"><span class="nk">この回の図の続きと<\/span><span class="nk">過去問1選は、<\/span><span class="nk">\d+月\d+日（.）の配信から<\/span><span class="nk">開きます。<\/span><\/p>/);
@@ -131,4 +134,34 @@ test('build-ep: the leak guard looks at classes (.key / .aside / .rs / numbers),
   const paidNo=Object.keys(ex.tier).find(n=>ex.tier[n]==='paid');
   const phrase=ex.orig[paidNo].split(/<[^>]+>/).map(x=>x.trim()).filter(x=>Array.from(x).length>=8).pop();
   assert.throws(()=>b.checkPublic(m,text,ex,{...pages,lineFullHtml:pages.lineFullHtml+'<p>'+phrase+'</p>'}),/図\d+の字が公開側/);
+});
+
+// ---- 売り場（/kounyu.html）への入口のスイッチ（ep-config.mjs の URIBA_OPEN）。オンの形は、スイッチを触らず buildPages / buildSample の引数で確かめる ----
+test('build-ep: 売り場への入口 off＝入口なし（印の値が全部空）／on＝見本カードに「購入する」・購入者には出さない・数字を書かない',{skip},async()=>{
+  const b=await lib();
+  const m=b.loadMaterial(2),text=b.buildText(m),ex=b.buildExcerpt(m,text);
+  const off=b.buildPages(m,text,ex,'test',[1,2],false).index,on=b.buildPages(m,text,ex,'test',[1,2],true).index;
+  assert.doesNotMatch(off,/kounyu\.html|class="tbuy"|class="tbox"/);
+  assert.equal((on.match(/<a class="tbuy" href="\/kounyu\.html"/g)||[]).length,1);
+  assert.match(on,/<div class="tbox">\s*<a class="tcard"[\s\S]*?<\/a>\s*<a class="tbuy"[\s\S]*?購入する<\/a>\s*<\/div>/);
+  assert.match(on,/見本を見る/);// 見本へのリンクは残す
+  assert.match(on,/\.is-buyer \.tbuy\{display:none !important\}/);// 購入者には出さない
+  assert.match(on,/card\.parentNode\.classList\.contains\('tbox'\)/);// 3問のあと、カードを動かすときは囲みごと
+  const buy=on.match(/<a class="tbuy"[^>]*>購入する<\/a>/)[0];
+  assert.doesNotMatch(buy.replace(/data-umami-event-ep="\d+"/,''),/円|\d/);// 値段の数字・日付は書かない（売り場側で出す）
+  assert.doesNotMatch(on.match(/\.tbuy\{[^}]*\}/)[0],/font-size:1[0-4]px/);
+  // 入口の分だけが違う：on から入口を取り除くと off と同じ
+  const strip=on.replace(/\n    <a class="tbuy"[^>]*>購入する<\/a>\n    <\/div>/,'').replace('<div class="tbox">','').replace(/\n\.tbox \.tcard\{[\s\S]*?\n@media print\{\.tbuy\{display:none !important\}\}/,'').replace(" if (card && card.parentNode && card.parentNode.classList.contains('tbox')) { card = card.parentNode; } /* 売り場への入口がある（購入する）ときは、囲みごと動かす */",'');
+  assert.equal(strip,off);
+});
+test('build-ep: 見本 /ep/1/text は off＝「準備中」のまま／on＝「準備中」なし・見本のまま「購入する」・表の「準備中」も外れる',{skip},async()=>{
+  const b=await lib();
+  const m=b.loadMaterial(1),text=b.buildText(m),ex=b.buildExcerpt(m,text);
+  const pages=b.buildPages(m,text,ex,'prod',[1,2,3,4,5,6,7,8,9],false);
+  const off=b.buildSample(m,text,pages,shared,false).samplePage,on=b.buildSample(m,text,b.buildPages(m,text,ex,'prod',[1,2,3,4,5,6,7,8,9],true),shared,true).samplePage;
+  assert.match(off,/このテキストは準備中です。第1回を、見本として公開しています。/);assert.doesNotMatch(off,/kounyu|smp-buy/);
+  assert.match(off,/有料・<\/span><span class="nb">準備中/);
+  assert.match(on,/<p class="smp-prep smp-open">第1回を、見本として公開しています。<\/p>\s*<a class="smp-buy" href="\/kounyu\.html"[^>]*>購入する<\/a>/);
+  assert.doesNotMatch(on,/準備中/);
+  assert.doesNotMatch(on.match(/<header class="smp-head">[\s\S]*?<\/header>/)[0],/[0-9]+\s*円/);
 });
