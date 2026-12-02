@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>○×1日1問｜耳で覚える宅建</title>
+<!-- Umami（来訪の計測。ほかのページと同じID） -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="99a5370c-5fbd-4ceb-9d35-7734d7c580ec"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
@@ -209,6 +211,8 @@ function renderQuestion(host, q, opts){
     b.addEventListener("click",function(){
       var ok = (v===q.a);
       IchimonStore.set(q.id, ok);
+      /* 計測：答えた数（正解・不正解、登録なしかどうか）。読めていなければ何もしない */
+      try{ if(window.umami && umami.track) umami.track("ichimon-answer", {res: ok?"ok":"ng", who: isGuest()?"guest":"member"}); }catch(e){}
       showResult(ok);
       if(opts.done) opts.done(ok);
     });
@@ -293,11 +297,11 @@ function renderCta(){
    "1月4日からは毎週月曜に、音声と図解、テーマに沿った○×3問が届きます。学習のペースづくりに。",
    "毎日の○×1問も、LINEから開けます。"].forEach(function(t){ ul.appendChild(el("li",null,t)); });
   c.appendChild(ul);
-  var a=el("a","btn","LINEで友だち追加する"); a.href=ICHIMON_LINE_URL; a.target="_blank"; a.rel="noopener";
+  var a=el("a","btn","LINEで友だち追加する"); a.href=ICHIMON_LINE_URL; a.target="_blank"; a.rel="noopener"; a.setAttribute("data-umami-event","ichimon-line-add");
   c.appendChild(a);
   /* 登録済の方の入口（LINE の外で開いた登録者向け。Kei 11/30）。本番は /login?next=/ichimon、試し用は /account.html */
   var lp=el("p","login-line"); var la=el("a",null,"LINEの友だちの方はこちら"); la.href=(location.hostname==="takken.mimiobo.com")?"/login?next=/ichimon":"/account.html";
-  lp.appendChild(la); lp.appendChild(document.createTextNode("（初回は認証画面が出ます）")); c.appendChild(lp);
+  la.setAttribute("data-umami-event","ichimon-login"); lp.appendChild(la); lp.appendChild(document.createTextNode("（初回は認証画面が出ます）")); c.appendChild(lp);
 }
 /* 記録の見え方の見本（登録なしの人にだけ。数字は見本で、本人の記録ではない。Kei 11/30） */
 function renderSample(){
