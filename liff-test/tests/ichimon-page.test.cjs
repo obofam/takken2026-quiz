@@ -133,7 +133,7 @@ test('the production ichimon folder is the same as the test copy (Kei 11/17「�
 test('ichimon page: 登録なしは今日の1問だけ＋LINE登録の案内、登録ずみは今までどおり', () => {
   const h = copy('index.html');
   // 案内の文・ボタン・行き先（図解と3問と同じ経路リンクを1か所の定数に）
-  assert.ok(h.includes('続きは、LINE登録（無料）で') && h.includes('これまでの問題・記録・復習が使えます。') && h.includes('毎日の○×1問も、LINEから開けます。') && h.includes('登録済の方はログイン') && h.includes('（毎日更新）') && h.includes('LINEで登録する'));
+  assert.ok(h.includes('続きは、LINE登録（無料）で') && h.includes('これまでの問題・記録・復習が使えます。') && h.includes('毎日の○×1問も、LINEから開けます。') && h.includes('LINEの友だちの方はこちら') && h.includes('（毎日更新）') && h.includes('LINEで友だち追加する'));
   assert.equal((h.match(/lin\.ee\//g) || []).length, 1);
   assert.match(h, /var ICHIMON_LINE_URL = "https:\/\/lin\.ee\/q7FbZoo";/);
   assert.ok(h.includes('1日1問用の経路リンクができたら差し替え'));
