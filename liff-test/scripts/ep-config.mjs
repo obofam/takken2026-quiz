@@ -7,7 +7,7 @@ export const LIFF_ID = { prod: '2012583516-7vmvMorb', test: '2011606963-hH0DzETc
 // Spotify：回ごとの住所がまだ無いので、全回とも番組の住所。
 // 回ごとの住所ができたら、ここに { 2: 'https://open.spotify.com/episode/…' } と足す（材料側には書かない）。
 // 足すと、その回の「聴く」ボタンは「この回を聴く（Spotify）」になり、「いまは番組のページが開きます」の注記は出なくなる。
-export const SPOTIFY_SHOW = 'https://open.spotify.com/show/4UjPh6TOoRFcVUATL9IiE1';
+export const SPOTIFY_SHOW = 'https://open.spotify.com/show/4UjPh6TOoRFcVUATL9IiE1?si=YPUXM29jTiGEwx5IO0ovFQ'; // 「図解と3問」用の共有リンク（2026-12-02。台帳は 1_配信運用/Spotify共有リンク台帳.md）
 export const SPOTIFY_EPISODE = {
   1: 'https://open.spotify.com/episode/0hUKmbfs0MXA0Iwql6KpAd', // 2026-11-20 先行公開（stand.fm から届いた）
 };
