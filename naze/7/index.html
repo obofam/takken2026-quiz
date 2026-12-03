@@ -1,0 +1,161 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>だから、そうなっているのか。</title><meta name="description" content="宅建のルールの『そうなった理由』を、7つの話にまとめた短い読み物です。"><link rel="canonical" href="https://takken.mimiobo.com/naze/7/"><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet"><script defer src="https://cloud.umami.is/script.js" data-website-id="99a5370c-5fbd-4ceb-9d35-7734d7c580ec" data-domains="takken.mimiobo.com,www.mimiobo.com"></script><style>
+:root{ --ink:#141B21; --sub:#6B6B76; --line:#E9E3D6; --paper:#FAF7F0; --sand:#F1EADB; --cream2:#F5EFE2; --band:#EDE4D2; --acc:#17C5E8; --deep:#0e86a0;
+  --pale:color-mix(in srgb, #17C5E8 12%, white); --hl:color-mix(in srgb, #17C5E8 28%, #FAF7F0); --num:color-mix(in srgb, #17C5E8 45%, #FAF7F0);
+  --sans:"Noto Sans JP", system-ui, "Hiragino Sans", "Yu Gothic", sans-serif; }
+
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.9; line-break:strict; }
+.wrap{ max-width:720px; margin:0 auto; padding:0 22px 88px; }
+.inner{ max-width:720px; margin:0 auto; padding:0 22px; }
+a{ color:var(--deep); }
+.over{ color:var(--acc); font-size:12px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; line-height:1.4; margin:0 0 8px; }
+.rule{ width:36px; height:2px; background:var(--acc); margin:14px 0 22px; }
+.ttl{ font-weight:700; font-size:26px; line-height:1.5; margin:0; word-break:auto-phrase; text-wrap:balance; }
+.seg{ display:inline-block; }
+p{ margin:0 0 16px; }
+strong{ font-weight:700; background:linear-gradient(transparent 60%, var(--hl) 60%); }
+/* ヒーロー */
+.hero{ background:var(--cream2); padding:64px 0 36px; }
+.series{ color:var(--deep); font-size:12px; font-weight:700; letter-spacing:.12em; margin-bottom:22px; }
+.book{ font-weight:900; font-size:clamp(24px, calc((100vw - 48px) / 10.8), 52px); line-height:1.45; margin:0; letter-spacing:.02em; }
+.book span{ display:block; }
+.hero-img{ display:block; width:100%; max-width:480px; margin:30px auto 0; mix-blend-mode:multiply; }
+.hero .book::after{ content:''; display:block; width:40px; height:2px; background:var(--acc); margin-top:18px; }
+.obi{ background:var(--band); margin:36px 0 22px; padding:20px 0; }
+.obi-1{ font-weight:700; font-size:20px; line-height:1.6; }
+.obi-2{ color:var(--sub); font-size:14px; margin-top:2px; }
+.author{ font-size:13px; font-weight:700; letter-spacing:.15em; color:var(--sub); }
+/* 目次 */
+.toc{ padding:56px 0 24px; }
+.toc ol{ list-style:none; margin:18px 0 0; padding:0; border-bottom:1px solid var(--line); }
+.toc li{ border-top:1px solid var(--line); }
+.toc a{ display:flex; align-items:center; gap:18px; padding:14px 2px; color:var(--ink); text-decoration:none; }
+.toc-no{ font-weight:900; font-size:26px; color:var(--acc); width:40px; flex:0 0 auto; line-height:1.2; }
+.toc-tx{ font-size:16px; line-height:1.6; }
+/* 各話 */
+.sec{ padding:56px 0 24px; }
+.story{ padding-top:112px; scroll-margin-top:0; }
+.no{ font-weight:900; font-size:72px; line-height:1; color:var(--num); letter-spacing:.02em; margin-bottom:10px; }
+.why-ttl{ font-size:27px; font-weight:900; }
+.panel{ background:var(--sand); border-radius:16px; padding:18px; margin:26px 0 30px; }
+.fig{ display:block; width:100%; height:auto; border-radius:8px; mix-blend-mode:multiply; }
+.hito{ text-wrap:balance; font-weight:700; letter-spacing:.04em; font-size:22px; line-height:1.7; text-align:center; margin:0 0 34px; }
+.hito::before{ content:''; display:block; width:40px; height:2px; background:var(--acc); margin:0 auto 16px; }
+
+.shiken{ background:#fff; border-left:3px solid var(--acc); border-radius:0 12px 12px 0; padding:14px 18px; margin:24px 0 0; font-size:15px; line-height:1.85; color:#2b343b; }
+.shiken-label{ display:block; color:var(--deep); font-weight:700; font-size:12px; letter-spacing:.1em; margin-bottom:2px; }
+.btn-wrap{ margin:24px 0 28px; }
+.pill{ display:inline-block; background:var(--acc); color:#fff; font-weight:700; text-decoration:none; padding:12px 30px; border-radius:999px; }
+.card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 18px 4px; margin:0 0 16px; }
+.sub{ font-weight:700; font-size:19px; line-height:1.6; margin:0 0 10px; }
+.tagline{ font-weight:700; font-size:17px; line-height:1.8; text-align:center; text-wrap:balance; margin:18px 0 18px !important; }
+.tagline::before{ content:''; display:block; width:40px; height:2px; background:var(--acc); margin:0 auto 12px; }
+.quiz{ margin:36px 0 0; background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 18px 18px; }
+.quiz .sub{ margin:0 0 10px; }
+.q{ font-weight:400; font-size:16px; line-height:1.9; margin:0 0 16px; }
+details summary{ list-style:none; cursor:pointer; display:inline-block; border:1px solid var(--acc); color:var(--deep); font-weight:700; font-size:14px; padding:6px 20px; border-radius:999px; }
+details summary::-webkit-details-marker{ display:none; }
+.ans{ display:flex; gap:16px; align-items:flex-start; margin-top:16px; }
+.mark{ font-weight:900; font-size:44px; line-height:1; color:var(--acc); flex:0 0 auto; }
+.ans p{ font-size:15px; margin:0; }
+.onair{ margin:10px 0 0; font-size:13px; line-height:1.7; color:var(--sub); }
+.onair-l{ color:var(--acc); font-weight:700; font-size:11px; letter-spacing:.2em; margin-right:10px; }
+.card > p:last-child{ margin-bottom:14px; }
+.tl{ color:var(--deep); }
+.fine{ color:var(--sub); font-size:13px; margin-top:24px; }
+.ending .over, .intro .over{ margin-top:0; }
+/* 全編 */
+.hero-full{ background:var(--sand); padding:64px 0 40px; }
+.hero-full .book::after{ display:none; }
+.subt{ font-weight:700; font-size:17px; margin:20px 0 14px; }
+.lead{ margin:0 0 22px; font-size:15px; }
+.chips{ display:flex; flex-wrap:wrap; gap:10px; }
+.chip{ display:inline-block; border:1px solid var(--acc); background:#fff; color:var(--deep); text-decoration:none; font-weight:700; font-size:14px; padding:6px 16px; border-radius:999px; line-height:1.6; }
+.grp{ padding-top:56px; scroll-margin-top:0; }
+.door{ display:flex; align-items:center; gap:20px; background:var(--sand); border-radius:16px; padding:26px 24px; margin-bottom:22px; }
+.gno{ font-weight:900; font-size:56px; line-height:1; color:var(--acc); }
+.count{ color:var(--sub); font-size:13px; margin-top:2px; }
+.grp .card{ padding:18px 18px 18px; box-shadow:0 2px 8px rgba(20,27,33,0.04); }
+.card h3{ display:flex; align-items:baseline; gap:12px; font-weight:700; font-size:17px; line-height:1.6; margin:0 0 8px; }
+.card h3 .no{ font-size:20px; margin:0; color:var(--acc); letter-spacing:0; flex:0 0 auto; }
+.card h3 .tt{ word-break:auto-phrase; }
+.grp .card p{ font-size:15px; line-height:1.85; margin:0; }
+.grp .card .shiken{ margin-top:12px; font-size:14px; padding:10px 14px; }
+html{ scroll-behavior:smooth; }
+[id]{ scroll-margin-top:24px; }
+.fab{ position:fixed; right:16px; bottom:16px; z-index:20; display:inline-flex; align-items:center; gap:8px; height:46px; padding:0 18px; background:#fff; border:1px solid #E9E3D6; border-radius:999px; box-shadow:0 2px 8px rgba(20,27,33,0.08); font:700 14px/1 var(--sans); color:var(--ink); cursor:pointer; }
+.veil{ position:fixed; inset:0; z-index:30; background:rgba(20,27,33,0.25); opacity:0; visibility:hidden; transition:opacity .25s, visibility 0s .25s; }
+.sheet{ position:fixed; left:0; right:0; bottom:0; z-index:40; height:75vh; background:var(--paper); border-radius:16px 16px 0 0; display:flex; flex-direction:column; transform:translateY(100%); visibility:hidden; transition:transform .25s, visibility 0s .25s; }
+.sheet-h{ display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); font-weight:700; }
+.sheet-x{ font:700 14px/1 var(--sans); color:var(--deep); background:none; border:1px solid var(--acc); border-radius:999px; padding:8px 16px; cursor:pointer; }
+.sheet-b{ overflow-y:auto; padding:8px 20px 28px; }
+.sheet-b .tocbox{ margin-top:12px; }
+body.open{ overflow:hidden; }
+body.open .veil{ opacity:1; visibility:visible; transition:opacity .25s; }
+body.open .sheet{ transform:none; visibility:visible; transition:transform .25s; }
+.tocbox{ margin-top:16px; }
+.tg{ margin:0 0 20px; }
+.th{ display:block; color:var(--deep); font-size:12px; font-weight:700; letter-spacing:.15em; text-decoration:none; margin:0 0 6px; }
+.tocbox ol{ list-style:none; margin:0; padding:0; }
+.tocbox li{ margin:0; }
+.tocbox li a{ display:flex; gap:8px; align-items:baseline; color:var(--sub); font-size:13px; line-height:1.6; text-decoration:none; padding:3px 0 3px 8px; border-left:2px solid transparent; }
+.tocbox .tn{ flex:0 0 auto; font-size:12px; }
+.tocbox li a.on{ color:var(--ink); font-weight:700; border-left-color:var(--acc); }
+.side{ display:none; }
+@media (min-width:960px){
+ .hero-full .chips{ display:none; }
+ .fab,.veil,.sheet{ display:none; }
+ .layout{ display:grid; grid-template-columns:250px minmax(0,764px); gap:36px; justify-content:center; padding:0 24px; }
+ .layout .wrap{ margin:0; max-width:none; padding-left:22px; padding-right:0; }
+ .side{ display:flex; flex-direction:column; position:sticky; top:24px; align-self:start; height:calc(100vh - 48px); overflow:hidden; border-right:1px solid var(--line); padding:56px 20px 16px 0; margin-top:0; }
+ .side > .tocbox{ flex:1 1 auto; overflow-y:auto; min-height:0; }
+ .side > .side-join{ flex:0 0 auto; }
+}
+.listen{ margin:30px 0 0 !important; font-size:13px; line-height:1.8; display:flex; flex-wrap:wrap; align-items:center; gap:2px 0; }
+.listen-h{ display:inline-flex; align-items:center; white-space:nowrap; flex:none; margin-right:10px; }
+.listen-t{ display:block; flex:0 0 100%; margin-top:4px; font-size:15px; }
+.onair-tag{ display:inline-flex; align-items:center; gap:5px; height:20px; padding:0 8px; background:#fff; border:1px solid var(--acc); border-radius:6px; font-weight:700; font-size:9px; letter-spacing:.08em; line-height:1; color:#0A8FAB; margin-right:10px; }
+.lamp{ display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--acc); animation:lamp 2.4s ease-in-out infinite; }
+@keyframes lamp{ 0%,100%{ opacity:1; } 50%{ opacity:.45; } }
+@media (prefers-reduced-motion: reduce){ .lamp{ animation:none; } }
+.hee-wrap{ margin:18px 0 0 !important; }
+.hee{ height:36px; padding:0 20px; background:#fff; border:1px solid #E9E3D6; border-radius:999px; font:700 13px/1 var(--sans); color:var(--ink); cursor:pointer; }
+.hee.on{ border-color:var(--acc); color:#0A8FAB; }
+.hee.pop{ animation:hee .25s ease; }
+@keyframes hee{ 0%{ transform:scale(1); } 50%{ transform:scale(1.12); } 100%{ transform:scale(1); } }
+@media (prefers-reduced-motion: reduce){ .hee.pop{ animation:none; } }
+.listen-l{ color:var(--deep); font-weight:700; font-size:12px; letter-spacing:.1em; margin-right:10px; }
+.tri{ display:inline-block; width:0; height:0; border-style:solid; border-width:4px 0 4px 6px; border-color:transparent transparent transparent var(--acc); margin-right:8px; vertical-align:baseline; }
+.listen a{ color:var(--ink); text-decoration:underline; }
+.listen-d{ color:var(--sub); font-size:11.5px; font-weight:400; text-decoration:none; white-space:nowrap; }
+.guide{ margin:0 0 22px; font-size:14px; color:var(--sub); }
+.part1{ padding-top:48px; }
+.pick{ margin:0 0 64px; }
+.pick .panel{ margin:0 0 20px; }
+.pick-l{ color:var(--acc); font-size:11px; font-weight:700; letter-spacing:.2em; line-height:1.4; margin-bottom:8px; }
+.pick h3{ display:flex; align-items:baseline; gap:12px; font-weight:700; font-size:19px; line-height:1.6; margin:0 0 10px; }
+.pick h3 .no{ font-size:20px; margin:0; color:var(--acc); letter-spacing:0; flex:0 0 auto; }
+.pick p{ font-size:15px; line-height:1.85; margin:0; }
+.pick .shiken{ margin-top:12px; font-size:14px; padding:10px 14px; }
+.split{ padding:36px 0 8px; border-top:1px solid var(--line); margin-top:8px; }
+
+.split-s{ color:var(--sub); font-size:14px; margin:8px 0 0; }
+.hero-full + .wrap .ending{ padding-top:72px; }
+@media (min-width:900px){
+ body{ font-size:17px; line-height:1.9; }
+ .wrap,.inner{ max-width:764px; }
+ .hero{ padding-top:96px; padding-bottom:56px; }
+ .card p,.pick p,.grp .card p{ font-size:16px; }
+ .card h3,.pick h3{ font-size:19px; }
+ .pick h3{ font-size:22px; }
+ .pick{ margin-bottom:96px; }
+ .grp .card{ margin-bottom:28px; padding:22px 24px; }
+ .grp .card .shiken,.pick .shiken,.shiken{ font-size:15px; }
+ .story{ padding-top:144px; }
+ .toc{ padding-top:80px; }
+ .split{ padding-top:56px; margin-top:24px; }
+ .grp{ padding-top:88px; }
+ .guide{ font-size:15px; }
+}
+</style></head><body><header class="hero"><div class="inner"><div class="series">耳で覚える宅建　2026年の放送から</div><h1 class="book"><span>だから、</span><span>そうなっているのか。</span></h1><img class="hero-img" src="/naze/img/cover.jpg" alt=""></div><div class="obi"><div class="inner"><div class="obi-1"><span class="seg">ルールを、</span><span class="seg">理由から話す番組です。</span></div><div class="obi-2">聴いた方から声をいただいた、宅建の「理由の話」7つ</div></div></div><div class="inner"><div class="author">松永慶</div></div></header><div class="wrap"><nav class="toc"><div class="over">CONTENTS</div><h2 class="ttl">目次</h2><ol><li><a href="#w1"><span class="toc-no">01</span><span class="toc-tx">土地は、ポケットに入らない</span></a></li><li><a href="#w2"><span class="toc-no">02</span><span class="toc-tx">クーリング・オフは「申し込んだ場所」で決まる</span></a></li><li><a href="#w3"><span class="toc-no">03</span><span class="toc-tx">破産しても、復権すればその日から</span></a></li><li><a href="#w4"><span class="toc-no">04</span><span class="toc-tx">だまされた契約は「無効」ではなく「取り消せる」</span></a></li><li><a href="#w5"><span class="toc-no">05</span><span class="toc-tx">道路は4m、接するのは2m</span></a></li><li><a href="#w6"><span class="toc-no">06</span><span class="toc-tx">農地法は「人が変わるか、使い道が変わるか」</span></a></li><li><a href="#w7"><span class="toc-no">07</span><span class="toc-tx">国がつくった文書に、印紙はいらない</span></a></li></ol></nav><section class="sec intro"><div class="over">INTRO</div><h2 class="ttl">はじめに</h2><div class="rule"></div><p>「耳で覚える宅建」は、宅建のルールを、理由と一緒に話すポッドキャストです。数字や決まりを並べるだけでなく、「なぜそうなっているのか」を2人の会話でたどります。</p><p>2026年の放送を聴いた方から、「だからそうなっているのか」「なぜこの数字なのかが分かった」という声をいただきました。</p><p>その話の中から7つを、短い読み物にしました。勉強に疲れたとき、少し手を止めて読んでみてください。順番はありません。気になった所からどうぞ。</p></section><section class="sec story" id="w1"><div class="no">01</div><h2 class="ttl why-ttl"><span class="seg">土地は、</span><span class="seg">ポケットに入らない</span></h2><p class="onair"><span class="onair-l">ON AIR</span>2026年の放送　第15回「登記しないと負ける」から</p><div class="panel"><img class="fig" src="/naze/img/n01.jpg" alt=""></div><p class="hito"><span class="mk">持ち歩けないものは、記録で知らせる。</span></p><p>財布やスマートフォンは、持っている人が持ち主だろうと見当がつきます。</p><p>土地はそうはいきません。そこに立っている人が持ち主なのか、借りているだけなのか、外からは分かりません。</p><p>だから「この土地は誰のものか」を、<strong>登記</strong>という公の記録で知らせる仕組みになっています。</p><div class="shiken"><span class="shiken-label">試験では</span>不動産を買っても、登記をしなければ第三者には対抗できません。売主と買主の間では、登記がなくても主張できます。</div><p class="listen"><span class="listen-h"><span class="onair-tag"><i class="lamp"></i>ON AIR</span><span class="listen-l">Spotifyで聴く</span><span class="tri"></span></span><span class="listen-t"><a href="https://open.spotify.com/episode/1kuh5F5JLI7qROXpxJhJYp" target="_blank" rel="noopener">第15回 登記しないと負ける</a> <span class="listen-d">（2026年6月7日放送）</span></span></p><div class="quiz"><div class="over">QUIZ</div><h3 class="sub">○か×か</h3><p class="q">Aが自分の土地をBに売った。Bは、登記をしていなくても、売主のAに対しては、土地の所有権を主張できる。</p><details><summary>こたえを見る</summary><div class="ans"><span class="mark">○</span><p>売主と買主の間では、登記は要りません。登記が要るのは、第三者に対抗するときです。</p></div></details></div><p class="hee-wrap"><button type="button" class="hee" data-s="y01" data-t="土地は、ポケットに入らな" data-p="yomimono" aria-label="へぇ">へぇ</button></p></section><section class="sec story" id="w2"><div class="no">02</div><h2 class="ttl why-ttl">クーリング・オフは「申し込んだ場所」で決まる</h2><p class="onair"><span class="onair-l">ON AIR</span>2026年の放送　補強の回「8日間なら、なかったことにできる」から</p><div class="panel"><img class="fig" src="/naze/img/n02.jpg" alt=""></div><p class="hito"><span class="mk">見るのは、契約した場所ではなく、申し込んだ場所。</span></p><p>クーリング・オフができるかどうかは、契約した場所ではなく、<strong>買いたいと申し込んだ場所</strong>で決まります。</p><p>契約した場所で決めることにすると、喫茶店で申込みを受けた業者が、あとで事務所に来てもらって契約するだけで、この制度を使えなくできてしまいます。それを防いでいる、と考えるとすっと入ります。</p><div class="shiken"><span class="shiken-label">試験では</span>事務所で申し込んで喫茶店で契約したなら、できません。喫茶店で申し込んで事務所で契約したなら、できます。</div><p class="listen"><span class="listen-h"><span class="onair-tag"><i class="lamp"></i>ON AIR</span><span class="listen-l">Spotifyで聴く</span><span class="tri"></span></span><span class="listen-t"><a href="https://open.spotify.com/episode/5Fd7JqKNYuCkymUrwqs6gq" target="_blank" rel="noopener">補強の回 8日間なら、なかったことにできる</a> <span class="listen-d">（2026年6月21日放送）</span></span></p><div class="quiz"><div class="over">QUIZ</div><h3 class="sub">○か×か</h3><p class="q">宅建業者が売主となる宅地について、宅建業者でない買主が、喫茶店で買受けの申込みをし、後日、業者の事務所で契約を結んだ。この買主は、クーリング・オフができない。</p><details><summary>こたえを見る</summary><div class="ans"><span class="mark">×</span><p>見るのは申し込んだ場所です。申込みが喫茶店なので、契約が事務所でも、クーリング・オフができます。</p></div></details></div><p class="hee-wrap"><button type="button" class="hee" data-s="y02" data-t="クーリング・オフは「申し" data-p="yomimono" aria-label="へぇ">へぇ</button></p></section><section class="sec story" id="w3"><div class="no">03</div><h2 class="ttl why-ttl"><span class="seg">破産しても、</span><span class="seg">復権すればその日から</span></h2><p class="onair"><span class="onair-l">ON AIR</span>2026年の放送　第7回「暴行の罰金で不動産免許は消える」から</p><div class="panel"><img class="fig" src="/naze/img/n03.jpg" alt=""></div><p class="hito"><span class="mk">お金の失敗と、不正は、別のもの。</span></p><p>破産した人は、宅建業の免許を受けられません。ただし、復権を得れば、すぐに受けられるようになります。5年待つ必要はありません。</p><p>不正をして免許を取り消された人は、5年待ちます。</p><p><strong>お金の失敗と、不正とを、法律は分けて扱っています。</strong></p><div class="shiken"><span class="shiken-label">試験では</span>「破産者は、復権を得てから5年間は免許を受けられない」は誤りです。</div><p class="listen"><span class="listen-h"><span class="onair-tag"><i class="lamp"></i>ON AIR</span><span class="listen-l">Spotifyで聴く</span><span class="tri"></span></span><span class="listen-t"><a href="https://open.spotify.com/episode/0D1ZoOedid23YWNe6XviN5" target="_blank" rel="noopener">第7回 暴行の罰金で不動産免許は消える</a> <span class="listen-d">（2026年4月13日放送）</span></span></p><div class="quiz"><div class="over">QUIZ</div><h3 class="sub">○か×か</h3><p class="q">破産手続開始の決定を受けた者は、復権を得ても、その日から5年を経過しなければ、宅建業の免許を受けることができない。</p><details><summary>こたえを見る</summary><div class="ans"><span class="mark">×</span><p>復権を得れば、すぐに免許を受けられます。5年待つ必要はありません。</p></div></details></div><p class="hee-wrap"><button type="button" class="hee" data-s="y03" data-t="破産しても、復権すればそ" data-p="yomimono" aria-label="へぇ">へぇ</button></p></section><section class="sec story" id="w4"><div class="no">04</div><h2 class="ttl why-ttl">だまされた契約は「無効」ではなく「取り消せる」</h2><p class="onair"><span class="onair-l">ON AIR</span>2026年の放送　第12回「騙されたのに契約が有効」から</p><div class="panel"><img class="fig" src="/naze/img/n04.jpg" alt=""></div><p class="hito"><span class="mk">取り消すかどうかは、本人が選ぶ。</span></p><p>だまされて結んだ契約は、はじめから無かったことになるわけではありません。<strong>取り消すことができる</strong>、という扱いです。</p><p>取り消すか、そのままにするかを、だまされた本人が選べます。買ってみたら悪くなかった、という場合は、そのままにしておけます。</p><div class="shiken"><span class="shiken-label">試験では</span>詐欺は「取消し」です。取り消しても、事情を知らず落ち度もない第三者（善意無過失の第三者）には対抗できません。強迫の場合は対抗できます。</div><p class="listen"><span class="listen-h"><span class="onair-tag"><i class="lamp"></i>ON AIR</span><span class="listen-l">Spotifyで聴く</span><span class="tri"></span></span><span class="listen-t"><a href="https://open.spotify.com/episode/4DGfYFuHJN0k5aVuK69FA9" target="_blank" rel="noopener">第12回 騙されたのに契約が有効</a> <span class="listen-d">（2026年5月17日放送）</span></span></p><div class="quiz"><div class="over">QUIZ</div><h3 class="sub">○か×か</h3><p class="q">AはBにだまされて土地を売り、Bはその土地を、事情を知らず落ち度もないCに売った。Aは、詐欺を理由に契約を取り消して、Cに土地を返すよう求めることができる。</p><details><summary>こたえを見る</summary><div class="ans"><span class="mark">×</span><p>契約を取り消すことはできます。ただし、善意無過失の第三者であるCには対抗できません。</p></div></details></div><p class="hee-wrap"><button type="button" class="hee" data-s="y04" data-t="だまされた契約は「無効」" data-p="yomimono" aria-label="へぇ">へぇ</button></p></section><section class="sec story" id="w5"><div class="no">05</div><h2 class="ttl why-ttl"><span class="seg">道路は4m、</span><span class="seg">接するのは2m</span></h2><p class="onair"><span class="onair-l">ON AIR</span>2026年の放送　第24回「木造3階建ては建てられる」から</p><div class="panel"><img class="fig" src="/naze/img/n05.jpg" alt=""></div><p class="hito"><span class="mk">逃げるための幅、助けに入るための幅。</span></p><p>建物を建てる敷地は、<strong>幅4m以上の道路に、2m以上</strong>接していなければなりません。</p><p>火事や地震のときに人が逃げられること、消防が活動できること。そのための幅です。</p><p>道路から細い通路がのびて、奥に家が建っている土地を見かけることがあります。あの通路が、この2mです。</p><div class="shiken"><span class="shiken-label">試験では</span>道路の幅が4m以上、敷地が接する長さが2m以上です。数字を入れ替えた選択肢が出ます。</div><p class="listen"><span class="listen-h"><span class="onair-tag"><i class="lamp"></i>ON AIR</span><span class="listen-l">Spotifyで聴く</span><span class="tri"></span></span><span class="listen-t"><a href="https://open.spotify.com/episode/3zp30bzToorEc4dHsuS88Q" target="_blank" rel="noopener">第24回 木造3階建ては建てられる</a> <span class="listen-d">（2026年8月9日放送）</span></span></p><div class="quiz"><div class="over">QUIZ</div><h3 class="sub">○か×か</h3><p class="q">建築物の敷地は、原則として、幅員2m以上の道路に、4m以上接していなければならない。</p><details><summary>こたえを見る</summary><div class="ans"><span class="mark">×</span><p>数字が逆です。幅員4m以上の道路に、2m以上接していなければなりません。</p></div></details></div><p class="hee-wrap"><button type="button" class="hee" data-s="y05" data-t="道路は4m、接するのは2" data-p="yomimono" aria-label="へぇ">へぇ</button></p></section><section class="sec story" id="w6"><div class="no">06</div><h2 class="ttl why-ttl"><span class="seg">農地法は「人が変わるか、</span><span class="seg">使い道が変わるか」</span></h2><p class="onair"><span class="onair-l">ON AIR</span>2026年の放送　第26回「田んぼを駐車場にしたら違法」から</p><div class="panel"><img class="fig" src="/naze/img/n06.jpg" alt=""></div><p class="hito"><span class="mk">人が変わるか、使い道が変わるか。</span></p><p>車にたとえると、運転する人が交代するのが<strong>3条</strong>。同じ人が、車を別の用途に改造するのが<strong>4条</strong>。車を買った人が改造するのが<strong>5条</strong>です。</p><p>3条は農地が残る話なので、地元の農業委員会が見ます。4条と5条は農地がなくなる話なので、知事などが見ます。</p><div class="shiken"><span class="shiken-label">試験では</span>3条は農業委員会の許可、4条・5条は知事等の許可です。市街化区域の中なら、4条・5条は農業委員会への届出で足ります。3条にこの特例はありません。</div><p class="listen"><span class="listen-h"><span class="onair-tag"><i class="lamp"></i>ON AIR</span><span class="listen-l">Spotifyで聴く</span><span class="tri"></span></span><span class="listen-t"><a href="https://open.spotify.com/episode/3IgMJSUtHDeRTjSO71QdaJ" target="_blank" rel="noopener">第26回 田んぼを駐車場にしたら違法</a> <span class="listen-d">（2026年8月23日放送）</span></span></p><div class="quiz"><div class="over">QUIZ</div><h3 class="sub">○か×か</h3><p class="q">市街化区域内の農地を、耕作する目的で買うときは、あらかじめ農業委員会に届け出れば、農地法3条の許可は要らない。</p><details><summary>こたえを見る</summary><div class="ans"><span class="mark">×</span><p>届出で足りるのは、4条と5条だけです。3条は、市街化区域の中でも許可が要ります。</p></div></details></div><p class="hee-wrap"><button type="button" class="hee" data-s="y06" data-t="農地法は「人が変わるか、" data-p="yomimono" aria-label="へぇ">へぇ</button></p></section><section class="sec story" id="w7"><div class="no">07</div><h2 class="ttl why-ttl"><span class="seg">国がつくった文書に、</span><span class="seg">印紙はいらない</span></h2><p class="onair"><span class="onair-l">ON AIR</span>2026年の放送　第29回「契約書の印紙、金額間違えてない」から</p><div class="panel"><img class="fig" src="/naze/img/n07.jpg" alt=""></div><p class="hito"><span class="mk">右のポケットから、左のポケットへ。</span></p><p>契約書には印紙を貼りますが、国や地方公共団体がつくった文書には、印紙税がかかりません。</p><p>国が自分に税金を払っても、右のポケットから左のポケットへ移すだけ。そう考えると覚えやすくなります。</p><div class="shiken"><span class="shiken-label">試験では</span>国と会社が契約書を2通つくったとき、会社が持つ方は非課税、国が持つ方は課税です。</div><p class="listen"><span class="listen-h"><span class="onair-tag"><i class="lamp"></i>ON AIR</span><span class="listen-l">Spotifyで聴く</span><span class="tri"></span></span><span class="listen-t"><a href="https://open.spotify.com/episode/1YI3nSCMhUwsH4X6fCilh4" target="_blank" rel="noopener">第29回 契約書の印紙、金額間違えてない</a> <span class="listen-d">（2026年9月13日放送）</span></span></p><div class="quiz"><div class="over">QUIZ</div><h3 class="sub">○か×か</h3><p class="q">国と株式会社が、共同で売買契約書を2通つくり、1通ずつ保存する。このとき、株式会社が保存する契約書には、印紙税がかからない。</p><details><summary>こたえを見る</summary><div class="ans"><span class="mark">○</span><p>会社が保存する方は、国がつくった文書とみなされて非課税です。国が保存する方には、印紙税がかかります。</p></div></details></div><p class="hee-wrap"><button type="button" class="hee" data-s="y07" data-t="国がつくった文書に、印紙" data-p="yomimono" aria-label="へぇ">へぇ</button></p></section><section class="sec ending"><div class="over">ENDING</div><h2 class="ttl">おわりに</h2><div class="rule"></div><p>ここに載せたのは7つです。ほかの話も、分野ごとにまとめてあります（全41話）。</p><p class="btn-wrap"><a class="pill" href="https://takken.mimiobo.com/naze/">全編を読む</a></p><div class="card"><h3 class="sub">この番組のこと</h3><p>「耳で覚える宅建」は、忙しい大人が、静かに淡々と学習を続けるための宅建ポッドキャストです。</p><p>ルールを、理由と一緒に話します。ここに載せた7つは、どれも2026年の放送で話した内容です。</p><p class="tagline">急がせない。疲れさせない。止まっても、戻ってこられる。</p><p>毎週月曜に配信しています。通勤や家事をしながら聴けます。無料です。</p><p><a class="tl" href="https://www.mimiobo.com/">www.mimiobo.com</a></p></div><p class="fine">法令は2026年12月時点の内容です。つくっているのは松永慶（宅建士）。</p></section></div><script>(function(){var cnt={};document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.hee');if(!b)return;b.textContent='へぇ！';b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');b.classList.add('on');var k=b.getAttribute('data-s');cnt[k]=(cnt[k]||0)+1;if(cnt[k]>10)return;try{if(window.umami&&typeof window.umami.track==='function'){window.umami.track('naze-hee',{story:k+' '+b.getAttribute('data-t'),page:b.getAttribute('data-p')});}}catch(_){}});})();</script></body></html>
