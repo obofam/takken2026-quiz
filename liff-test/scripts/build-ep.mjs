@@ -291,7 +291,9 @@ const NUM_CSS = `
 .nr .nk{font-size:16px;line-height:1.5}
 `;
 /* noteの入口版（3_note/2027_回ごとの入口記事/第NN回_*_入口版.md）から、冒頭の数行と「ひっかけあるある」を取る（Kei 11/19）。
-   ポイント3つは「今日のポイント」と同じ文なので入れない。noteの文言はそのまま（足さない・削らない）。 */
+   ポイント3つは「今日のポイント」と同じ文なので入れない。noteの文言はそのまま（足さない・削らない）。
+   形は2つ読める。新しい型：「# 題」の次〜最初の［図解］か「→ [」の手前＝冒頭、「## ひっかけあるある」〜「## 確かめるなら」の手前＝ひっかけ。
+   古い型（─── → ## この回のポイント → …）は「## この回のポイント」があるかで見分け、冒頭は ─── の次〜この回のポイントの手前。 */
 export const NOTE_DIR = path.resolve(PROD_ROOT, '..', '3_note', '2027_回ごとの入口記事');
 const NOTE_CSS = `
 /* noteの入口版から（はじめに・ひっかけあるある） */
@@ -311,10 +313,19 @@ export function noteParts(ep, dir = NOTE_DIR) {
   const md = readText(path.join(dir, names[0]));
   const lines = md.split('\n');
   const at = re => lines.findIndex(l => re.test(l));
-  const iRule = at(/^─{5,}/), iPoint = at(/^## この回のポイント/), iHk = at(/^## ひっかけあるある/), iCheck = at(/^## 確かめるなら/);
-  if (iRule < 0 || iPoint < iRule || iHk < iPoint || iCheck < iHk) throw new Error(`第${ep}回：noteの入口版の形が読めない（─── → この回のポイント → ひっかけあるある → 確かめるなら の順のはず）：${names[0]}`);
+  const iPoint = at(/^## この回のポイント/), iHk = at(/^## ひっかけあるある/), iCheck = at(/^## 確かめるなら/);
+  let iFrom, iTo;
+  if (iPoint >= 0) { // 古い型
+    const iRule = at(/^─{5,}/);
+    if (iRule < 0 || iPoint < iRule || iHk < iPoint || iCheck < iHk) throw new Error(`第${ep}回：noteの入口版の形が読めない（─── → この回のポイント → ひっかけあるある → 確かめるなら の順のはず）：${names[0]}`);
+    iFrom = iRule + 1; iTo = iPoint;
+  } else { // 新しい型
+    const iTitle = at(/^# /), iFig = at(/^(［図解］|→ \[)/);
+    if (iTitle < 0 || iFig < iTitle || iHk < iFig || iCheck < iHk) throw new Error(`第${ep}回：noteの入口版の形が読めない（# 題 → 冒頭 → ［図解］か「→ [」→ ひっかけあるある → 確かめるなら の順のはず）：${names[0]}`);
+    iFrom = iTitle + 1; iTo = iFig;
+  }
   const paras = (a, b) => lines.slice(a, b).map(l => l.trim()).filter(Boolean);
-  const lead = paras(iRule + 1, iPoint), hk = paras(iHk + 1, iCheck);
+  const lead = paras(iFrom, iTo), hk = paras(iHk + 1, iCheck);
   if (!lead.length || !hk.length) throw new Error(`第${ep}回：noteの入口版の冒頭かひっかけあるあるが空：${names[0]}`);
   if (lead.concat(hk).some(l => /^[#\-*>]|\]\(/.test(l))) throw new Error(`第${ep}回：noteの入口版の冒頭・ひっかけに、見出し・箇条書き・リンクがある（そのまま載せられない）：${names[0]}`);
   const p = l => (/^「.*」$/.test(l) ? `<p class="hkq">${mdInline(l)}</p>` : `<p>${mdInline(l)}</p>`);
