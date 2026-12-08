@@ -1034,6 +1034,10 @@ figure.fig{min-width:0}
   /* ---------- 3問済の印：前半・後半の両方を解き終えたら、この端末の localStorage に残す（ログインしている人は、サーバーにも置く） ---------- */
   var setsDone = {}, oxDoneSent = false;
   function markSetDone(idx) {
+    /* 1セット（前半か後半）を解き終えたら、Umami に送る（セットごとに1回。set は 1＝前半・2＝後半。来た入口・表示の種類つき） */
+    if (!setsDone[idx]) {
+      try { var m0 = /\/ep\/(\d+)/.exec(location.pathname); if (m0 && window.umami && typeof window.umami.track === 'function') { var p0 = {ep: m0[1], set: (+idx) + 1}; window.umami.track('ep-ox-set', window.__epCtxProps ? window.__epCtxProps(p0) : p0); } } catch (_) {}
+    }
     setsDone[idx] = true;
     for (var i = 0; i < QUIZ.length; i++) { if (!setsDone[i]) { return; } }
     var m = /\/ep\/(\d+)/.exec(location.pathname);
