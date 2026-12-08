@@ -20,12 +20,12 @@ test('open-all: only episode 1 is opened to everyone (OPEN_ALL true + the one-li
   assert.match(cfg,/export const OPEN_ALL_EPS = \[1\];/);// 回の番号の決め打ちは1か所
   const h1=trial(1);
   assert.match(h1,/var OPEN_ALL = true,/);
-  const note=h1.match(/<div class="next-box only-open1" id="open1-note">[\s\S]*?<\/p><\/div>/);
+  const note=h1.match(/<div class="next-box only-open1" id="open1-note">[\s\S]*?<\/p><div class="lbtns">[\s\S]*?<\/a><\/div><\/div>/);
   assert.ok(note,'一文の箱');
-  assert.equal(strip(note[0]),'第2回からは、LINEかメールの登録（無料）で開きます。');
-  // 今の過去問の next-box と同じリンク先・同じ見た目・同じイベント
-  assert.ok(note[0].includes('<a href="https://lin.ee/q7FbZoo" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">LINE</a>'));
-  assert.ok(note[0].includes('<a href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="ep-mail" data-umami-event-ep="1" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">メール</a>'));
+  assert.equal(strip(note[0]),'第2回からは、LINEかメールの登録（無料）で開きます。LINEで受け取るメールで受け取る');
+  // 今の過去問の next-box と同じリンク先・同じボタン（LINEとメールを並べる）・同じイベント＋場所（pos）
+  assert.ok(note[0].includes('<a class="lbtn" href="https://lin.ee/q7FbZoo" target="_blank" rel="noopener" data-umami-event="ep-line" data-umami-event-ep="1" data-umami-event-pos="open1">LINEで受け取る</a>'));
+  assert.ok(note[0].includes('<a class="lbtn" href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="ep-mail" data-umami-event-ep="1" data-umami-event-pos="open1">メールで受け取る</a>'));
   assert.doesNotMatch(note[0],NG);
   // 置き場所：過去問1選（#slot-kk）のすぐ下、やさしいテキストのカードの上
   assert.match(h1,/<div class="slot" id="slot-kk"><\/div><div class="next-box only-open1" id="open1-note">[\s\S]*?<\/div>\s*(?:<div class="tbox">)?<a class="tcard"/);// 売り場への入口がオンのときは、カードが div.tbox に入る
@@ -42,7 +42,7 @@ test('open-all: only episode 1 is opened to everyone (OPEN_ALL true + the one-li
   // 本番の出力：第1回は同じく全部開ける。登録済の入口の行き先は /login?next=/ep/1
   const p1=prodHtml(1);
   assert.match(p1,/var OPEN_ALL = true,/);
-  assert.equal(strip(p1.match(/<div class="next-box only-open1" id="open1-note">[\s\S]*?<\/p><\/div>/)[0]),'第2回からは、LINEかメールの登録（無料）で開きます。');
+  assert.equal(strip(p1.match(/<div class="next-box only-open1" id="open1-note">[\s\S]*?<\/p><div class="lbtns">[\s\S]*?<\/a><\/div><\/div>/)[0]),'第2回からは、LINEかメールの登録（無料）で開きます。LINEで受け取るメールで受け取る');
   assert.match(p1.match(/<div class="line-card only-a">[\s\S]*?<\/div>\s*<\/div>/)[0],/<p class="login-line only-open1"><a href="\/login\?next=\/ep\/1" data-umami-event="ep-login" data-umami-event-ep="1" data-umami-event-from="open1">登録済の方はこちら<\/a><\/p>/);
   assert.doesNotMatch(p1,/account\.html/);
   // 第2回以降：全部開けない。一文の要素も、line-card の中の入口も出さない（本番も同じ）

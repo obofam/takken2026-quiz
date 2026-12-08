@@ -694,7 +694,6 @@ function loginVals(ep, sample, test) {
 
 /* ---- 第1回だけ全部開ける／この記録を残す／やさしいテキストのその回の中身の実数／下の固定バー。本番・試し用とも入る（行き先と日付の比べ方だけ mode で変える） */
 const loginAnchor = (href, ep, from) => `<a href="${href}" data-umami-event="ep-login" data-umami-event-ep="${ep}" data-umami-event-from="${from}">登録済の方はこちら</a>`;
-const LINK_STYLE = 'color:var(--ink);text-decoration:underline;text-underline-offset:3px';
 /* やさしいテキストの「その回の中身」の実数。A＝購入者の画面に出る図の数 −（登録者の画面に出る図＝最初の1枚＋続きの抜粋）／B＝その回のテキストの赤シートの箇所（.rs。今回の数字の分も含む＝TakkenTextView.show() の返り値と同じ） */
 export function tcountOf(m, text, ex) {
   const buyerFigs = figsOf(text.p1 + text.p2).length; /* 購入者の画面に出る図（前半・後半。今回の数字の節に図は無い） */
@@ -767,14 +766,12 @@ function epVals(m, text, ex, built, test) {
   const ep = m.ep;
   const loginHref = test ? '/account.html' : `/login?next=/ep/${ep}`;
   const openAll = CFG.OPEN_ALL_EPS.includes(ep);
-  const a = (href, label, extra) => `<a href="${href}" target="_blank" rel="noopener"${extra || ''} style="${LINK_STYLE}">${label}</a>`;
-  const mailA = a('https://mimiobo.substack.com/subscribe', 'メール', ` data-umami-event="ep-mail" data-umami-event-ep="${ep}"`);
   return {
     OPEN_ALL: openAll ? 'true' : 'false',
     TOTAL_EPS: String(CFG.TOTAL_EPS), OX_NEXT_LINK: oxNextLink(ep),
     KIROKU_HREF: `/login?next=/ep/${ep}`, /* 試し用の「この記録を残す」は今までどおり /login?next=（本番と同じ形） */
     ...navVals(ep, built, test, m.json.date),
-    OPEN1_NOTE: openAll ? `<div class="next-box only-open1" id="open1-note"><p><span class="nk">第2回からは、</span><span class="nk">${a('https://lin.ee/q7FbZoo', 'LINE')}か${mailA}の</span><span class="nk">登録（無料）で</span><span class="nk">開きます。</span></p></div>` : '',
+    OPEN1_NOTE: openAll ? `<div class="next-box only-open1" id="open1-note"><p><span class="nk">第2回からは、</span><span class="nk">LINEかメールの登録（無料）で</span><span class="nk">開きます。</span></p><div class="lbtns"><a class="lbtn" href="https://lin.ee/q7FbZoo" target="_blank" rel="noopener" data-umami-event="ep-line" data-umami-event-ep="${ep}" data-umami-event-pos="open1">LINEで受け取る</a><a class="lbtn" href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="ep-mail" data-umami-event-ep="${ep}" data-umami-event-pos="open1">メールで受け取る</a></div></div>` : '',
     OPEN1_LOGIN: openAll ? `<p class="login-line only-open1">${loginAnchor(loginHref, ep, 'open1')}</p>` : '',
     TCOUNT: m.freeOnly ? '' : tcountHtml(tcountOf(m, text, ex)), /* 無料だけの回は、やさしいテキストの実数が無いので一文を出さない（カードは残す） */
   };
