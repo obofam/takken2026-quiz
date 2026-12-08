@@ -1,0 +1,1448 @@
+{
+ "method": "行き先で決める（2026-12-08）。登録(LINE)=lin.ee/line.meへ飛ぶ要素、登録(メール)=Substack購読、購入のボタン=kounyu.html・Stripe・note有料/教材・Amazon Kindleへ飛ぶ要素だけ、教材を見た=/mihon/・ep-text・mihon_*・kyozai_*（購入でないもの）・/susumekata/、買ったあとの利用(text-a4-pdf・text-*)=続ける、ログインは登録と別。サイトの data-umami-event と href を 7_クイズと進捗トラッカー・10_LP で突き合わせた。",
+ "stages": [
+  "聴く",
+  "確かめる",
+  "登録する",
+  "教材を見る",
+  "買う",
+  "続ける",
+  "法人",
+  "その他"
+ ],
+ "group_labels": {
+  "reg_line": "LINE登録のボタン",
+  "reg_mail": "メール登録のボタン",
+  "material": "教材を見た（見本・教材一覧）",
+  "buy": "購入のボタン",
+  "login": "ログイン",
+  "listen": "聴くボタン"
+ },
+ "names": {
+  "about_kindle_vol1": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "amazon.co.jp",
+   "group": "buy"
+  },
+  "about_kindle_vol2": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "amazon.co.jp",
+   "group": "buy"
+  },
+  "about_line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "about_line_unei": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "archive_2027_mihon_click": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "archive_2027_roadmap_click": {
+   "stage": "聴く",
+   "label": "ロードマップページの操作",
+   "dest": "/roadmap"
+  },
+  "archive_line2027_click": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "archive_mail2027_click": {
+   "stage": "登録する",
+   "label": "メール登録のボタン",
+   "dest": "substack",
+   "group": "reg_mail"
+  },
+  "buyguide_cta_kyozai": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "buy",
+   "group": "buy"
+  },
+  "buyguide_cta_note": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "buy",
+   "group": "buy"
+  },
+  "buyguide_open": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "buy",
+   "group": "buy"
+  },
+  "buyguide_pdf_inline": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "buyguide_tantai": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "ep-app": {
+   "stage": "聴く",
+   "label": "アプリで聴く",
+   "dest": "podcast apps",
+   "group": "listen"
+  },
+  "ep-gate-line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "ep-kakomon": {
+   "stage": "その他",
+   "label": "回ページの操作",
+   "dest": "/ep/N"
+  },
+  "ep-kiroku-nokosu": {
+   "stage": "続ける",
+   "label": "ログイン",
+   "dest": "/login or liff",
+   "group": "login"
+  },
+  "ep-line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "ep-login": {
+   "stage": "続ける",
+   "label": "ログイン",
+   "dest": "/login or liff",
+   "group": "login"
+  },
+  "ep-mail": {
+   "stage": "登録する",
+   "label": "メール登録のボタン",
+   "dest": "substack",
+   "group": "reg_mail"
+  },
+  "ep-nav": {
+   "stage": "その他",
+   "label": "回ページの操作",
+   "dest": "/ep/N"
+  },
+  "ep-ox-done": {
+   "stage": "確かめる",
+   "label": "○×を最後まで終えた",
+   "dest": "ep-ox-done"
+  },
+  "ep-ox-kakunin": {
+   "stage": "その他",
+   "label": "回ページの操作",
+   "dest": "/ep/N"
+  },
+  "ep-ox-next": {
+   "stage": "その他",
+   "label": "回ページの操作",
+   "dest": "/ep/N"
+  },
+  "ep-pdf": {
+   "stage": "その他",
+   "label": "回ページの操作",
+   "dest": "/ep/N"
+  },
+  "ep-roadmap": {
+   "stage": "聴く",
+   "label": "ロードマップを見る",
+   "dest": "/roadmap"
+  },
+  "ep-spotify": {
+   "stage": "聴く",
+   "label": "Spotifyで聴く",
+   "dest": "spotify",
+   "group": "listen"
+  },
+  "ep-spotify-show": {
+   "stage": "聴く",
+   "label": "Spotifyで聴く",
+   "dest": "spotify",
+   "group": "listen"
+  },
+  "ep-text": {
+   "stage": "教材を見る",
+   "label": "テキスト見本を見る",
+   "dest": "/ep/N/text",
+   "group": "material"
+  },
+  "ep-text-buy": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "kounyu.html",
+   "group": "buy"
+  },
+  "ep-text-more": {
+   "stage": "その他",
+   "label": "回ページの操作",
+   "dest": "/ep/N"
+  },
+  "ep-to1": {
+   "stage": "その他",
+   "label": "回ページの操作",
+   "dest": "/ep/N"
+  },
+  "ep-view": {
+   "stage": "確かめる",
+   "label": "図解と3問を開いた",
+   "dest": "ep-view"
+  },
+  "goukaku_about": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_decl_kakomon": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_ep1": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_fix_about": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_foot_about": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_foot_koe": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_foot_podcast": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_foot_top": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_form": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_jump_2026": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "goukaku_m_ep1": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_m_line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "goukaku_m_to_hub": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_m_to_t": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_plat_amazon": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_plat_apple": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_plat_spotify": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_plat_standfm": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_plat_youtube": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_podcast": {
+   "stage": "聴く",
+   "label": "聴くボタン",
+   "dest": "podcast",
+   "group": "listen"
+  },
+  "goukaku_roadmap": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_t_ep1": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_t_line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "goukaku_t_nouchi": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_t_to_hub": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_t_to_m": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_to_koe": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_to_m": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_to_t": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_top": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_use_ep1": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "goukaku_use_roadmap": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "home_about": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_contact_line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "home_cta_archive": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_cta_kyozai": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_cta_line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "home_cta_line_bottom": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "home_cta_note_column": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_cta_roadmap": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_cta_sample": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_cta_shindan": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_cta_standfm": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_cta_weekly": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_ep_2027_1": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_ep_dairi": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_ep_gyoho": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_ep_kaihatsu": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_hero_about": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_hero_last30": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_houjin": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "home_houjin_bansou": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "home_kiroku_hub": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "home_kiroku_m": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "home_kiroku_t": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "home_mail_click": {
+   "stage": "登録する",
+   "label": "メール登録のボタン",
+   "dest": "substack",
+   "group": "reg_mail"
+  },
+  "home_mail_focus": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_mail_sample": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_mail_submit": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_mat_bansou": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "home_mat_chokuzen": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_mat_last30": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_mat_set3": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "home_menu": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_menu_about": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_menu_faq": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_menu_houjin": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_menu_how": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_menu_kiroku": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_menu_listen": {
+   "stage": "聴く",
+   "label": "聴くボタン",
+   "dest": "podcast",
+   "group": "listen"
+  },
+  "home_menu_materials": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_menu_todoku": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_menu_why": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_nav_houjin": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_nav_line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "home_notice_goukaku": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_partner": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "home_plat_amazon": {
+   "stage": "聴く",
+   "label": "聴くボタン",
+   "dest": "podcast",
+   "group": "listen"
+  },
+  "home_plat_apple": {
+   "stage": "聴く",
+   "label": "聴くボタン",
+   "dest": "podcast",
+   "group": "listen"
+  },
+  "home_plat_spotify": {
+   "stage": "聴く",
+   "label": "聴くボタン",
+   "dest": "podcast",
+   "group": "listen"
+  },
+  "home_plat_standfm": {
+   "stage": "聴く",
+   "label": "聴くボタン",
+   "dest": "podcast",
+   "group": "listen"
+  },
+  "home_podcast": {
+   "stage": "聴く",
+   "label": "聴くボタン",
+   "dest": "podcast",
+   "group": "listen"
+  },
+  "home_privacy": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_scenes_more": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_series_itc_lp": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_series_itc_marubatsu": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_series_itpass_lp": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_share": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_sns_instagram": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_sns_x": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_sns_youtube": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_step_ep": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_step_line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "home_step_roadmap": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_step_spotify": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_todoku_line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "home_todoku_mihon": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_tokushoho": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "home_voices_to_koe": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "houjin_form_": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "houjin_form_shiryo": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "houjin_form_soudan": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "houjin_header_contact": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "houjin_hero_shiryo": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "houjin_hero_soudan": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "houjin_link_goukaku_m": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "houjin_link_other_page": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "houjin_link_site": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "houjin_link_spotify": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "houjin_link_tokushoho": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "houjin_link_unei": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "ichimon-answer": {
+   "stage": "確かめる",
+   "label": "1日1問に答えた",
+   "dest": "page"
+  },
+  "itpass_go_click_top": {
+   "stage": "その他",
+   "label": "ITパス・ITC側の操作",
+   "dest": "itpass"
+  },
+  "itpass_mail_click": {
+   "stage": "その他",
+   "label": "ITパス・ITC側の操作",
+   "dest": "itpass"
+  },
+  "itpass_plat_amazon": {
+   "stage": "その他",
+   "label": "ITパス・ITC側の操作",
+   "dest": "itpass"
+  },
+  "kakomon-login": {
+   "stage": "続ける",
+   "label": "ログイン",
+   "dest": "/login or liff",
+   "group": "login"
+  },
+  "koe_line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "kyozai_bansou_kiroku_m": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_bunya_open": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_cta_bansou": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "kyozai_cta_bansou_line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "kyozai_cta_chokuzen": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "kyozai_cta_gyoho": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "kyozai_cta_horei": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "kyozai_cta_kenri": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "kyozai_cta_last30": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_cta_line_footer": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "kyozai_cta_moshi": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_cta_quiz": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "kyozai_cta_sample": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_cta_set3": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "kyozai_cta_standfm": {
+   "stage": "聴く",
+   "label": "聴くボタン",
+   "dest": "stand.fm",
+   "group": "listen"
+  },
+  "kyozai_cta_text": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "kounyu.html",
+   "group": "buy"
+  },
+  "kyozai_cta_tracker": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_cta_weekly": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_flow_chokuzen": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_flow_last30": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_flow_open": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_flow_set3": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_mihon": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_nav_chokuzen": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_nav_free": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_nav_paid": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_text_sample": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "login-line": {
+   "stage": "続ける",
+   "label": "ログイン",
+   "dest": "/login or liff",
+   "group": "login"
+  },
+  "login-line-web": {
+   "stage": "続ける",
+   "label": "ログイン",
+   "dest": "/login or liff",
+   "group": "login"
+  },
+  "login-link": {
+   "stage": "続ける",
+   "label": "ログイン",
+   "dest": "/login or liff",
+   "group": "login"
+  },
+  "login-logout": {
+   "stage": "続ける",
+   "label": "ログイン",
+   "dest": "/login or liff",
+   "group": "login"
+  },
+  "login-mail": {
+   "stage": "続ける",
+   "label": "ログイン",
+   "dest": "/login or liff",
+   "group": "login"
+  },
+  "login-to-roadmap": {
+   "stage": "続ける",
+   "label": "ログイン",
+   "dest": "/login or liff",
+   "group": "login"
+  },
+  "mailsample_subscribe_click": {
+   "stage": "登録する",
+   "label": "メール登録のボタン",
+   "dest": "substack",
+   "group": "reg_mail"
+  },
+  "mihon_set3_note": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "mondai-entry": {
+   "stage": "確かめる",
+   "label": "問題集・クイズの操作",
+   "dest": "page"
+  },
+  "naze-join-line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "naze-join-mail": {
+   "stage": "登録する",
+   "label": "メール登録のボタン",
+   "dest": "substack",
+   "group": "reg_mail"
+  },
+  "omikuji_cta_note": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "otsukare_to_sticker": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "partner_form_": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "partner_header_contact": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "partner_hero_shiryo": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "partner_hero_soudan": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "partner_link_mihon_text": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "partner_link_mihon_youten": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "partner_link_other_page": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "partner_link_spotify": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "partner_link_tokushoho": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "pass2027_kounyu_click": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "kounyu.html",
+   "group": "buy"
+  },
+  "pass2027_line_click": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "pass2027_mail_click": {
+   "stage": "登録する",
+   "label": "メール登録のボタン",
+   "dest": "substack",
+   "group": "reg_mail"
+  },
+  "pass2027_mihon_click": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "pass2027_note_click": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "pass2027_roadmap_click": {
+   "stage": "聴く",
+   "label": "ロードマップページの操作",
+   "dest": "/roadmap"
+  },
+  "quiz_answer": {
+   "stage": "確かめる",
+   "label": "問題集・クイズの操作",
+   "dest": "page"
+  },
+  "quiz_start": {
+   "stage": "確かめる",
+   "label": "問題集・クイズの操作",
+   "dest": "page"
+  },
+  "revisit": {
+   "stage": "その他",
+   "label": "訪問・お礼ページの記録",
+   "dest": "page"
+  },
+  "roadmap-app": {
+   "stage": "聴く",
+   "label": "ロードマップページの操作",
+   "dest": "/roadmap"
+  },
+  "roadmap-filter": {
+   "stage": "聴く",
+   "label": "ロードマップページの操作",
+   "dest": "/roadmap"
+  },
+  "roadmap-line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "roadmap-link": {
+   "stage": "聴く",
+   "label": "ロードマップページの操作",
+   "dest": "/roadmap"
+  },
+  "roadmap-login": {
+   "stage": "続ける",
+   "label": "ログイン",
+   "dest": "/login or liff",
+   "group": "login"
+  },
+  "roadmap-mail": {
+   "stage": "登録する",
+   "label": "メール登録のボタン",
+   "dest": "substack",
+   "group": "reg_mail"
+  },
+  "roadmap-new2027": {
+   "stage": "聴く",
+   "label": "ロードマップページの操作",
+   "dest": "/roadmap"
+  },
+  "roadmap-sample": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "roadmap-text-buy": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "kounyu.html",
+   "group": "buy"
+  },
+  "roadmap-text-sample": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "roadmap-totop": {
+   "stage": "聴く",
+   "label": "ロードマップページの操作",
+   "dest": "/roadmap"
+  },
+  "roadmap-tracker2026": {
+   "stage": "聴く",
+   "label": "ロードマップページの操作",
+   "dest": "/roadmap"
+  },
+  "roadmap_progress": {
+   "stage": "聴く",
+   "label": "ロードマップページの操作",
+   "dest": "/roadmap"
+  },
+  "sample_cta_tantai": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "section_open": {
+   "stage": "確かめる",
+   "label": "問題集・クイズの操作",
+   "dest": "page"
+  },
+  "section_unlock": {
+   "stage": "確かめる",
+   "label": "問題集・クイズの操作",
+   "dest": "page"
+  },
+  "shindan_cta_bansou2027": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "shinkai_listen": {
+   "stage": "聴く",
+   "label": "聴くボタン",
+   "dest": "podcast",
+   "group": "listen"
+  },
+  "shinkai_note": {
+   "stage": "聴く",
+   "label": "聴くボタン",
+   "dest": "podcast",
+   "group": "listen"
+  },
+  "susumekata-kounyu": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "kounyu.html",
+   "group": "buy"
+  },
+  "text-a4-pdf": {
+   "stage": "続ける",
+   "label": "買ったテキストのPDFを開く",
+   "dest": "購入後の利用"
+  },
+  "text-back": {
+   "stage": "続ける",
+   "label": "買ったテキストの利用",
+   "dest": "購入後の利用"
+  },
+  "text-line": {
+   "stage": "登録する",
+   "label": "LINE登録のボタン",
+   "dest": "lin.ee",
+   "group": "reg_line"
+  },
+  "text-mail": {
+   "stage": "登録する",
+   "label": "メール登録のボタン",
+   "dest": "substack",
+   "group": "reg_mail"
+  },
+  "text-sample-buy": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "kounyu.html",
+   "group": "buy"
+  },
+  "thanks_cta_ep1": {
+   "stage": "その他",
+   "label": "訪問・お礼ページの記録",
+   "dest": "page"
+  },
+  "thanks_cta_home": {
+   "stage": "その他",
+   "label": "訪問・お礼ページの記録",
+   "dest": "page"
+  },
+  "thanks_cta_roadmap": {
+   "stage": "その他",
+   "label": "訪問・お礼ページの記録",
+   "dest": "page"
+  },
+  "thanks_cta_sample": {
+   "stage": "その他",
+   "label": "訪問・お礼ページの記録",
+   "dest": "page"
+  },
+  "thanks_dandori_pdf": {
+   "stage": "その他",
+   "label": "訪問・お礼ページの記録",
+   "dest": "page"
+  },
+  "thanks_dandori_web": {
+   "stage": "その他",
+   "label": "訪問・お礼ページの記録",
+   "dest": "page"
+  },
+  "thanks_ep_gyoho": {
+   "stage": "その他",
+   "label": "訪問・お礼ページの記録",
+   "dest": "page"
+  },
+  "thanks_ep_kubun": {
+   "stage": "その他",
+   "label": "訪問・お礼ページの記録",
+   "dest": "page"
+  },
+  "thanks_ep_nakidokoro": {
+   "stage": "その他",
+   "label": "訪問・お礼ページの記録",
+   "dest": "page"
+  },
+  "to_tracker": {
+   "stage": "その他",
+   "label": "訪問・お礼ページの記録",
+   "dest": "page"
+  },
+  "visit_new": {
+   "stage": "その他",
+   "label": "訪問・お礼ページの記録",
+   "dest": "page"
+  },
+  "weekly_cta_last30": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "weekly_cta_note": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "note.com",
+   "group": "buy"
+  },
+  "ep-ox-set": {
+   "stage": "確かめる",
+   "label": "○×を1セット解いた",
+   "dest": "ep-ox-set"
+  }
+ },
+ "prefixes": {
+  "kyozai_": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "group": "material",
+   "dest": "kyozai"
+  },
+  "mihon": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "group": "material",
+   "dest": "/mihon/"
+  },
+  "susumekata": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "group": "material",
+   "dest": "/susumekata/"
+  },
+  "goukaku_": {
+   "stage": "続ける",
+   "label": "合格の記録ページの操作",
+   "dest": "/goukaku"
+  },
+  "houjin_": {
+   "stage": "法人",
+   "label": "法人ページの操作",
+   "dest": "/houjin"
+  },
+  "partner_": {
+   "stage": "法人",
+   "label": "パートナーページの操作",
+   "dest": "/partner"
+  },
+  "home_": {
+   "stage": "聴く",
+   "label": "トップページの操作",
+   "dest": "/"
+  },
+  "login": {
+   "stage": "続ける",
+   "label": "ログイン",
+   "group": "login",
+   "dest": "/login"
+  },
+  "roadmap": {
+   "stage": "聴く",
+   "label": "ロードマップページの操作",
+   "dest": "/roadmap"
+  },
+  "quiz_": {
+   "stage": "確かめる",
+   "label": "問題集・クイズの操作",
+   "dest": "page"
+  },
+  "section_": {
+   "stage": "確かめる",
+   "label": "問題集・クイズの操作",
+   "dest": "page"
+  },
+  "mondai-": {
+   "stage": "確かめる",
+   "label": "問題集・クイズの操作",
+   "dest": "page"
+  },
+  "itpass_": {
+   "stage": "その他",
+   "label": "ITパス・ITC側の操作",
+   "dest": "itpass"
+  },
+  "text-": {
+   "stage": "続ける",
+   "label": "買ったテキストの利用",
+   "dest": "購入後の利用"
+  },
+  "ep-": {
+   "stage": "その他",
+   "label": "回ページの操作",
+   "dest": "/ep/N"
+  }
+ }
+}
