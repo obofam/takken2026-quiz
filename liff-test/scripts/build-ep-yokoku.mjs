@@ -131,6 +131,7 @@ body{font-family:var(--font);word-break:auto-phrase;overflow-wrap:anywhere;color
     <p class="date">音声は、${verb}</p>` : `
     <p class="date">${verb}</p>`}
     <p><span class="nk">LINEかメールに登録すると、</span><span class="nk">配信の日に</span><span class="nk">図解と○×3問が届きます。</span><br><span class="nk">登録は無料です。</span></p>
+    <p class="gift"><span class="nk">LINEに登録された方へ、</span><span class="nk">読み物「だから、そうなっているのか。」を</span><span class="nk">お届けします。</span><br><span class="nk">宅建のルールの「そうなった理由」を、</span><span class="nk">7話にまとめたPDFです。</span></p>
     ${exits}
   </div>
 
@@ -142,6 +143,7 @@ body{font-family:var(--font);word-break:auto-phrase;overflow-wrap:anywhere;color
     <p><span class="nk">この回は、</span><span class="nk">${date}に配信しました。</span></p>
     <p><span class="nk">図解と○×3問は、</span><span class="nk">準備中です。</span></p>
     <p><span class="nk">LINEかメールに登録すると、</span><span class="nk">毎週月曜に</span><span class="nk">図解と○×3問が届きます。</span><br><span class="nk">登録は無料です。</span></p>
+    <p class="gift"><span class="nk">LINEに登録された方へ、</span><span class="nk">読み物「だから、そうなっているのか。」を</span><span class="nk">お届けします。</span><br><span class="nk">宅建のルールの「そうなった理由」を、</span><span class="nk">7話にまとめたPDFです。</span></p>
     ${exits}
   </div>
 
