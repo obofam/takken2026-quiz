@@ -109,7 +109,7 @@ function dataWithoutZukai(json, nn) {
     ? { label: x.label || (x.half === 2 ? '後半' : '前半'), theme: x.theme || (pts.find(p => p.half === x.half) || {}).theme || json.sub, /* points に その半分が無い回（第11回の後半）は sub（放送の題の下の行）で代用 */ questions: x.items.map(i => ({ text: i.q, answer: i.a, exp: i.why })) }
     : x));
   const sections = src && Array.isArray(src.sections) && src.sections.length === 2 ? src.sections
-    : [1, 2].map(h => ({ label: h === 1 ? '前半' : '後半', theme: (pts.find(x => x.half === h) || {}).theme || json.sub }));
+    : [1, 2].map(h => ({ label: h === 1 ? '前半' : '後半', theme: (pts.find(x => x.half === h) || {}).theme || (quizSets[h - 1] || {}).theme || json.sub }));
   return { ep: json.ep, date: json.date, title: json.title, sub: json.sub, sections, quizSets, prev2026: (src && src.prev2026) || json.prev2026 || [] };
 }
 export function loadMaterial(ep, opts = {}) {

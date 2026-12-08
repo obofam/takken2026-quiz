@@ -193,6 +193,7 @@ test('episode without 直感図解: quiz.sets[i].theme wins over the points them
   const m=b.loadMaterial(11);
   assert.equal(m.json.quiz.sets[1].theme,'貸借と、空家の特例');
   assert.equal(m.data.quizSets[1].theme,'貸借と、空家の特例');
+  assert.equal(m.data.sections[1].theme,'貸借と、空家の特例');
   const h=b.buildEp(11,{prod:[1]},null,{shisaku:true,built:[11]}).files.find(f=>f.rel==='liff-test/ep/11/index.html').data;
   assert.match(h,/後半　「貸借と、空家の特例」の3問/);
 });
