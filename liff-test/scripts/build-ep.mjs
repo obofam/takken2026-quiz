@@ -1174,6 +1174,7 @@ ${CFG.UMAMI_SCRIPT.trimEnd()}
     <div class="over">LINE・メール</div>
     <p class="head" id="lineHead"><span class="nb">図解の続きと過去問1選は、</span><span class="nb">LINEかメールで</span></p>
     <p class="body" id="lineBody"><span class="nb">毎週月曜に、こちらからお届けします。</span><br><span class="nb">登録無料です。</span></p>
+    <p class="body" id="lineGift"><span class="nb">LINEに登録された方へ、</span><span class="nb">読み物「だから、そうなっているのか。」を</span><span class="nb">お届けします。</span><br><span class="nb">宅建のルールの「そうなった理由」を、</span><span class="nb">7話にまとめたPDFです。</span></p>
     <div class="btns"><a class="btn" href="https://lin.ee/r6uYtnE" target="_blank" rel="noopener" data-umami-event="text-line" data-umami-event-ep="1">LINEで受け取る</a><a class="btn" href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="text-mail" data-umami-event-ep="1">メールで受け取る</a></div>
   </section>
 
