@@ -37,12 +37,13 @@ test('本番の画面側：progress-sync.js は正本の写しで、ロードマ
   // /login は login/index.html、/auth-callback.html はファイルそのまま：リライトは要らない
   assert.ok(fs.existsSync(path.join(prod,'auth-callback.html')));
 });
-test('直下の vercel.json：公開ページのヘッダーなどは足さず、cron とPDF同梱だけ。.vercelignore は api を除外しない',()=>{
+test('直下の vercel.json：ヘッダーは無いか naze PDF の noindex 1件だけ。rewrites なし、cron とPDF同梱。.vercelignore は api を除外しない',()=>{
   const v=JSON.parse(fs.readFileSync(path.join(prod,'vercel.json'),'utf8'));
-  assert.equal(v.headers,undefined);assert.equal(v.rewrites,undefined);
+  if(v.headers!==undefined){assert.equal(v.headers.length,1);assert.equal(v.headers[0].source,'/naze/dakara-sou-natteirunoka.pdf');assert.deepEqual(v.headers[0].headers,[{key:'X-Robots-Tag',value:'noindex'}]);}
+  assert.equal(v.rewrites,undefined);
   assert.equal(v.crons[0].path,'/api/products?keepalive=1');
   assert.equal(v.functions['api/ep-pdf.js'].includeFiles,'api/_ep-text/**');assert.equal(v.functions['api/ep-text.js'].includeFiles,'api/_ep-text/**');
-  assert.ok(!/noindex/.test(JSON.stringify(v)));
+  assert.equal((JSON.stringify(v).match(/noindex/g)||[]).length,v.headers?1:0); // naze PDF の1件以外に noindex が無い
   const ign=fs.readFileSync(path.join(prod,'.vercelignore'),'utf8').split(/\r?\n/);
   assert.ok(!ign.some(l=>/^\/?api\b/.test(l)||/_ep-text/.test(l)),'.vercelignore が api を除外している');
   assert.ok(/^api\/_ep-text\/$/m.test(fs.readFileSync(path.join(prod,'.gitignore'),'utf8')));

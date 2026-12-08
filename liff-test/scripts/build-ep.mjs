@@ -87,6 +87,31 @@ function checkQuizSets(data, ctx) {
     for (const x of q.questions) if (typeof x.text !== 'string' || typeof x.answer !== 'boolean' || typeof x.exp !== 'string') throw new Error(`${ctx}：○×の問に text・answer・exp が足りない`);
   }
 }
+/* 直感図解の data.json が無い回の data：○×は quiz.sets（配列そのまま）→ quiz.src と quiz.key（テキストのフォルダからの相対パスの json のそのキー）の順。
+   sections（前半・後半の札と対象）と prev2026 は、quiz.src の json にあればそれを使い、無ければ points から作る（対象・2026年の放送は空＝その欄を出さない）。絵（cards）は読まない */
+function dataWithoutZukai(json, nn) {
+  const ctx = `第${nn}回（直感図解なし）`;
+  const q = json.quiz;
+  if (!q || typeof q !== 'object') throw new Error(ctx + '：流し込み材料 json に quiz が無い');
+  let src = null;
+  if (q.src) {
+    const sp = path.join(MATERIAL, ...String(q.src).split(/[\\/]/));
+    if (!fs.existsSync(sp)) throw new Error(`${ctx}：quiz.src の json が無い：${q.src}`);
+    src = readJson(sp);
+  }
+  let quizSets;
+  if (Array.isArray(q.sets)) quizSets = q.sets;
+  else if (src && q.key && Array.isArray(src[q.key])) quizSets = src[q.key];
+  else throw new Error(`${ctx}：○×の元が読めない（quiz.sets の配列も、quiz.src＋quiz.key の配列も無い）`);
+  const pts = json.points || [];
+  /* 第12回の形（{half, items:[{q, a, why}]}）は、無料の1枚の形（{label, theme, questions:[{text, answer, exp}]}）に直す。label は半分から（前半・後半）、theme は points の同じ半分から */
+  quizSets = quizSets.map(x => (Array.isArray(x.items) && !x.questions
+    ? { label: x.label || (x.half === 2 ? '後半' : '前半'), theme: x.theme || (pts.find(p => p.half === x.half) || {}).theme || json.sub, /* points に その半分が無い回（第11回の後半）は sub（放送の題の下の行）で代用 */ questions: x.items.map(i => ({ text: i.q, answer: i.a, exp: i.why })) }
+    : x));
+  const sections = src && Array.isArray(src.sections) && src.sections.length === 2 ? src.sections
+    : [1, 2].map(h => ({ label: h === 1 ? '前半' : '後半', theme: (pts.find(x => x.half === h) || {}).theme || json.sub }));
+  return { ep: json.ep, date: json.date, title: json.title, sub: json.sub, sections, quizSets, prev2026: (src && src.prev2026) || json.prev2026 || [] };
+}
 export function loadMaterial(ep, opts = {}) {
   const nn = String(ep).padStart(2, '0');
   const jsonPath = path.join(MATERIAL, `第${nn}回_流し込み材料.json`);
@@ -100,8 +125,9 @@ export function loadMaterial(ep, opts = {}) {
   const pdfPath = path.join(MATERIAL, json.files.pdf);
   if (!fs.existsSync(pdfPath)) throw new Error('PDF の元がない: ' + json.files.pdf);
   const dirs = fs.readdirSync(path.join(MATERIAL, '直感図解')).filter(n => n.startsWith('第' + nn + '回_') && fs.statSync(path.join(MATERIAL, '直感図解', n)).isDirectory());
-  if (dirs.length !== 1) throw new Error(`直感図解/第${nn}回_* が ${dirs.length} 個`);
-  const data = readJson(path.join(MATERIAL, '直感図解', dirs[0], 'data.json'));
+  if (dirs.length > 1) throw new Error(`直感図解/第${nn}回_* が ${dirs.length} 個`);
+  /* 直感図解が無い回（第10回以降。絵は作らない決定）：data.json の代わりに、流し込み材料 json（ep・date・title・points）と ○×の元から同じ形を作る */
+  const data = dirs.length ? readJson(path.join(MATERIAL, '直感図解', dirs[0], 'data.json')) : dataWithoutZukai(json, nn);
   if (data.ep !== ep) throw new Error('data.json の ep が違う');
   return { ep, nn, json, data, html: readText(path.join(MATERIAL, htmls[0])), pdfPath, htmlName: htmls[0] };
 }
@@ -824,6 +850,12 @@ export function buildPages(m, text, ex, mode, built, uriba = CFG.URIBA_OPEN) {
     const ch = `href="${top}" target="_blank" rel="noopener" data-umami-event="ep-app" data-umami-event-app="${app}"`;
     if (index.split(ch).length !== 2) throw new Error(`第${ep}回：「他：」の行の ${app} が1つに決まらない`);
     index = index.replace(ch, `href="${escAttr(url)}" target="_blank" rel="noopener" data-umami-event="ep-app" data-umami-event-app="${app}-ep"`);
+  }
+  /* 解説（exp）が空の問がある回だけ：空の <p class="exp"> を出さない。空の問が無い回（第1〜9回など）の出力は変えない */
+  if (data.quizSets.some(q => q.questions.some(x => !x.exp))) {
+    const e0 = `'<p class="exp">' + nbt(q.exp) + '</p>' +`;
+    if (count(index, e0) !== 1) throw new Error(`第${ep}回：解説の行が型の中に1つに決まらない`);
+    index = index.replace(e0, () => `(q.exp ? '<p class="exp">' + nbt(q.exp) + '</p>' : '') +`);
   }
   if (m.freeOnly) return { index }; /* 無料だけの回は index.html（登録なしの見え方）だけ。line-full・tsuzuki は作らない */
   const corePoint = h => json.points.find(p => p.half === h);

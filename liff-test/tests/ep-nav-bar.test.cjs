@@ -29,7 +29,8 @@ test('nav bar: 最新回へ picks the newest open episode by date and hides on t
   assert.equal(run(1,20261117),null);
   assert.equal(run(1,20270120),3);
   assert.equal(run(3,20270120),null);
-  assert.equal(run(2,99999999),9);
+  assert.equal(run(2,99999999),40);// 本番に入っている回＝第1〜12回と第40回（12/8）
+  assert.equal(run(2,20270401),12);
 });
 test('nav bar: episode 1 has no prev (empty slot), the sample episode is never closed (no data-open on a link to it)',()=>{
   const b=bar(trial(1));
@@ -38,10 +39,10 @@ test('nav bar: episode 1 has no prev (empty slot), the sample episode is never c
   assert.doesNotMatch(bar(trial(2)).match(/class="enb prev"[^>]*>/)[0],/data-open/);
   assert.doesNotMatch(bar(trial(1)).match(/class="enb next"[^>]*>/)[0],/data-open/);
 });
-test('nav bar: the episode after the last built one (10) is a disabled span, not a link',()=>{
-  const b=bar(trial(9));
-  assert.match(b,/<span class="enb next off" aria-disabled="true" data-ep="10">第10回/);
-  assert.doesNotMatch(b,/href="\/ep\/10"/);
+test('nav bar: the episode after the last built one in a row (13) is a disabled span, not a link',()=>{
+  const b=bar(trial(12));
+  assert.match(b,/<span class="enb next off" aria-disabled="true" data-ep="13">第13回/);
+  assert.doesNotMatch(b,/href="\/ep\/13"/);
 });
 test('nav bar: no arrow characters (chevrons are drawn with CSS)',()=>{
   for(let n=1;n<=9;n++)assert.doesNotMatch(bar(trial(n)),/[→←›‹▶◀▼▲]/,'ep'+n);
@@ -61,7 +62,8 @@ test('nav bar: also in the production output (same prev/next/data-open, no arrow
   assert.match(bar(prodHtml(3)),/<a class="enb next" href="\/ep\/4" data-ep="4" data-umami-event/);
   assert.match(bar(prodHtml(1)),/<a class="enb next" href="\/ep\/2" data-ep="2" data-umami-event/);
   assert.doesNotMatch(bar(prodHtml(3)),/data-open/);
-  assert.match(bar(prodHtml(9)),/<span class="enb next off" aria-disabled="true" data-ep="10">第10回/);
+  assert.match(bar(prodHtml(9)),/<a class="enb next" href="\/ep\/10" data-ep="10" data-umami-event/);// 第10〜12回・第40回を本番に足した（12/8）
+  assert.match(bar(prodHtml(12)),/<span class="enb next off" aria-disabled="true" data-ep="13">第13回/);
   // 日付の比べ方：本番は端末の日付、試し用は ?today= だけ
   const m=b.loadMaterial(3),text=b.buildText(m),ex=b.buildExcerpt(m,text);
   const pi=b.buildPages(m,text,ex,'prod',[1,2,3,4,5,6,7,8,9]).index,ti=b.buildPages(m,text,ex,'test',[1,2,3]).index;

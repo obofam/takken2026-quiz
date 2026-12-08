@@ -9,7 +9,7 @@ const root=path.join(__dirname,'..'),prod=path.join(root,'..');
 const read=p=>fs.readFileSync(p,'utf8');
 
 test('yokoku page: YouTube episode says 準備中 first, then the audio date; non-YouTube episode keeps the old wording',()=>{
-  for (const n of [10, 33, 41]) {
+  for (const n of [13, 33, 41]) {
     const h=read(path.join(prod,'ep',String(n),'index.html'));
     const before=h.split('<div class="box before-only">')[1].split('</div>')[0];
     assert.match(before,/準備中です。/,`ep ${n}`);
@@ -44,7 +44,7 @@ test('umami-ctx: utm_source=youtube is its own entrance (youtube), mark lecture 
 
 test('exits (Kei 11/20): yokoku pages and the pre-date view of early episodes carry LINE / mail / ep1 / roadmap; ep 1 and the open view get nothing added',()=>{
   const LINE='href="https://lin.ee/q7FbZoo"',MAIL='href="https://mimiobo.substack.com/subscribe"',TO1='<a href="/ep/1" data-umami-event="ep-to1"';
-  for (const n of [10, 34, 41]) {
+  for (const n of [13, 34, 41]) {
     const h=read(path.join(prod,'ep',String(n),'index.html'));
     for (const cls of ['before-only','after-only']) {
       const box=h.split(`<div class="box ${cls}">`)[1].split('\n  </div>')[0];

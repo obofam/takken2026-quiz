@@ -14,10 +14,10 @@ const norm=b=>b;
 const uribaOpen=()=>/export const URIBA_OPEN = true;/.test(fs.readFileSync(path.join(root,'scripts/ep-config.mjs'),'utf8'));
 const bytes=d=>Buffer.isBuffer(d)?d:Buffer.from(d);
 
-test('build-ep: ep-release.json lists 1-9; production has ep/1-9 (4 files each, no text/ except ep 1) and api/_ep-text/ep1-9',{skip},()=>{
+test('build-ep: ep-release.json lists 1-9,10-12,40; production has those ep dirs (4 files each, no text/ except ep 1) and api/_ep-text/ep1-9',{skip},()=>{
   const r=JSON.parse(fs.readFileSync(path.join(root,'ep-release.json'),'utf8'));
-  assert.deepEqual(r,{prod:[1,2,3,4,5,6,7,8,9]});
-  for(let n=1;n<=9;n++){
+  assert.deepEqual(r,{prod:[1,2,3,4,5,6,7,8,9,10,11,12,40]});
+  for(const n of r.prod){
     const d=path.join(prod,'ep',String(n));
     for(const f of ['index.html','line-full.html','line-full.js','tsuzuki.html'])assert.ok(fs.existsSync(path.join(d,f)),n+'/'+f);
     assert.equal(fs.existsSync(path.join(d,'text')),n===1,'text/ は第1回だけ');

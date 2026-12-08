@@ -82,7 +82,7 @@ test('mihon=1 with ALLOW_TEXT_PREVIEW=1 returns the text without a login; withou
   const res=response();await textApi(request('ep=1&mihon=1',{cookie:undefined}),res);
   assert.equal(res.code,200);assert.match(res.data.html,/data-part="1"/);
   const plain=response();await textApi(request('ep=1',{cookie:undefined}),plain);assert.equal(plain.code,401);
-  const bad=response();await textApi(request('ep=10&mihon=1',{cookie:undefined}),bad);assert.equal(bad.code,404);
+  const bad=response();await textApi(request('ep=99&mihon=1',{cookie:undefined}),bad);assert.equal(bad.code,404);
 });
 test('a user with only the text plan cannot read the karte (and the answers table is not read)',async()=>{
   const log=database();
@@ -201,7 +201,7 @@ test('ep-pdf: mihon=1 works without a login only when ALLOW_TEXT_PREVIEW=1',asyn
     process.env.ALLOW_TEXT_PREVIEW='1';
     const ok=pdfResponse();await pdfApi(request('ep=1&mihon=1',{cookie:undefined},'/api/ep-pdf'),ok);assert.equal(ok.code,200);
     const plain=pdfResponse();await pdfApi(request('ep=1',{cookie:undefined},'/api/ep-pdf'),plain);assert.equal(plain.code,401);
-    const bad=pdfResponse();await pdfApi(request('ep=10&mihon=1',{cookie:undefined},'/api/ep-pdf'),bad);assert.equal(bad.code,404);
+    const bad=pdfResponse();await pdfApi(request('ep=99&mihon=1',{cookie:undefined},'/api/ep-pdf'),bad);assert.equal(bad.code,404);
   }finally{pdfApi.source.read=orig;}
 });
 test('ep-pdf: the PDF lives only under api/_ep-text (git-ignored), and vercel.json ships it with the function',()=>{
