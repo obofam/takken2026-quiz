@@ -705,7 +705,8 @@ span.rs:not(.pill):not(.go),b.rs{padding:.1em 2px;margin:0 -1px}
     return esc(segs.slice(0, i).join('')) + '<span class="nk">' + esc(segs.slice(i).join('')) + '</span>';
   };
 
-  /* ---------- 3問済の印：前半・後半の両方を解き終えたら、この端末の localStorage に残す（ログインしている人は、サーバーにも置く） ---------- */
+  /* ---------- 3問済の印：どれか1組（最初は前半）を解き終えたら、この端末の localStorage に残す（ログインしている人は、サーバーにも置く） ----------
+     Kei 12/9：3問のつもりで来た人に6問を並べない。後半は前半を解き終えたあとのボタンで開くので、前半の3問で「3問済」にする。2組目を解き終えても二重にはやらない */
   var setsDone = {}, oxDoneSent = false;
   function markSetDone(idx) {
     /* 1セット（前半か後半）を解き終えたら、Umami に送る（セットごとに1回。set は 1＝前半・2＝後半。来た入口・表示の種類つき） */
@@ -713,7 +714,6 @@ span.rs:not(.pill):not(.go),b.rs{padding:.1em 2px;margin:0 -1px}
       try { var m0 = /\/ep\/(\d+)/.exec(location.pathname); if (m0 && window.umami && typeof window.umami.track === 'function') { var p0 = {ep: m0[1], set: (+idx) + 1}; window.umami.track('ep-ox-set', window.__epCtxProps ? window.__epCtxProps(p0) : p0); } } catch (_) {}
     }
     setsDone[idx] = true;
-    for (var i = 0; i < QUIZ.length; i++) { if (!setsDone[i]) { return; } }
     var m = /\/ep\/(\d+)/.exec(location.pathname);
     if (!m) { return; }
     try {
@@ -722,7 +722,7 @@ span.rs:not(.pill):not(.go),b.rs{padding:.1em 2px;margin:0 -1px}
       o[m[1]] = true;
       localStorage.setItem('takken2027-done', JSON.stringify(o));
     } catch (_) {}
-    /* 3問を解き終えたことを Umami に1回だけ送る（来た入口・表示の種類つき。umami-ctx.js が無ければ付けずに送る） */
+    /* 1組でも解き終えたことを Umami に1回だけ送る（来た入口・表示の種類つき。umami-ctx.js が無ければ付けずに送る） */
     if (!oxDoneSent) {
       oxDoneSent = true;
       try { if (window.umami && typeof window.umami.track === 'function') { var pp = {ep: m[1]}; window.umami.track('ep-ox-done', window.__epCtxProps ? window.__epCtxProps(pp) : pp); } } catch (_) {}
@@ -748,13 +748,33 @@ span.rs:not(.pill):not(.go),b.rs{padding:.1em 2px;margin:0 -1px}
   window.__epProgressStart = startProgress; /* 下の判定のスクリプトが、判定のあとに呼ぶ */
 
   /* ---------- 解き終えたその場に出すLINEの誘い ---------- */
-  /* 組の途中（前半）を解き終えたら次の組へ。過去問1選への誘いは最後の組（後半）のあとだけ */
+  /* 組の途中（前半）を解き終えたら、次の組（後半）を開くボタン。過去問1選への誘いは最後の組（後半）のあとだけ。
+     後半の箱は最初は hidden（Kei 12/9）。ボタンで hidden を外してそこへ送る */
+  function showSet(el) {
+    if (!el) { return false; }
+    el.hidden = false;
+    var rm = false;
+    try { rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) {}
+    el.scrollIntoView({block: 'start', behavior: rm ? 'auto' : 'smooth'});
+    return true;
+  }
   function makeInv(next) {
     var d = document.createElement('div');
     d.className = 'line-inv';
     d.hidden = true;
     if (next) {
-      d.innerHTML = '<a class="lbtn" href="#' + next.id + '">' + esc(next.name) + 'の3問へ</a>';
+      var em = /\/ep\/(\d+)/.exec(location.pathname);
+      d.innerHTML = '<a class="lbtn" href="#' + next.id + '">' + esc(next.name) + 'の3問も解く</a>';
+      d.firstChild.addEventListener('click', function (e) {
+        /* 購入者の見え方・見本ページは、このリンクを「後半のテキストへ」（#text2）に書き換える。書き換わっていたら、ふつうのリンクのまま */
+        if (this.getAttribute('href') !== '#' + next.id) { return; }
+        e.preventDefault();
+        try { if (window.umami && typeof window.umami.track === 'function') { var pk = em ? {ep: em[1]} : {}; window.umami.track('ep-ox-kouhan', window.__epCtxProps ? window.__epCtxProps(pk) : pk); } } catch (_) {}
+        /* 先にこの箱を隠してから送る（あとで隠すと、箱の高さのぶん後半が上へずれて、見出しが上の帯に隠れる） */
+        var nel = document.getElementById(next.id);
+        if (!nel) { return; }
+        d.hidden = true; showSet(nel);
+      });
     } else {
       d.innerHTML = '<a class="lbtn" href="#honban">過去問1選について</a>';
     }
@@ -826,13 +846,20 @@ span.rs:not(.pill):not(.go),b.rs{padding:.1em 2px;margin:0 -1px}
     return box;
   }
   var quizBox = document.getElementById('quizBox');
-  QUIZ.forEach(function (s, i) { var b = buildSet(s, i); b.id = 'q' + (i + 1); quizBox.appendChild(b); });
+  QUIZ.forEach(function (s, i) { var b = buildSet(s, i); b.id = 'q' + (i + 1); if (i >= 1) { b.hidden = true; } quizBox.appendChild(b); });
 
-  /* やさしいテキストのリンク（#q1・#q2）から来たとき：3問の組はあとから作るので、作ったあとでその組まで送る */
-  if (/^#q\d+$/.test(location.hash)) {
+  /* やさしいテキストのリンク（#q1・#q2）から来たとき：3問の組はあとから作るので、作ったあとでその組まで送る。
+     2つ目以降の組は最初は隠れているので、開いてから送る。ページを開いたあとにハッシュが変わったとき（ページ内のリンク）も同じ */
+  function gotoSet(delay) {
+    if (!/^#q\d+$/.test(location.hash)) { return; }
     var qt = document.getElementById(location.hash.slice(1));
-    if (qt) { setTimeout(function () { qt.scrollIntoView({block: 'start'}); }, 0); }
+    if (!qt || !/(^|\s)qset(\s|$)/.test(qt.className)) { return; }
+    qt.hidden = false;
+    var go = function () { qt.scrollIntoView({block: 'start'}); };
+    if (delay) { setTimeout(go, 0); } else { go(); }
   }
+  gotoSet(true);
+  window.addEventListener('hashchange', function () { gotoSet(false); });
 })();
 /* 第1回 過去問1選（LINEの中で開いた人だけに、ep/1/index.html が読み込む） */
 (function () {
@@ -1057,7 +1084,7 @@ span.rs:not(.pill):not(.go),b.rs{padding:.1em 2px;margin:0 -1px}
   var q1 = document.getElementById('q1'), q2 = document.getElementById('q2');
   /* 3問は前半・後半のテキストの直後へ。解き終えたあとの案内は、購入者の画面と同じく次のテキスト・今日のポイントへ */
   document.getElementById('text1').appendChild(q1);
-  document.getElementById('text2').appendChild(q2);
+  document.getElementById('text2').appendChild(q2); q2.hidden = false; /* 無料の見え方では後半の3問を最初は隠す。見本は後半のテキストの直後に置くので開く */
   var a1 = q1.querySelector('.line-inv a'), a2 = q2.querySelector('.line-inv a');
   if (a1) { a1.setAttribute('href', '#text2'); a1.textContent = '後半のテキストへ'; }
   if (a2) { a2.setAttribute('href', '#point'); a2.textContent = '今日のポイントへ'; }

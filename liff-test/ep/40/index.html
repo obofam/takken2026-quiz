@@ -1042,7 +1042,8 @@ figure.fig{min-width:0}
     return esc(segs.slice(0, i).join('')) + '<span class="nk">' + esc(segs.slice(i).join('')) + '</span>';
   };
 
-  /* ---------- 3問済の印：前半・後半の両方を解き終えたら、この端末の localStorage に残す（ログインしている人は、サーバーにも置く） ---------- */
+  /* ---------- 3問済の印：どれか1組（最初は前半）を解き終えたら、この端末の localStorage に残す（ログインしている人は、サーバーにも置く） ----------
+     Kei 12/9：3問のつもりで来た人に6問を並べない。後半は前半を解き終えたあとのボタンで開くので、前半の3問で「3問済」にする。2組目を解き終えても二重にはやらない */
   var setsDone = {}, oxDoneSent = false;
   function markSetDone(idx) {
     /* 1セット（前半か後半）を解き終えたら、Umami に送る（セットごとに1回。set は 1＝前半・2＝後半。来た入口・表示の種類つき） */
@@ -1050,7 +1051,6 @@ figure.fig{min-width:0}
       try { var m0 = /\/ep\/(\d+)/.exec(location.pathname); if (m0 && window.umami && typeof window.umami.track === 'function') { var p0 = {ep: m0[1], set: (+idx) + 1}; window.umami.track('ep-ox-set', window.__epCtxProps ? window.__epCtxProps(p0) : p0); } } catch (_) {}
     }
     setsDone[idx] = true;
-    for (var i = 0; i < QUIZ.length; i++) { if (!setsDone[i]) { return; } }
     var m = /\/ep\/(\d+)/.exec(location.pathname);
     if (!m) { return; }
     try {
@@ -1059,7 +1059,7 @@ figure.fig{min-width:0}
       o[m[1]] = true;
       localStorage.setItem('takken2027-done', JSON.stringify(o));
     } catch (_) {} showKiroku();
-    /* 3問を解き終えたことを Umami に1回だけ送る（来た入口・表示の種類つき。umami-ctx.js が無ければ付けずに送る） */
+    /* 1組でも解き終えたことを Umami に1回だけ送る（来た入口・表示の種類つき。umami-ctx.js が無ければ付けずに送る） */
     if (!oxDoneSent) {
       oxDoneSent = true;
       try { if (window.umami && typeof window.umami.track === 'function') { var pp = {ep: m[1]}; window.umami.track('ep-ox-done', window.__epCtxProps ? window.__epCtxProps(pp) : pp); } } catch (_) {}
@@ -1069,7 +1069,7 @@ figure.fig{min-width:0}
     if (progReady) { try { window.TakkenProgress.set('done', progDoneKey, true); } catch (_) {} }
   }
   var progDoneKey = null, progReady = false;
-  /* 「この記録を残す」：3問とも解き終えた直後だけ出す。記録がサーバーに残っていない（TakkenProgress.state() が 'synced' でない・部品が無い・例外）ときだけ見せる。あとから synced になったら隠す */
+  /* 「この記録を残す」：1組を解き終えた直後だけ出す。記録がサーバーに残っていない（TakkenProgress.state() が 'synced' でない・部品が無い・例外）ときだけ見せる。あとから synced になったら隠す */
   var kirokuOn = false, kirokuTimer = null;
   function isSynced() { try { return !!(window.TakkenProgress && window.TakkenProgress.state() === 'synced'); } catch (_) { return false; } }
   function updateKiroku() {
@@ -1084,7 +1084,7 @@ figure.fig{min-width:0}
     kirokuTimer = setInterval(function () { updateKiroku(); if (++n >= 15) { clearInterval(kirokuTimer); } }, 1000);
   }
   /* ---------- 3問を解き終えた直後の案内 ----------
-     全部の組を最初に解き終えた瞬間に1回だけ判定する（組が複数ある回は、全部の組を通した正解数）。
+     最初に解き終えた1組（ふつうは前半の3問）で1回だけ判定する。2組目を解き終えても判定は変えない（Kei 12/9：3問のつもりで来た人に6問を並べない）。
        LINE登録者（購入者でない）＋間違いあり：過去問1選の末尾のやさしいテキストのカードを、3問の記録の箱（#kirokuBox）のすぐ後ろへ移す（複製しない）
        LINE登録者・購入者＋全問正解：「41回中 N回」と次の回へのリンク（売らない）
        購入者＋間違いあり：ページ内のテキスト（#text1／#text2）へのリンク
@@ -1094,13 +1094,7 @@ figure.fig{min-width:0}
   function oxSetDone(idx, c, t) {
     oxSets[idx] = {c: c, t: t};
     if (oxResult) { return; }
-    var tc = 0, tt = 0, miss = -1;
-    for (var i = 0; i < QUIZ.length; i++) {
-      if (!oxSets[i]) { return; }
-      tc += oxSets[i].c; tt += oxSets[i].t;
-      if (miss < 0 && oxSets[i].c < oxSets[i].t) { miss = i; }
-    }
-    oxResult = {c: tc, t: tt, miss: miss};
+    oxResult = {c: c, t: t, miss: (c < t ? idx : -1)};
     oxApply();
   }
   function oxDoneCount() {
@@ -1162,13 +1156,33 @@ figure.fig{min-width:0}
   window.__epProgressStart = startProgress; /* 下の判定のスクリプトが、判定のあとに呼ぶ */
 
   /* ---------- 解き終えたその場に出すLINEの誘い ---------- */
-  /* 組の途中（前半）を解き終えたら次の組へ。過去問1選への誘いは最後の組（後半）のあとだけ */
+  /* 組の途中（前半）を解き終えたら、次の組（後半）を開くボタン。過去問1選への誘いは最後の組（後半）のあとだけ。
+     後半の箱は最初は hidden（Kei 12/9）。ボタンで hidden を外してそこへ送る */
+  function showSet(el) {
+    if (!el) { return false; }
+    el.hidden = false;
+    var rm = false;
+    try { rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) {}
+    el.scrollIntoView({block: 'start', behavior: rm ? 'auto' : 'smooth'});
+    return true;
+  }
   function makeInv(next) {
     var d = document.createElement('div');
     d.className = 'line-inv';
     d.hidden = true;
     if (next) {
-      d.innerHTML = '<a class="lbtn" href="#' + next.id + '">' + esc(next.name) + 'の3問へ</a>';
+      var em = /\/ep\/(\d+)/.exec(location.pathname);
+      d.innerHTML = '<a class="lbtn" href="#' + next.id + '">' + esc(next.name) + 'の3問も解く</a>';
+      d.firstChild.addEventListener('click', function (e) {
+        /* 購入者の見え方・見本ページは、このリンクを「後半のテキストへ」（#text2）に書き換える。書き換わっていたら、ふつうのリンクのまま */
+        if (this.getAttribute('href') !== '#' + next.id) { return; }
+        e.preventDefault();
+        try { if (window.umami && typeof window.umami.track === 'function') { var pk = em ? {ep: em[1]} : {}; window.umami.track('ep-ox-kouhan', window.__epCtxProps ? window.__epCtxProps(pk) : pk); } } catch (_) {}
+        /* 先にこの箱を隠してから送る（あとで隠すと、箱の高さのぶん後半が上へずれて、見出しが上の帯に隠れる） */
+        var nel = document.getElementById(next.id);
+        if (!nel) { return; }
+        d.hidden = true; showSet(nel);
+      });
     } else {
       d.innerHTML = '<a class="lbtn" href="#honban">過去問1選について</a>';
     }
@@ -1241,13 +1255,20 @@ figure.fig{min-width:0}
     return box;
   }
   var quizBox = document.getElementById('quizBox');
-  QUIZ.forEach(function (s, i) { var b = buildSet(s, i); b.id = 'q' + (i + 1); quizBox.appendChild(b); });
+  QUIZ.forEach(function (s, i) { var b = buildSet(s, i); b.id = 'q' + (i + 1); if (i >= 1) { b.hidden = true; } quizBox.appendChild(b); });
 
-  /* やさしいテキストのリンク（#q1・#q2）から来たとき：3問の組はあとから作るので、作ったあとでその組まで送る */
-  if (/^#q\d+$/.test(location.hash)) {
+  /* やさしいテキストのリンク（#q1・#q2）から来たとき：3問の組はあとから作るので、作ったあとでその組まで送る。
+     2つ目以降の組は最初は隠れているので、開いてから送る。ページを開いたあとにハッシュが変わったとき（ページ内のリンク）も同じ */
+  function gotoSet(delay) {
+    if (!/^#q\d+$/.test(location.hash)) { return; }
     var qt = document.getElementById(location.hash.slice(1));
-    if (qt) { setTimeout(function () { qt.scrollIntoView({block: 'start'}); }, 0); }
+    if (!qt || !/(^|\s)qset(\s|$)/.test(qt.className)) { return; }
+    qt.hidden = false;
+    var go = function () { qt.scrollIntoView({block: 'start'}); };
+    if (delay) { setTimeout(go, 0); } else { go(); }
   }
+  gotoSet(true);
+  window.addEventListener('hashchange', function () { gotoSet(false); });
 })();
 </script>
 <script>

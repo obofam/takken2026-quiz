@@ -122,3 +122,28 @@ test('gate: no 試 marks are left in the template, and the three fixes are in bo
     assert.doesNotMatch(h,/\{\{[A-Z_0-9]+\}\}/,'ep'+n);
   }
 });
+
+test('ox-gate: the second set is hidden at first and opened by a button / #q2; the done mark and the after-solve notice come from the first set (Kei 12/9)',()=>{
+  const h=trial(2);
+  // 2組目以降は最初は hidden（1組目は隠さない）
+  assert.match(h,/b\.id = 'q' \+ \(i \+ 1\); if \(i >= 1\) \{ b\.hidden = true; \}/);
+  // 前半のあとは「後半の3問も解く」（リンクの形のまま、押すと後半を開く）
+  assert.match(h,/'<a class="lbtn" href="#' \+ next\.id \+ '">' \+ esc\(next\.name\) \+ 'の3問も解く<\/a>'/);
+  // 購入者の見え方・見本ページがこのリンクを書き換えたら、ふつうのリンクのまま。押したら ep-ox-kouhan を送る
+  assert.match(h,/if \(this\.getAttribute\('href'\) !== '#' \+ next\.id\) \{ return; \}/);
+  assert.match(h,/umami\.track\('ep-ox-kouhan'/);
+  assert.doesNotMatch(h,/の3問へ</);
+  // 押したら次の組の hidden を外して送り、ボタンの箱は隠す。動きを減らす設定のときは smooth にしない
+  assert.match(h,/el\.hidden = false;[\s\S]*?prefers-reduced-motion: reduce[\s\S]*?behavior: rm \? 'auto' : 'smooth'/);
+  assert.match(h,/d\.hidden = true; showSet\(nel\);/);// 先に箱を隠してから送る（あとで隠すと後半が上へずれる）
+  // #q2 で来たとき・あとからハッシュが変わったとき：hidden を外してから送る
+  assert.match(h,/qt\.hidden = false;/);
+  assert.match(h,/window\.addEventListener\('hashchange'/);
+  // 最後の組のあとは今のまま
+  assert.ok(h.includes('<a class="lbtn" href="#honban">過去問1選について</a>'));
+  // 3問済の印は最初の1組で付く（全部の組がそろうまで待たない）。Umami の ep-ox-done は1回の番人のまま
+  assert.doesNotMatch(h,/for \(var i = 0; i < QUIZ\.length; i\+\+\) \{ if \(!setsDone\[i\]\) \{ return; \} \}/);
+  assert.match(h,/if \(!oxDoneSent\) \{/);
+  // 解き終えた直後の案内は最初の1組で決め、2組目では変えない
+  assert.match(h,/if \(oxResult\) \{ return; \}\s*oxResult = \{c: c, t: t, miss: \(c < t \? idx : -1\)\};/);
+});

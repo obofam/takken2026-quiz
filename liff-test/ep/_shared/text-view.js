@@ -128,7 +128,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('#zukai .core'), function (c) { point.appendChild(c); });
     /* ここから画面を変える */
     sec1.appendChild(h1.el); sec1.appendChild(q1);
-    sec2.appendChild(h2.el); sec2.appendChild(q2);
+    sec2.appendChild(h2.el); sec2.appendChild(q2); q2.hidden = false; /* 無料の見え方では後半の3問を最初は隠す（Kei 12/9）。購入者は後半のテキストの直後に置くので開く */
     /* 赤シートの帯は前半・後半・今日のポイント・数字の節のあいだ上に残るよう、それらをまとめる箱の先頭に置く（数字の節を箱の外に置くと、そこまで下がった所で帯が画面から消える） */
     var tw = document.createElement('div'); tw.className = 'textwrap';
     var hint = document.createElement('p'); hint.className = 'shint';

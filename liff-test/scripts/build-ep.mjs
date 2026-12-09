@@ -313,7 +313,7 @@ export function noteParts(ep, dir = NOTE_DIR) {
   const md = readText(path.join(dir, names[0]));
   const lines = md.split('\n');
   const at = re => lines.findIndex(l => re.test(l));
-  const iPoint = at(/^## この回のポイント/), iHk = at(/^## ひっかけあるある/), iCheck = at(/^## 確かめるなら/);
+  const iPoint = at(/^## この回のポイント/), iHk = at(/^## ひっかけあるある/), iCheck = at(/^## (確かめるなら|理解できたか)/);   /* 12/9 見出しが「理解できたか○×クイズにチャレンジ！」に変わった。古い見出しも読める */
   let iFrom, iTo;
   if (iPoint >= 0) { // 古い型
     const iRule = at(/^─{5,}/);
@@ -1078,7 +1078,7 @@ ${sheetJs}
   var q1 = document.getElementById('q1'), q2 = document.getElementById('q2');
   /* 3問は前半・後半のテキストの直後へ。解き終えたあとの案内は、購入者の画面と同じく次のテキスト・今日のポイントへ */
   document.getElementById('text1').appendChild(q1);
-  document.getElementById('text2').appendChild(q2);
+  document.getElementById('text2').appendChild(q2); q2.hidden = false; /* 無料の見え方では後半の3問を最初は隠す。見本は後半のテキストの直後に置くので開く */
   var a1 = q1.querySelector('.line-inv a'), a2 = q2.querySelector('.line-inv a');
   if (a1) { a1.setAttribute('href', '#text2'); a1.textContent = '後半のテキストへ'; }
   if (a2) { a2.setAttribute('href', '#point'); a2.textContent = '今日のポイントへ'; }
