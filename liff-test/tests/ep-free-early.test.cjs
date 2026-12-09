@@ -215,7 +215,7 @@ test('episode without 直感図解: prev2026 in the 流し込み材料 json is d
     const m=b.loadMaterial(ep);
     assert.ok(m.json.prev2026.length>=1);assert.deepEqual(m.data.prev2026,m.json.prev2026);
     const h=b.buildEp(ep,{prod:[1]},null,{shisaku:true,built:[ep]}).files.find(f=>f.rel===`liff-test/ep/${ep}/index.html`).data;
-    assert.match(h,/id="y2026"/);
+    assert.match(h,/<span class="hrow-t">去年の放送を聴く<\/span><span class="hrow-d">/);// 「ほかに」のカードの行（2026-12-09 から。以前は別の節 #y2026）
     for(const p of m.json.prev2026)assert.ok(h.includes(p.url));
   }
 });

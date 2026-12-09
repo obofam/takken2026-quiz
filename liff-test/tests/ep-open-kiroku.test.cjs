@@ -54,14 +54,25 @@ test('open-all: only episode 1 is opened to everyone (OPEN_ALL true + the one-li
 });
 test('kiroku: the "save this record" button appears after the 3 questions (links to /login?next=/ep/N), only while not synced',()=>{
   for(const [n,h,href] of [1,2,3,4,5,6,7,8,9].flatMap(n=>[[n,trial(n),'/login?next=/ep/'+n],[n,prodHtml(n),'/login?next=/ep/'+n]])){
-    const box=h.match(/<div class="kiroku" id="kirokuBox" hidden>[\s\S]*?<\/div>/);
-    assert.ok(box,'ep'+n);
-    assert.equal(strip(box[0]),'いまは、この端末にだけ残ります。この記録を残す');
-    assert.ok(box[0].includes(`<a class="pill ghost" href="${href}" data-umami-event="ep-kiroku-nokosu" data-umami-event-ep="${n}">この記録を残す</a>`),'ep'+n);
-    assert.doesNotMatch(box[0],NG);
-    // 結果の表示（#quizBox）の外・節の最後。解く前は hidden
-    assert.match(h,/<div id="quizBox"><\/div>\s*<div class="kiroku"/);
-    assert.match(h,/@media print\{\.kiroku\{display:none !important\}\}/);
+    if(/id="hoka"/.test(h)){
+      // 「ほかに」のカードの1行（2026-12-09 から）。解く前は hidden
+      const box=h.match(/<a class="hrow" id="kirokuBox" hidden href="[^"]*" data-umami-event="ep-kiroku-nokosu"[^>]*>[\s\S]*?<\/a>/);
+      assert.ok(box,'ep'+n);
+      assert.equal(strip(box[0]),'この記録を残すいまは、この端末にだけ残ります');
+      assert.ok(box[0].startsWith(`<a class="hrow" id="kirokuBox" hidden href="${href}" data-umami-event="ep-kiroku-nokosu" data-umami-event-ep="${n}">`),'ep'+n);
+      assert.doesNotMatch(box[0],NG);
+      assert.match(h,/<h2 class="hoka-h">ほかに<\/h2>[\s\S]*?id="kirokuBox"/);
+      assert.match(h,/@media print\{\.tbuy,#hoka\{display:none !important\}\}/);
+    }else{
+      // 本番に出ている古い形（ひな形を入れ替える前）：節の最後の箱
+      const box=h.match(/<div class="kiroku" id="kirokuBox" hidden>[\s\S]*?<\/div>/);
+      assert.ok(box,'ep'+n);
+      assert.equal(strip(box[0]),'いまは、この端末にだけ残ります。この記録を残す');
+      assert.ok(box[0].includes(`<a class="pill ghost" href="${href}" data-umami-event="ep-kiroku-nokosu" data-umami-event-ep="${n}">この記録を残す</a>`),'ep'+n);
+      assert.doesNotMatch(box[0],NG);
+      assert.match(h,/<div id="quizBox"><\/div>\s*<div class="kiroku"/);
+      assert.match(h,/@media print\{\.kiroku\{display:none !important\}\}/);
+    }
     // 解き終えた（takken2027-done を書く）ところから出す。ページを開き直しただけでは出ない（showKiroku は markSetDone からしか呼ばない）
     assert.equal(h.split('showKiroku()').length-1,2);// 定義と、markSetDone の1回
     assert.match(h,/localStorage\.setItem\('takken2027-done'[\s\S]*?\} catch \(_\) \{\} showKiroku\(\);/);
@@ -140,7 +151,7 @@ test('ox-gate: the second set is hidden at first and opened by a button / #q2; t
   assert.match(h,/qt\.hidden = false;/);
   assert.match(h,/window\.addEventListener\('hashchange'/);
   // 最後の組のあとは今のまま
-  assert.ok(h.includes('<a class="lbtn" href="#honban">過去問1選について</a>'));
+  assert.ok(h.includes('<a class="tlink" href="#honban">過去問1選について</a>')||h.includes('<a class="lbtn" href="#honban">過去問1選について</a>'));// 新しい形は文字リンク（tlink）。本番に出ている古い形は塗り（lbtn）
   // 3問済の印は最初の1組で付く（全部の組がそろうまで待たない）。Umami の ep-ox-done は1回の番人のまま
   assert.doesNotMatch(h,/for \(var i = 0; i < QUIZ\.length; i\+\+\) \{ if \(!setsDone\[i\]\) \{ return; \} \}/);
   assert.match(h,/if \(!oxDoneSent\) \{/);

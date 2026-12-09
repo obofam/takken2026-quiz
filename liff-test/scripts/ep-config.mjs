@@ -81,3 +81,7 @@ export const BUYER_EARLY_DAYS = 7;
 // 静的なページ（roadmap/index.html・2027pass.html・kyozai.html）の出し分けは scripts/uriba-switch.mjs の表が元（sync-prod.mjs が書き換える）。
 export const URIBA_OPEN = true;
 export const URIBA_PATH = '/kounyu.html';
+
+// 「この3問を送る」（受験する方への共有ボタン。最初の1組を解き終えたあとの領域のいちばん下）のスイッチ。
+// false＝出さない（いま。本番の build は1バイトも変わらない）。true＝全ページに出す。build-ep.mjs に --shisaku を付けたときは、この値に関係なく試し用だけに出る。
+export const OKURU_OPEN = true;

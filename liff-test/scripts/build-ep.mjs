@@ -621,13 +621,13 @@ const quizJs = data => data.quizSets.map(q => ({ label: `${q.label}　「${q.the
 
 const y2026Section = prev => {
   if (!prev || !prev.length) return '';
-  const rows = prev.map(p => {
+  /* 「ほかに」のカードの行（去年の放送を聴く）。説明は去年の回の題（（2026年・Spotify）つき。前半・後半の別があれば 2026年・前半 のように入れる） */
+  return prev.map(p => {
     const mm = /^【([^】]+)】\s*(.+)$/.exec(p.t);
     const [t, tag] = mm ? [mm[2], '・' + mm[1]] : [p.t, ''];
-    return `<li><a class="prow" href="${escAttr(p.url)}" target="_blank" rel="noopener"><span class="pico" aria-hidden="true"></span><span class="pmid"><span class="pt">${T(t)}</span><span class="py">2026年の放送${T(tag)}・Spotifyで聴く</span></span><span class="pgo" aria-hidden="true"></span></a></li>`;
+    return `
+      <a class="hrow" href="${escAttr(p.url)}" target="_blank" rel="noopener"><span class="hico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span><span class="hrow-m"><span class="hrow-t">去年の放送を聴く</span><span class="hrow-d">${T(t)}（2026年${T(tag)}・Spotify）</span></span></a>`;
   }).join('');
-  return '  <section class="sec" id="y2026">\n    <div class="shead"><h2 class="sh"><span style="white-space:nowrap">去年の放送も聴いて、</span><span style="white-space:nowrap">さらに理解を深める</span></h2><p class="ssub"><span class="nk">2026年に配信した、</span><span class="nk">同じテーマの回です（Spotify）</span></p></div>\n' +
-    `    <ul class="past">${rows}</ul>\n  </section>\n`;
 };
 
 /* 配信日まで閉じる（第1回＝見本の回は閉じない）。条件は roadmap/index.html と同じ：端末の日付（new Date() の年月日）が配信日以上なら開く。
@@ -785,25 +785,47 @@ const stripKiroku = js => js
   /* 3問を解き終えた直後の案内も、見本ページには入れない（見本は変えない） */
   .replace(/  \/\* -{10} 3問を解き終えた直後の案内 -{10}[\s\S]*?attributeFilter: \['class'\]\}\); \} \} catch \(_\) \{\}\n/, '')
   .replace('            oxSetDone(idx, correct, total);\n', '')
+  /* 図解と3問のレイアウト変更（Quiz の札なし・後半のあとは文字リンク）は、見本ページには持ち込まない */
+  .replace(`box.innerHTML = '<h3 class="qset-label">'`, `box.innerHTML = '<div class="over">Quiz</div><h3 class="qset-label">'`)
+  .replace('<a class="tlink" href="#honban">', '<a class="lbtn" href="#honban">')
+  .replace("b.classList.add('chosen', ok ? 'is-ok' : 'is-ng');", "b.classList.add('chosen');")
+  .replace("            score.classList.toggle('ok', correct === total);\n", '')
+  .replace("x.classList.remove('chosen', 'is-ok', 'is-ng');", "x.classList.remove('chosen');")
   .replace(/    oxCount\(\);[^\n]*\n/, '');
+
+/* 「この3問を送る」（受験する方への共有）：「ほかに」のカードの最後の行。スイッチは ep-config.mjs の OKURU_OPEN。--shisaku のときも出す（試し用だけ）。
+   オフのときは、行も script も空（出ない）。購入者の見え方（body.is-buyer）・印刷には出さない。
+   共有の文は回ごと（押した回の論点名と住所）。 */
+const okuruText = (ep, sub) => `宅建の無料の○×3問です
+第${ep}回「${sub}」の図解と3問
+https://takken.mimiobo.com/ep/${ep}`;
+const okuruVals = (ep, on, sub) => on ? {
+  OKURU_ROW: `
+      <button type="button" class="hrow okuru-row" id="okuruRow" data-umami-event="ep-okuru" data-umami-event-ep="${ep}"><span class="hico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13v6h14v-6"/></svg></span><span class="hrow-m"><span class="hrow-t">受験する方に、この3問を送る</span></span></button>`,
+  OKURU_JS: `<script>(function () {
+  var btn = document.getElementById('okuruRow');
+  if (!btn) { return; }
+  var TXT = ${JSON.stringify(okuruText(ep, sub))};
+  function viaLine() { try { window.open('https://line.me/R/share?text=' + encodeURIComponent(TXT), '_blank', 'noopener'); } catch (_) {} }
+  btn.addEventListener('click', function () {
+    if (navigator.share) {
+      try {
+        navigator.share({text: TXT}).catch(function (e) { if (e && e.name === 'AbortError') { return; } viaLine(); });
+      } catch (_) { viaLine(); }
+    } else { viaLine(); }
+  });
+})();</script>`,
+} : { OKURU_ROW: '', OKURU_JS: '' };
 
 /* 回のページ一式（index.html・line-full.html・line-full.js）。mode は 'prod'（本番）か 'test'（試し用） */
 /* 売り場（/kounyu.html）への入口：スイッチは ep-config.mjs の URIBA_OPEN。uriba を渡すと、その回だけ上書きできる（試しの確認用・テスト用）。
    オフのときは、型に入れる4つの値が全部空＝入口を付ける前と1バイトも変わらない。購入者の見え方（body.is-buyer）では「購入する」を出さない */
-const uribaVals = (ep, uriba) => uriba ? {
-  URIBA_CSS: `
-.tbox .tcard{margin-top:22px}
-.tbuy{display:block;margin-top:10px;text-align:center;background:#fff;color:var(--ink);border:2px solid var(--ink);font-weight:900;font-size:16px;line-height:1.4;border-radius:999px;padding:10px 18px;text-decoration:none}
-.is-buyer .tbuy{display:none !important}
-@media print{.tbuy{display:none !important}}`,
-  TBOX_A: '<div class="tbox">',
-  TBOX_B: `
-    <a class="tbuy" href="${CFG.URIBA_PATH}" data-umami-event="ep-text-buy" data-umami-event-ep="${ep}">購入する</a>
-    </div>`,
-  TBOX_JS: ` if (card && card.parentNode && card.parentNode.classList.contains('tbox')) { card = card.parentNode; } /* 売り場への入口がある（購入する）ときは、囲みごと動かす */`,
-} : { URIBA_CSS: '', TBOX_A: '', TBOX_B: '', TBOX_JS: '' };
+const uribaVals = (ep, uriba) => ({
+  URIBA_CSS: '',
+  TBUY: uriba ? `<a class="tbuy" href="${CFG.URIBA_PATH}" data-umami-event="ep-text-buy" data-umami-event-ep="${ep}">購入する</a>` : '',
+});
 
-export function buildPages(m, text, ex, mode, built, uriba = CFG.URIBA_OPEN) {
+export function buildPages(m, text, ex, mode, built, uriba = CFG.URIBA_OPEN, okuru = CFG.OKURU_OPEN) {
   const { ep, json, data } = m;
   const test = mode === 'test';
   const sec = data.sections;
@@ -840,6 +862,7 @@ export function buildPages(m, text, ex, mode, built, uriba = CFG.URIBA_OPEN) {
     ...loginVals(ep, sample, test),
     MIHON_QS: test ? " + (mihon === 'kounyu' ? '&mihon=1' : '')" : '',
     ...uribaVals(ep, uriba),
+    ...okuruVals(ep, okuru, json.sub),
   });
   /* 先行公開の回：主ボタンは Spotify のまま。「他：」の行の stand.fm だけ、番組ページでなく stand.fm の回の住所に向ける */
   let index = indexRaw;
@@ -1227,7 +1250,7 @@ export function buildEp(ep, release, shared, opts = {}) {
   let checked = 0;
   const byMode = {};
   for (const mode of modes) {
-    const pages = buildPages(m, text, ex, mode, mode === 'prod' ? release.prod : (opts.built || release.prod));
+    const pages = buildPages(m, text, ex, mode, mode === 'prod' ? release.prod : (opts.built || release.prod), CFG.URIBA_OPEN, CFG.OKURU_OPEN || !!opts.shisaku);
     byMode[mode] = pages;
     checked += checkPublic(m, text, ex, pages);
     const base = mode === 'prod' ? '' : 'liff-test/';
@@ -1265,7 +1288,7 @@ export function buildFreeEp(m, release, opts = {}) {
   const modes = inProd && !opts.shisaku ? ['test', 'prod'] : ['test'];
   const files = [];
   for (const mode of modes) {
-    const pages = buildPages(m, null, ex, mode, mode === 'prod' ? release.prod : (opts.built || release.prod));
+    const pages = buildPages(m, null, ex, mode, mode === 'prod' ? release.prod : (opts.built || release.prod), CFG.URIBA_OPEN, CFG.OKURU_OPEN || !!opts.shisaku);
     if (PAID_MARKUP.test(pages.index)) throw new Error(`第${ep}回（無料だけ）：公開側の index.html に赤シートの印・今回の数字の節が入っている`);
     files.push({ rel: `${mode === 'prod' ? '' : 'liff-test/'}ep/${ep}/index.html`, data: pages.index });
   }
