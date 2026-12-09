@@ -61,7 +61,7 @@ test('kiroku: the "save this record" button appears after the 3 questions (links
       assert.equal(strip(box[0]),'この記録を残すいまは、この端末にだけ残ります');
       assert.ok(box[0].startsWith(`<a class="hrow" id="kirokuBox" hidden href="${href}" data-umami-event="ep-kiroku-nokosu" data-umami-event-ep="${n}">`),'ep'+n);
       assert.doesNotMatch(box[0],NG);
-      assert.match(h,/<h2 class="hoka-h">ほかに<\/h2>[\s\S]*?id="kirokuBox"/);
+      assert.match(h,/<h2 class="hoka-h">(?:MENU|ほかに)<\/h2>[\s\S]*?id="kirokuBox"/);
       assert.match(h,/@media print\{\.tbuy,#hoka\{display:none !important\}\}/);
     }else{
       // 本番に出ている古い形（ひな形を入れ替える前）：節の最後の箱
