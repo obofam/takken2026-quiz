@@ -779,6 +779,7 @@ function epVals(m, text, ex, built, test) {
 
 /* 見本ページ（ep/1/text）は「この記録を残す」の箱を持たないので、取り込む3問のスクリプトからその部品だけ外す（見本ページは今回の直しで変わらない） */
 const stripKiroku = js => js
+  .replace("    var rd = document.getElementById('oxRoad'); if (rd) { rd.hidden = false; }\n", '')
   .replace(' showKiroku();\n', '\n')
   .replace(/  \/\* 「この記録を残す」[\s\S]*?kirokuTimer = setInterval[^\n]*\n  \}\n/, '')
   .replace(', onChange: updateKiroku', '')

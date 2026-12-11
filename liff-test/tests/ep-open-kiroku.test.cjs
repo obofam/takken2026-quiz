@@ -158,3 +158,15 @@ test('ox-gate: the second set is hidden at first and opened by a button / #q2; t
   // 解き終えた直後の案内は最初の1組で決め、2組目では変えない
   assert.match(h,/if \(oxResult\) \{ return; \}\s*oxResult = \{c: c, t: t, miss: \(c < t \? idx : -1\)\};/);
 });
+
+test('第1・2回：3問を解いた直後の「ロードマップで見る」入口（登録していない人だけ）', {skip}, () => {
+  for (const n of [1, 2]) {
+    const h = trial(n);
+    assert.equal(h.split('id="oxRoad"').length - 1, 1, '第' + n + '回：oxRoad は1つ');
+    assert.match(h, /<div class="nx" id="oxRoad" hidden>/);
+    assert.ok(h.includes('href="/roadmap"'));
+    assert.ok(h.includes('data-umami-event="ep-ox-roadmap"'));
+    assert.ok(h.includes('.is-friend #oxRoad'));
+    assert.match(h, /var rd = document\.getElementById\('oxRoad'\); if \(rd\) \{ rd\.hidden = false; \}/);
+  }
+});

@@ -472,6 +472,7 @@ a.pill.ghost{display:inline-flex;align-items:center;justify-content:center;text-
 .nxs{margin:0;font-size:14px;line-height:1.65;color:#4F5963}
 .nxl{display:inline-block;padding:10px 0;font-size:15px;line-height:1.5;color:var(--ink);text-decoration:underline;text-underline-offset:3px;max-width:100%;overflow-wrap:anywhere}
 @media print{.nx{display:none !important}}
+.is-friend #oxRoad,.is-buyer #oxRoad{display:none !important}
 /* やさしいテキストのカードの「この回の中身」の実数（登録者の画面だけ。登録なし・購入者には出さない） */
 .tcard .tcount{display:none}
 .is-friend .tcard .tcount{display:block;margin-top:6px;font-size:14px;font-weight:700;line-height:1.65;color:var(--ink)}
@@ -1010,6 +1011,7 @@ figure.fig{min-width:0}
     <div id="quizBox"></div>
     <div class="nx" id="oxNext" data-total="41" hidden><p class="nxs" id="oxCount"></p><a class="nxl" href="/ep/9" data-umami-event="ep-ox-next" data-umami-event-ep="8">次は 第9回　テントで申し込んだら白紙に戻せる？</a><p class="nxs">2027年3月1日（月）</p></div>
     <div class="nx" id="oxKakunin" hidden><a class="nxl" id="oxKakuninA" href="#text1" data-umami-event="ep-ox-kakunin" data-umami-event-ep="8">テキストで確かめる</a></div>
+    <div class="nx" id="oxRoad" hidden><p class="nxs">この回に「3問済」の印がつきました。</p><a class="nxl" href="/roadmap" data-umami-event="ep-ox-roadmap" data-umami-event-ep="8">学習ロードマップで見る</a></div>
   </section>
 
   <!-- 節3：過去問1選 -->
@@ -1111,6 +1113,7 @@ figure.fig{min-width:0}
       o[m[1]] = true;
       localStorage.setItem('takken2027-done', JSON.stringify(o));
     } catch (_) {} showKiroku();
+    var rd = document.getElementById('oxRoad'); if (rd) { rd.hidden = false; }
     /* 1組でも解き終えたことを Umami に1回だけ送る（来た入口・表示の種類つき。umami-ctx.js が無ければ付けずに送る） */
     if (!oxDoneSent) {
       oxDoneSent = true;
