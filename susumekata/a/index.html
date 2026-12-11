@@ -10,128 +10,187 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root{--cyan:#17C5E8;--cyan-dark:#0EA2C2;--soft:#E3F8FC;--text:#141B21;--muted:#6B6B76;--line:#ececec;--shadow:0 2px 8px rgba(20,27,33,0.04);}
+  /* 作り直すときは scripts/build_susumekata.py を直す（このファイルは作られた物） */
+  :root{--cyan:#17C5E8;--cyan-d:#0A89A6;--soft:#E3F8FC;--mark:#B9EEF8;--text:#141B21;--muted:#5F6B76;--line:#E6EAEC;--sage:#A4BFA8;--lime:#F4FBD2;--lime-d:#4F6300;--shadow:0 2px 8px rgba(20,27,33,.04)}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html{font-size:16px;-webkit-text-size-adjust:100%}
-  body{font-family:"Noto Sans JP",system-ui,"Hiragino Sans","Yu Gothic",sans-serif;background:#fff;color:var(--text);line-height:1.75;min-height:100dvh}
-  .container{max-width:720px;margin:0 auto;padding:28px 16px 64px}
+  html{font-size:17px;-webkit-text-size-adjust:100%}
+  body{font-family:"Noto Sans JP",system-ui,"Hiragino Sans","Yu Gothic",sans-serif;background:#fff;color:var(--text);line-height:1.9;border-top:6px solid var(--sage)}
+  p,li{word-break:auto-phrase}
+  .who,.sub,.lead,h2{text-wrap:balance}
   a{color:inherit}
-  .how li span:last-child,.keep,.card p{word-break:auto-phrase;text-wrap:pretty}
-  .hero{padding:8px 0 22px;border-bottom:1px solid var(--line);margin-bottom:26px}
-  .brand{font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:18px}
-  .label{font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan-dark)}
-  h1{font-size:1.5rem;font-weight:900;line-height:1.5;margin-top:4px}
-  .name{font-size:1rem;color:var(--muted);margin-top:6px}
-  h2{font-size:1.1rem;font-weight:900;margin:0 0 12px;line-height:1.5}
-  section{margin-bottom:30px}
-  .hero{background:#E3F8FC;border-radius:24px;border-bottom:0;padding:22px 18px;margin-bottom:18px;display:flex;gap:14px;align-items:center}
-  .badge{flex:none;width:76px;height:76px;border-radius:50%;background:#fff;border:3px solid var(--cyan);color:var(--cyan-dark);font-size:2.75rem;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
-  .callname{display:inline-block;font-size:1.25rem;font-weight:900;line-height:1.5;padding:0 4px;background:linear-gradient(transparent 60%,#B9EEF8 60%)}
-  .name{font-size:.8125rem;color:var(--muted);margin-top:2px}.name span{display:inline-block}
-  .map{width:210px;margin:0 0 30px}.map svg{display:block;width:100%;height:auto}
-  .koma{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
-  .koma::before{content:"";position:absolute;left:16.6%;right:16.6%;top:38px;border-top:4px dotted #9DE3F3}
-  .koma div{position:relative;text-align:center}
-  .koma svg{display:block;width:76px;height:76px;margin:0 auto 8px}
-  .koma b{display:block;font-size:.8125rem;line-height:1.5;word-break:auto-phrase}
-  .cic{flex:none;width:48px;height:48px}.cic svg{display:block;width:100%;height:100%}
-  .card.ic{display:flex;gap:14px;align-items:flex-start}.card.ic>div:last-child{min-width:0;flex:1}
-  h2 .eg{font-size:.8125rem;font-weight:400;color:var(--muted)}
-  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
-  .dc{border:1px solid var(--line);border-radius:10px;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:5px 2px}
-  .dc span{font-size:.75rem;font-weight:700;color:var(--muted);line-height:1.2}
-  .dc.on{background:var(--soft);border-color:var(--cyan)}.dc.on span{color:var(--cyan-dark)}
-  .dc.we{grid-column:span 2}
-  .plan{list-style:none;display:grid;gap:8px}
-  .plan li{display:flex;gap:10px;align-items:flex-start;font-size:.9375rem;line-height:1.6}
-  .plan li>span:last-child{word-break:auto-phrase;text-wrap:pretty}
-  .dp{flex:none;min-width:2.9em;text-align:center;font-size:.75rem;font-weight:700;color:var(--cyan-dark);border:1.5px solid var(--cyan);border-radius:999px;padding:1px 8px;margin-top:2px;line-height:1.5}
-  .note{font-size:.8125rem;color:var(--muted);margin:-6px 0 8px}
-  .tl{display:block;width:100%;max-width:560px;height:auto}
-  .shot{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:12px;border:1px solid var(--line);margin:4px 0 10px}
-  .how{list-style:none;display:grid;gap:10px}
-  .how{gap:4px}.how li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.875rem;line-height:1.6}
-  .how .n{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--soft);color:var(--cyan-dark);display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:900}
-  .keep{font-size:1rem;color:var(--text);margin-bottom:34px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 16px;margin-bottom:12px}
-  .card .label{display:block;margin-bottom:6px}
-  .card .t{font-size:1.1rem;font-weight:900;margin-bottom:6px}
-  .card p{font-size:.95rem;margin-bottom:6px}
-  .btns{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:12px}
-  .btn,.btn-o,.btn-off{display:inline-block;font-weight:700;font-size:.95rem;text-decoration:none;border-radius:999px;padding:9px 26px;line-height:1.6}
-  .btn{background:var(--cyan);color:#fff;border:1.5px solid var(--cyan)}
-  .btn-o{background:#fff;color:var(--cyan-dark);border:1.5px solid var(--cyan)}
-  .btn-off{background:#f1f1f3;color:var(--muted);border:1.5px solid #e4e4e8}
-  .others{font-size:.875rem;color:var(--muted);margin-top:34px}
-  .others ul{list-style:none;display:flex;gap:18px;margin-top:4px}
-  .others a{color:var(--cyan-dark);font-weight:700}
-  .others .self{font-weight:700;color:var(--text)}
+  .w{max-width:640px;margin:0 auto;padding:0 20px}
+  .band{padding:44px 0}
+  .band.soft{background:var(--soft)}
+  .over{font-size:.72rem;font-weight:700;letter-spacing:.16em;color:var(--cyan-d);text-align:center}
+  h2{font-size:1.4rem;font-weight:900;line-height:1.5;text-align:center;margin:2px 0 6px}
+  .sub{font-size:.9rem;color:var(--muted);text-align:center;margin-bottom:22px}
+
+  /* いちばん上：結果 */
+  .hero{background:var(--soft);padding:22px 0 38px;text-align:center}
+  .brand{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+  .done{display:inline-block;margin:18px 0 0;background:var(--lime);color:var(--lime-d);font-size:.86rem;font-weight:700;border-radius:999px;padding:3px 16px}
+  .res{font-size:.78rem;font-weight:700;letter-spacing:.16em;color:var(--cyan-d);margin-top:16px}
+  .badge{width:104px;height:104px;border-radius:50%;background:#fff;border:4px solid var(--cyan);color:var(--cyan-d);font-size:3.7rem;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;margin:10px auto 14px;box-shadow:0 6px 18px rgba(23,197,232,.18)}
+  h1{font-size:1.62rem;font-weight:900;line-height:1.5}
+  h1 span{display:inline-block;padding:0 6px;background:linear-gradient(transparent 62%,var(--mark) 62%)}
+  .who{font-size:.95rem;margin-top:12px}
+  .lead{font-size:.88rem;color:var(--muted);margin-top:4px}
+
+  /* 1週間 */
+  .strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 22px}
+  .strip span{font-size:.82rem;font-weight:700;color:#A3ACB3;text-align:center;line-height:34px;border-radius:10px;background:#F4F6F7}
+  .strip span.on{background:var(--cyan);color:#fff}
+  .steps{list-style:none;position:relative}
+  .steps::before{content:"";position:absolute;left:31px;top:40px;bottom:40px;border-left:4px dotted var(--mark)}
+  .steps li{position:relative;display:flex;gap:16px;align-items:flex-start;padding:0 0 22px}
+  .steps li:last-child{padding-bottom:0}
+  .st-i{flex:none;width:64px}
+  .ico{display:block;width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 5px #fff}
+  .st-b{flex:1;min-width:0;padding-top:2px}
+  .day{display:inline-block;font-size:.78rem;font-weight:700;color:var(--cyan-d);border:1.5px solid var(--cyan);border-radius:999px;padding:0 12px;line-height:1.7;background:#fff}
+  .act{font-size:1.06rem;font-weight:700;line-height:1.6;margin-top:5px}
+  .hint{font-size:.86rem;color:var(--muted);line-height:1.7;margin-top:2px}
+  .rest{margin-top:28px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+  .rest b{display:block;font-size:1rem;font-weight:900;line-height:1.6;margin-bottom:4px}
+  .rest p{font-size:.9rem;line-height:1.85}
+
+  /* 10月までの流れ */
+  .flow{list-style:none;position:relative;padding-left:34px;max-width:520px;margin:0 auto}
+  .flow::before{content:"";position:absolute;left:8px;top:10px;bottom:14px;width:6px;border-radius:3px;background:var(--mark)}
+  .flow li{position:relative;padding-bottom:24px}
+  .flow li::before{content:"";position:absolute;left:-34px;top:7px;width:22px;height:22px;border-radius:50%;background:var(--cyan);border:4px solid #fff;box-shadow:0 0 0 2px var(--cyan)}
+  .flow .when{font-size:.82rem;font-weight:700;color:var(--cyan-d);line-height:1.6}
+  .flow .ft{font-size:1.1rem;font-weight:900;line-height:1.5}
+  .flow .fd{font-size:.88rem;color:var(--muted);line-height:1.75;margin-top:2px}
+  .tag{display:inline-block;vertical-align:middle;margin-left:8px;font-size:.7rem;font-weight:700;color:var(--cyan-d);background:#fff;border:1.5px solid var(--cyan);border-radius:999px;padding:0 9px;line-height:1.7}
+  .tag.off{color:#8A949C;border-color:#D5DADD}
+  .flow li.off::before{background:#fff;box-shadow:0 0 0 2px #C3CBD0}
+  .flow li.off .when,.flow li.off .ft{color:#7C878F}
+  .flow li.off .ft{font-size:1rem;font-weight:700}
+  .flow li.goal{padding-bottom:0}
+  .flow li.goal::before{background:var(--text);box-shadow:0 0 0 2px var(--text)}
+  .flow li.goal .when{color:var(--text)}
+  .flow li.goal .ft{font-size:1.3rem}
+
+  /* これからの進め方（カード） */
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px 18px;margin-bottom:14px}
+  .card.rec{border:2px solid var(--cyan)}
+  .card-h{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+  .card-h .ico{width:52px;height:52px;box-shadow:none;flex:none}
+  .chip{display:inline-block;font-size:.72rem;font-weight:700;color:var(--cyan-d);border:1.5px solid var(--cyan);border-radius:999px;padding:0 10px;line-height:1.7}
+  .chip.on{background:var(--cyan);color:#fff}
+  .card .t{font-size:1.18rem;font-weight:900;line-height:1.5;margin-top:3px}
+  .card p{font-size:.94rem;line-height:1.85}
+  .card .price{margin-top:4px}
+  .shot{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:12px;border:1px solid var(--line);margin:2px 0 12px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn{flex:1 1 100%;text-align:center;font-weight:700;font-size:.95rem;text-decoration:none;border-radius:999px;padding:11px 18px;line-height:1.5;border:1.5px solid var(--cyan)}
+  .btn.p{background:var(--cyan);color:#fff}
+  .btn.o{background:#fff;color:var(--cyan-d)}
+
+  /* 番組について */
+  .trust{list-style:none;display:grid;gap:14px;max-width:520px;margin:0 auto}
+  .trust li{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+  .ck{flex:none;width:24px;height:24px;margin-top:4px}
+  .trust b{display:block;font-size:.98rem;font-weight:700;line-height:1.65}
+  .trust span{display:block;font-size:.84rem;color:var(--muted);line-height:1.7;margin-top:2px}
+  .more{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:20px;font-size:.88rem}
+  .more a{color:var(--cyan-d);font-weight:700;text-underline-offset:3px}
+
+  /* しめ */
+  .end{text-align:center}
+  .end .say{font-size:1.06rem;font-weight:900;line-height:1.8}
+  .end .say span{display:inline-block;background:linear-gradient(transparent 62%,var(--mark) 62%);padding:0 4px}
+  .end .btn{display:inline-block;flex:none;margin-top:20px;padding:13px 34px;font-size:1rem}
+  .end .when{font-size:.84rem;color:var(--muted);margin-top:12px}
+  .others{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+  .others p{font-size:.84rem;color:var(--muted);text-align:center;margin-bottom:10px}
+  .ots{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:0 auto}
+  .ot{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:700;text-decoration:none;color:var(--cyan-d);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;line-height:1.5;background:#fff}
+  .ot b{flex:none;font-size:1rem;font-weight:900}
+  .ot.self{color:#9AA3AA;background:#F4F6F7}
+  footer{padding:26px 0 40px;text-align:center;font-size:.76rem;color:var(--muted);line-height:1.8}
+  @media (min-width:560px){.act{font-size:1.1rem}h2{font-size:1.5rem}.btn{flex:1 1 180px}}
 </style>
 </head>
 <body>
-<div class="container">
-  <p class="brand">耳で覚える宅建2027</p>
-  <header class="hero">
-    <div class="badge">A</div>
-    <div>
-      <p class="label">TYPE A</p>
-      <h1><span class="callname">基礎・自主計画タイプ</span></h1>
-      <p class="name"><span>（はじめて学ぶ・</span><span>計画は自分で立てる）</span></p>
-    </div>
-  </header>
+<header class="hero">
+  <div class="w">
+    <p class="brand">耳で覚える宅建2027</p>
+    <p class="done" id="done">7日間、おつかれさまでした</p>
+    <p class="res">診断結果</p>
+    <div class="badge" aria-hidden="true">A</div>
+    <h1><span>基礎・自主計画タイプ</span></h1>
+    <p class="who">はじめて学ぶ方で、計画はご自分で立てる方の進め方です。</p>
+    <p class="lead">これからの進め方を、この1ページにまとめました。</p>
+  </div>
+</header>
 
-  <section>
-    <h2>1週間の進め方 <span class="eg">（例）</span></h2>
-    <div class="week"><div class="dc on"><span>月</span><svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true"><g transform="translate(6 6) scale(.88)" fill="#fff" stroke="#17C5E8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 58 V50 A30 30 0 0 1 80 50 V58" fill="none"/><rect x="14" y="54" width="16" height="28" rx="8"/><rect x="70" y="54" width="16" height="28" rx="8"/></g></svg></div><div class="dc "><span>火</span></div><div class="dc on"><span>水</span><svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true"><g transform="translate(6 6) scale(.88)" fill="#fff" stroke="#17C5E8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-5 29 50)"><rect x="10" y="26" width="38" height="46" rx="8"/><circle cx="29" cy="49" r="11" fill="none"/></g><g transform="rotate(5 71 50)"><rect x="52" y="26" width="38" height="46" rx="8"/><path d="M62 40 L80 58 M80 40 L62 58" fill="none"/></g></g></svg></div><div class="dc "><span>木</span></div><div class="dc "><span>金</span></div><div class="dc on we"><span>土日</span><svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true"><g transform="translate(6 6) scale(.88)" fill="#fff" stroke="#17C5E8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 32 C40 24 24 24 12 28 V74 C24 70 40 70 50 78 Z"/><path d="M50 32 C60 24 76 24 88 28 V74 C76 70 60 70 50 78 Z"/></g></svg></div></div>
-    <ul class="plan">
-      <li><span class="dp">月</span><span>その週の回を聴く</span></li>
-      <li><span class="dp">水</span><span>『図解と3問』の○×3問で確認する</span></li>
-      <li><span class="dp">土日</span><span>やさしいテキスト（または図解）を見ながら、もう一度聴く</span></li>
-    </ul>
-  </section>
+<main>
+<section class="band">
+  <div class="w">
+    <p class="over">01 — WEEK</p>
+    <h2>1週間の進め方</h2>
+    <p class="sub">週に3回の例です。曜日は、ご都合に合わせてどうぞ。</p>
+    <div class="strip" aria-hidden="true"><span class="on">月</span><span class="">火</span><span class="on">水</span><span class="">木</span><span class="">金</span><span class="on">土</span><span class="on">日</span></div><ol class="steps"><li><div class="st-i"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#E3F8FC"/><g transform="translate(13 13) scale(.74)" fill="#fff" stroke="#17C5E8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 58 V50 A30 30 0 0 1 80 50 V58" fill="none"/><rect x="14" y="54" width="16" height="28" rx="8"/><rect x="70" y="54" width="16" height="28" rx="8"/></g></svg></div><div class="st-b"><span class="day">月曜</span><p class="act">その週の回を聴く</p><p class="hint">1回20分ほど。通勤や家事の時間に。</p></div></li><li><div class="st-i"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#E3F8FC"/><g transform="translate(13 13) scale(.74)" fill="#fff" stroke="#17C5E8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-5 29 50)"><rect x="10" y="26" width="38" height="46" rx="8"/><circle cx="29" cy="49" r="11" fill="none"/></g><g transform="rotate(5 71 50)"><rect x="52" y="26" width="38" height="46" rx="8"/><path d="M62 40 L80 58 M80 40 L62 58" fill="none"/></g></g></svg></div><div class="st-b"><span class="day">水曜</span><p class="act">『図解と3問』の○×3問で確認する</p><p class="hint">図解を見てから解けます。</p></div></li><li><div class="st-i"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#E3F8FC"/><g transform="translate(13 13) scale(.74)" fill="#fff" stroke="#17C5E8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 32 C40 24 24 24 12 28 V74 C24 70 40 70 50 78 Z"/><path d="M50 32 C60 24 76 24 88 28 V74 C76 70 60 70 50 78 Z"/></g></svg></div><div class="st-b"><span class="day">土・日</span><p class="act">やさしいテキスト（または図解）を見ながら、もう一度聴く</p><p class="hint">読みながら聴くと、内容がつながります。</p></div></li></ol>
+    <div class="rest"><b>止まった週は、聴くだけで大丈夫です。</b><p>学習が止まる週があっても問題ありません。その週は放送を聴くだけにして、翌週から再開してください。</p></div>
+  </div>
+</section>
 
-  <p class="keep">学習が止まる週があっても問題ありません。その週は放送を聴くだけにして、翌週から再開してください。</p>
+<section class="band soft">
+  <div class="w">
+    <p class="over">02 — TO OCTOBER</p>
+    <h2>10月の本試験までの流れ</h2>
+    <p class="sub">日程は予定です。</p>
+    <ol class="flow"><li class="on"><p class="when">1月4日から</p><p class="ft">放送（毎週月曜・無料）</p><p class="fd">全41回。10月の本試験まで、毎週1回ずつ進みます。</p></li><li class="off"><p class="when">4月から</p><p class="ft">春の8週<span class="tag off">必要な方だけ</span></p><p class="fd">週1回、やることをお届けするナビです。</p></li><li class="off"><p class="when">7月中旬から</p><p class="ft">夏の8週<span class="tag off">必要な方だけ</span></p><p class="fd">3日に1回、やることをお届けするナビです。</p></li><li class="off"><p class="when">8月末ごろから</p><p class="ft">伴走<span class="tag off">必要な方だけ</span></p><p class="fd">毎週の小テストと、担当者のアドバイス。7月中旬に募集します。</p></li><li class="goal"><p class="when">10月</p><p class="ft">本試験</p></li></ol>
+  </div>
+</section>
 
-  <section>
-    <h2>10月までの流れ</h2>
-    <p class="note">日程は予定です。</p>
-    <svg class="tl" viewBox="0 0 343 188" role="img" aria-label="10月までの流れ" font-family="Noto Sans JP,sans-serif"><text x="338" y="12" text-anchor="end" font-size="12" font-weight="700" fill="#0EA2C2">本試験（10月）</text><text x="24.4" y="31" text-anchor="middle" font-size="11" fill="#6B6B76">1月</text><text x="57.1" y="31" text-anchor="middle" font-size="11" fill="#6B6B76">2月</text><text x="89.8" y="31" text-anchor="middle" font-size="11" fill="#6B6B76">3月</text><text x="122.5" y="31" text-anchor="middle" font-size="11" fill="#6B6B76">4月</text><text x="155.2" y="31" text-anchor="middle" font-size="11" fill="#6B6B76">5月</text><text x="187.9" y="31" text-anchor="middle" font-size="11" fill="#6B6B76">6月</text><text x="220.6" y="31" text-anchor="middle" font-size="11" fill="#6B6B76">7月</text><text x="253.3" y="31" text-anchor="middle" font-size="11" fill="#6B6B76">8月</text><text x="286.0" y="31" text-anchor="middle" font-size="11" fill="#6B6B76">9月</text><text x="318.7" y="31" text-anchor="middle" font-size="11" fill="#6B6B76">10月</text><line x1="8.0" y1="36" x2="8.0" y2="188" stroke="#f0f0f2" stroke-width="1"/><line x1="40.7" y1="36" x2="40.7" y2="188" stroke="#f0f0f2" stroke-width="1"/><line x1="73.4" y1="36" x2="73.4" y2="188" stroke="#f0f0f2" stroke-width="1"/><line x1="106.1" y1="36" x2="106.1" y2="188" stroke="#f0f0f2" stroke-width="1"/><line x1="138.8" y1="36" x2="138.8" y2="188" stroke="#f0f0f2" stroke-width="1"/><line x1="171.5" y1="36" x2="171.5" y2="188" stroke="#f0f0f2" stroke-width="1"/><line x1="204.2" y1="36" x2="204.2" y2="188" stroke="#f0f0f2" stroke-width="1"/><line x1="236.9" y1="36" x2="236.9" y2="188" stroke="#f0f0f2" stroke-width="1"/><line x1="269.6" y1="36" x2="269.6" y2="188" stroke="#f0f0f2" stroke-width="1"/><line x1="302.3" y1="36" x2="302.3" y2="188" stroke="#f0f0f2" stroke-width="1"/><line x1="335.0" y1="36" x2="335.0" y2="188" stroke="#f0f0f2" stroke-width="1"/><text x="8" y="51" font-size="12" font-weight="700" fill="#141B21">放送（無料・毎週月曜）</text><rect x="8.0" y="56" width="312.3" height="10" rx="5" fill="#B9EEF8" stroke="#B9EEF8" stroke-width="1.5"/><line x1="8" y1="74" x2="335" y2="74" stroke="#e4e4e8" stroke-width="1"/><text x="8" y="89" font-size="12" font-weight="400" fill="#8a8a94">春の8週<tspan font-size="11" font-weight="400" fill="#6B6B76" dx="8">4月開始・週1回のナビ</tspan></text><rect x="106.1" y="94" width="65.4" height="10" rx="5" fill="#fff" stroke="#b4b4be" stroke-width="1.5"/><line x1="8" y1="112" x2="335" y2="112" stroke="#e4e4e8" stroke-width="1"/><text x="8" y="127" font-size="12" font-weight="400" fill="#8a8a94">夏の8週<tspan font-size="11" font-weight="400" fill="#6B6B76" dx="8">7月中旬開始・3日に1回のナビ</tspan></text><rect x="220.6" y="132" width="59.8" height="10" rx="5" fill="#fff" stroke="#b4b4be" stroke-width="1.5"/><line x1="8" y1="150" x2="335" y2="150" stroke="#e4e4e8" stroke-width="1"/><text x="8" y="165" font-size="12" font-weight="400" fill="#8a8a94">伴走<tspan font-size="11" font-weight="400" fill="#6B6B76" dx="8">毎週の小テスト＋担当者のアドバイス</tspan></text><rect x="266.3" y="170" width="54.0" height="10" rx="5" fill="#fff" stroke="#b4b4be" stroke-width="1.5"/><circle cx="220.6" cy="175" r="6" fill="#fff" stroke="#b4b4be" stroke-width="2"/><text x="209.6" y="179" text-anchor="end" font-size="11" fill="#6B6B76">募集</text><line x1="320.3" y1="36" x2="320.3" y2="188" stroke="#0EA2C2" stroke-width="2"/><circle cx="320.3" cy="36" r="3.5" fill="#0EA2C2"/></svg>
-  </section>
-
-  <section>
+<section class="band">
+  <div class="w">
+    <p class="over">03 — NEXT</p>
     <h2>これからの進め方</h2>
-    <div class="card ic">
-      <div class="cic"><svg viewBox="0 0 100 100"  aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#E3F8FC"/><g transform="translate(9 9) scale(.82)" fill="#fff" stroke="#17C5E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 58 V50 A30 30 0 0 1 80 50 V58" fill="none"/><rect x="14" y="54" width="16" height="28" rx="8"/><rect x="70" y="54" width="16" height="28" rx="8"/></g></svg></div>
-      <div>
-      <span class="label">無料</span>
-      <p class="t">放送で学習を続ける</p>
-      <p>毎週月曜に、新しい回を配信します。</p>
-      <div class="btns"><a class="btn-o" href="https://takken.mimiobo.com/roadmap">ロードマップを見る</a></div>
-      </div>
-    </div>
-    <div class="card ic">
-      <div class="cic"><svg viewBox="0 0 100 100"  aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#E3F8FC"/><g transform="translate(9 9) scale(.82)" fill="#fff" stroke="#17C5E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 32 C40 24 24 24 12 28 V74 C24 70 40 70 50 78 Z"/><path d="M50 32 C60 24 76 24 88 28 V74 C76 70 60 70 50 78 Z"/></g></svg></div>
-      <div>
-      <span class="label">宅建初学者におすすめ</span>
-      <p class="t">やさしいテキスト</p>
-      <img class="shot" src="/susumekata/img/text-mihon.webp" alt="やさしいテキスト 第1回のページ" width="720" height="450">
-      <p>放送を聴きながら読むことで、内容の理解を助ける教材です。</p>
-      <p>いまは早割で2,480円（通常 2,980円）です。</p>
-      <div class="btns"><a class="btn-o" href="https://takken.mimiobo.com/ep/1/text">第1回の見本を見る</a>
-      <a class="btn" href="https://takken.mimiobo.com/kounyu.html" data-umami-event="susumekata-kounyu" data-umami-event-type="a">購入する</a></div>
-      </div>
-    </div>
-  </section>
+    <p class="sub">放送だけでも続けられます。必要な物だけ、足してください。</p>
+    <div class="card"><div class="card-h"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#E3F8FC"/><g transform="translate(13 13) scale(.74)" fill="#fff" stroke="#17C5E8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 58 V50 A30 30 0 0 1 80 50 V58" fill="none"/><rect x="14" y="54" width="16" height="28" rx="8"/><rect x="70" y="54" width="16" height="28" rx="8"/></g></svg><div><span class="chip">無料</span><p class="t">放送で学習を続ける</p></div></div><p>毎週月曜に、新しい回を配信します。聴いた回の記録は、ロードマップに残せます。</p><div class="btns"><a class="btn o" href="https://takken.mimiobo.com/roadmap" data-umami-event="susumekata-roadmap" data-umami-event-type="a">ロードマップを見る</a></div></div><div class="card rec"><div class="card-h"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#E3F8FC"/><g transform="translate(13 13) scale(.74)" fill="#fff" stroke="#17C5E8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 32 C40 24 24 24 12 28 V74 C24 70 40 70 50 78 Z"/><path d="M50 32 C60 24 76 24 88 28 V74 C76 70 60 70 50 78 Z"/></g></svg><div><span class="chip on">宅建初学者におすすめ</span><p class="t">やさしいテキスト</p></div></div><img class="shot" src="/susumekata/img/text-mihon.webp" alt="やさしいテキスト 第1回のページ" width="720" height="450" loading="lazy"><p>放送を聴きながら読むことで、内容の理解を助ける教材です。</p><p class="price">いまは早割で<b>2,480円</b>（通常 2,980円）です。</p><div class="btns"><a class="btn o" href="https://takken.mimiobo.com/ep/1/text" data-umami-event="susumekata-mihon-text" data-umami-event-type="a">第1回の見本を見る</a><a class="btn p" href="https://takken.mimiobo.com/kounyu.html" data-umami-event="susumekata-kounyu" data-umami-event-type="a">購入する</a></div></div>
+  </div>
+</section>
 
-  <nav class="others" aria-label="ほかのタイプ">
-    <p>ほかのタイプを見る</p>
-    <ul>
-      <li><span class="self">A</span></li>
-      <li><a href="/susumekata/b">B</a></li>
-      <li><a href="/susumekata/c">C</a></li>
-      <li><a href="/susumekata/d">D</a></li>
+<section class="band soft">
+  <div class="w">
+    <p class="over">04 — ABOUT</p>
+    <h2>この番組について</h2>
+    <p class="sub">忙しい大人が、静かに淡々と学習を続けるための宅建ポッドキャストです。</p>
+    <ul class="trust">
+      <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#17C5E8"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>宅地建物取引士が、台本を監修しています。</b><span>不動産の実務を18年。</span></div></li>
+      <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#17C5E8"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>内容は、法令の条文と照らし合わせて確かめています。</b><span>2027年4月に、試験の基準日（4月1日）の法令で、すべての回を確かめ直します。</span></div></li>
+      <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#17C5E8"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>急がせる言い方をしません。</b><span>「急がないと間に合わない」といった言葉は使いません。</span></div></li>
     </ul>
-  </nav>
-</div>
+    <p class="more"><a href="https://www.mimiobo.com/about" target="_blank" rel="noopener" data-umami-event="susumekata-about" data-umami-event-type="a">番組について</a><a href="https://www.mimiobo.com/goukaku" target="_blank" rel="noopener" data-umami-event="susumekata-goukaku" data-umami-event-type="a">合格された方の記録</a></p>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="w">
+    <p class="say"><span>10月の本試験まで、</span><br><span>静かに、淡々と続けていきましょう。</span></p>
+    <a class="btn p" href="https://takken.mimiobo.com/roadmap" data-umami-event="susumekata-roadmap-end" data-umami-event-type="a">ロードマップで次の回を見る</a>
+    <p class="when" data-hide-from="2027-01-04">放送は1月4日から、毎週月曜にお届けします。</p>
+    <nav class="others" aria-label="ほかのタイプ">
+      <p>ほかのタイプを見る</p>
+      <div class="ots"><span class="ot self"><b>A</b>基礎・自主計画</span><a class="ot" href="/susumekata/b"><b>B</b>基礎・ナビ</a><a class="ot" href="/susumekata/c"><b>C</b>実戦・自主計画</a><a class="ot" href="/susumekata/d"><b>D</b>実戦・ナビ</a></div>
+    </nav>
+  </div>
+</section>
+</main>
+
+<footer><div class="w">耳で覚える宅建2027<br>学習の成果を保証するものではありません。</div></footer>
+<script>
+(function(){
+  /* メールの登録のお礼のページから来た方には「7日間、おつかれさまでした」を出さない（7日間かけていないため） */
+  if(/[?&]utm_source=substack(&|$)/.test(location.search)){var d=document.getElementById('done');if(d)d.hidden=true;}
+  /* 日付で消す行（日本時間） */
+  var j=new Date(Date.now()+9*3600*1000),today=Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate());
+  document.querySelectorAll('[data-hide-from]').forEach(function(el){var p=el.getAttribute('data-hide-from').split('-');el.hidden=today>=Date.UTC(+p[0],+p[1]-1,+p[2]);});
+})();
+</script>
 </body>
 </html>
