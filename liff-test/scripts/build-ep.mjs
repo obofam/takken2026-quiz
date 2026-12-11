@@ -852,7 +852,7 @@ export function buildPages(m, text, ex, mode, built, uriba = CFG.URIBA_OPEN, oku
     TITLE_HTML: titleHtml(data.title), LISTEN: listen, HAISHIN: haishin,
     HALF1_H: T(half(0)), TARGET1: targetDiv(ep, 1, sec[0].scope),
     FIG1_TEMPLATE: fig1Template, QUIZ_JSON: jsJson(quizJs(data)),
-    TEXT_SAMPLE_URL: abs(CFG.TEXT_SAMPLE_PATH), TEXT_SAMPLE_IMG: abs(CFG.TEXT_SAMPLE_IMG), ART: abs(CFG.ART_PATH),
+    TEXT_SAMPLE_URL: abs(CFG.TEXT_SAMPLE_PATH), TEXT_SAMPLE_LABEL: sample ? '見本を見る' : '第1回の見本を見る', TEXT_SAMPLE_IMG: abs(CFG.TEXT_SAMPLE_IMG), ART: abs(CFG.ART_PATH),
     Y2026: y2026Section(data.prev2026),
     LIFF_ID: CFG.LIFF_ID[mode],
     SHUIRE_CSS: shuireVals(null).SHUIRE_CSS,
