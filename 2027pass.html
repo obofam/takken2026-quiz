@@ -132,6 +132,11 @@
   .mihon .btn{display:inline-block;white-space:nowrap;background:var(--accent);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:9px 20px}
   .p-ext a{color:#0A6477;font-weight:700;margin-left:4px}
   .sub-head{text-align:center;font-weight:700;margin:0 0 12px}
+  .change{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 2px 8px rgba(20,27,33,.04);overflow:hidden;font-size:15px;line-height:1.7;margin:0 0 12px}
+  .change th,.change td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--border)}
+  .change thead th{border-top:0;font-size:13px;color:var(--muted);font-weight:700}
+  .change tbody th{width:40%;font-weight:700}
+  .change-note{font-size:15px;color:var(--muted);margin:0 0 28px}
   .pills{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
   .pills li{background:#fff;border:1px solid var(--accent);color:#0A6477;font-size:14px;font-weight:700;border-radius:999px;padding:6px 14px;line-height:1.5}
   .pills-note{text-align:center;font-size:15px;color:var(--muted)}
@@ -177,12 +182,22 @@
     <div class="wrap">
       <p class="eyebrow eyebrow-center">MATERIALS</p>
       <h2>対象の教材</h2>
+      <p class="sub-head">買った教材は、こう変わります</p>
+      <table class="change">
+        <thead><tr><th scope="col">2026年に買ったもの</th><th scope="col">2027年</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">3冊セット</th><td>3冊とも、2027年度版に変わります</td></tr>
+          <tr><th scope="row">1冊ずつ（各980円）</th><td>その1冊が、2027年度版に変わります</td></tr>
+          <tr><th scope="row">一問一答問題集（単体版）</th><td>2027年度版に変わります</td></tr>
+          <tr><th scope="row">直前対策</th><td>2027年度版に変わります</td></tr>
+        </tbody>
+      </table>
+      <p class="change-note">追加の支払いはありません。買ったnoteの記事が、そのまま差し替わります。</p>
       <div class="cards">
         <div class="card">
           <p class="label">SET</p>
           <p class="name">分野別 総まとめPDF 3冊セット（宅建業法・権利関係・法令制限＋税）＋一問一答・○×問題集</p>
           <div class="price"><div class="p-was">通常 <s>2,400円</s></div><div class="p-now"><strong>1,200<small>円</small></strong></div><span class="p-off">半額</span></div>
-          <p class="p-ext">980円の単品をお持ちの方も、その記事がそのまま2027年度版に変わります。</p>
           <p class="p-ext">2027年度版の第1回を、まるごと見られます。<a href="/mihon/youten-1" data-umami-event="pass2027_mihon_click" data-umami-event-title="card">見本を見る</a></p>
           <a class="btn" href="https://note.com/fond_bison5155/m/m373c85a7e952" target="_blank" rel="noopener" data-umami-event="pass2027_note_click" data-umami-event-title="set3">noteで購入する</a>
         </div>
@@ -227,6 +242,10 @@
           <p>その1冊が、2027年度版に変わります。</p>
         </details>
         <details>
+          <summary>一問一答問題集（単体版）だけ買った人は？</summary>
+          <p>その問題集が、2027年度版に変わります。</p>
+        </details>
+        <details>
           <summary>どうやって受け取ることができますか？</summary>
           <p>購入したnoteの記事が2027年度版に差し替わります。noteから更新のお知らせが届いたら、もう一度noteからダウンロードしてください。</p>
         </details>
@@ -241,7 +260,7 @@
       <p class="core"><span><span style="display:inline-block;white-space:nowrap">忙しい社会人の勉強は、</span><span style="display:inline-block;white-space:nowrap">止まりがちです。</span></span><span><span style="display:inline-block;white-space:nowrap">ここでは、静かに、</span><span style="display:inline-block;white-space:nowrap">淡々と続けることを</span><span style="display:inline-block;white-space:nowrap">サポートします。</span></span></p>
       <div class="mini">
         <div class="card"><p class="label">BROADCAST</p><p class="t">放送</p><p>1月4日（月）から、毎週月曜（予定）</p></div>
-        <div class="card"><p class="label">CHECK</p><p class="t">図解と3問</p><p>聴いた回を、登録なしで○×3問と図解1枚で確かめられます。</p></div>
+        <div class="card"><p class="label">CHECK</p><p class="t">図解と3問</p><p>聴いた回を、○×3問と図解1枚で確かめられます。</p></div>
         <div class="card"><p class="label">LINE</p><p class="t">LINE</p><p>図解の続きと過去問は、毎週月曜にお届けします。</p></div>
       </div>
       <p class="sub-head">2027年に用意しているもの</p>
