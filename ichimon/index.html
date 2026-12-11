@@ -63,6 +63,7 @@ a{color:var(--cyan-dark)}
 .row .s.ng{color:var(--miss)}
 .one{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:6px}
 .foot{text-align:center;font-size:14px;margin:20px 0 0}
+.pagefoot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;max-width:720px;margin:20px auto calc(72px + env(safe-area-inset-bottom) + 28px);padding:0 16px}
 .btn.small{font-size:13px;padding:5px 14px;margin-top:12px}
 .daynav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
 .daynav button{font:inherit;font-size:14px;font-weight:700;background:none;border:0;color:var(--cyan-dark);padding:6px 4px;cursor:pointer;touch-action:manipulation}
@@ -96,6 +97,7 @@ a.btn{display:inline-block;text-decoration:none;line-height:1.6}
 <div class="view" id="v-fukushu" hidden><section class="card" id="redo"></section></div>
 <div class="view" id="v-subete" hidden><section class="card" id="all"></section></div>
 </main>
+<p class="foot pagefoot"><a href="/ep/1" data-umami-event="ichimon-to-ep1">第1回の図解と3問</a><a href="/roadmap" data-umami-event="ichimon-to-roadmap">学習ロードマップ</a><a href="https://www.mimiobo.com/" target="_blank" rel="noopener" data-umami-event="ichimon-to-site">公式サイト</a></p>
 <nav class="tabs" id="tabs" aria-label="画面の切り替え"></nav>
 <script data-loader>
 /* 住所の最後に / が無い（/ichimon）と、相対の questions.js が1つ上を読みにいって404になる。どちらの住所でも同じ場所から読む */

@@ -4,7 +4,7 @@
 // 材料：題＝roadmap/index.html の EPS（本編 n=1〜41）。配信日＝2_放送内容/2027/配信日マップ.json（祝日で火・木になる回がある）。二つの日付が違えば失敗する。
 // 出し先：本番（リポジトリ直下）の ep/N/index.html。prod に入っている回（材料のある回）は書かない＝build-ep.mjs が作る本物のページを壊さない。
 //         材料ができた回は ep-release.json の prod に足して build-ep.mjs を回す（そのとき予告ページは本物のページで上書きされる）。
-// 中身：配信日より前＝題・配信日・LINE登録の案内・ロードマップへのリンク。図解・3問・聴くボタンは出さない。配信日以降＝「配信しました」と聴くリンク・LINE。
+// 中身：配信日より前＝題・状態（配信日）→いま試せるもの（第1回の図解と3問・今日の○×1問）→LINE・メール登録の箱→ロードマップ。図解・3問・聴くボタンは出さない。配信日以降＝聴くリンク・状態（配信しました）→いま試せるもの→登録の箱→ロードマップ。
 //       日付の判定は端末の日付（build-ep.mjs の配信前の閉じ方と同じ）。公開物なので、有料の中身は入らない（題と日付だけ）。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -58,9 +58,8 @@ export function buildYokoku(e) {
   const A = (href, ev, label, extra = '') => `<a ${extra}href="${href}" target="_blank" rel="noopener" data-umami-event="${ev}" data-umami-event-ep="${e.n}">${label}</a>`;
   const lineBtn = `<a class="lbtn" href="https://lin.ee/q7FbZoo" target="_blank" rel="noopener" data-umami-event="ep-line" data-umami-event-ep="${e.n}">LINEで受け取る</a>`;
   const mailBtn = `<a class="lbtn" href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="ep-mail" data-umami-event-ep="${e.n}">メールで受け取る</a>`;
-  /* 出口は全部の回で同じ3つ：LINE・メール・第1回の図解と3問（見本として開いている）。ロードマップへのリンクは下に残す */
-  const exits = `<div class="lbtns">${lineBtn}${mailBtn}</div>
-    <p class="to1"><a href="/ep/1" data-umami-event="ep-to1" data-umami-event-ep="${e.n}">第1回の「図解と3問」（見本）を見る</a></p>`;
+  /* 登録の箱の出口はLINE・メールの2つだけ。いま試せる物（第1回の図解と3問・今日の○×1問）は箱の外・上の「いま試せるもの」に置く */
+  const exits = `<div class="lbtns">${lineBtn}${mailBtn}</div>`;
   return `<!DOCTYPE html>
 <html lang="ja" data-yokoku="1">
 <head>
@@ -93,7 +92,7 @@ body{font-family:var(--font);word-break:auto-phrase;overflow-wrap:anywhere;color
 .lbtn{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;text-align:center;font-weight:900;font-size:15px;line-height:1.4;color:var(--text);background:var(--sky);border-radius:999px;padding:8px 18px;text-decoration:none}
 .lbtns{display:flex;gap:8px;margin-top:12px}
 .lbtns .lbtn{flex:1 1 0;min-width:0;margin-top:0;padding:8px 6px;font-size:14px}
-.box .to1 a{display:inline-block;padding:10px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.now{font-size:14px;font-weight:700;color:var(--ink);line-height:1.5;margin-top:16px}
 .listen{display:block;background:var(--sky);color:var(--text);border-radius:999px;padding:10px 16px;text-align:center;font-size:18px;font-weight:900;line-height:1.4;text-decoration:none}
 .oapps{font-size:14px;color:#4F5963;line-height:1.7;margin-top:6px;text-align:center}
 .oapps a{color:var(--ink);text-underline-offset:2px}
@@ -130,9 +129,6 @@ body{font-family:var(--font);word-break:auto-phrase;overflow-wrap:anywhere;color
     <p><span class="nk">この回の図解と</span><span class="nk">○×3問は、</span><span class="nk">準備中です。</span></p>
     <p class="date">音声は、${verb}</p>` : `
     <p class="date">${verb}</p>`}
-    <p><span class="nk">LINEかメールに登録すると、</span><span class="nk">配信の日に</span><span class="nk">図解と○×3問が届きます。</span><br><span class="nk">登録は無料です。</span></p>
-    <p class="gift"><span class="nk">LINEに登録された方へ、</span><span class="nk">読み物「だから、そうなっているのか。」を</span><span class="nk">お届けします。</span><br><span class="nk">宅建のルールの「そうなった理由」を、</span><span class="nk">7話にまとめたPDFです。</span></p>
-    ${exits}
   </div>
 
   <div class="after-only">
@@ -142,6 +138,19 @@ body{font-family:var(--font);word-break:auto-phrase;overflow-wrap:anywhere;color
   <div class="box after-only">
     <p><span class="nk">この回は、</span><span class="nk">${date}に配信しました。</span></p>
     <p><span class="nk">図解と○×3問は、</span><span class="nk">準備中です。</span></p>
+  </div>
+
+  <p class="now">いま試せるもの</p>
+  <a href="/ep/1" data-umami-event="ep-to1" data-umami-event-ep="${e.n}" class="prow"><span class="pmid"><span class="pt">第1回の図解と3問</span><span class="py">見本として開いています</span></span><span class="go" aria-hidden="true"></span></a>
+  <a class="prow" href="/ichimon" data-umami-event="ep-ichimon" data-umami-event-ep="${e.n}"><span class="pmid"><span class="pt">今日の○×1問</span><span class="py">毎日1問ずつ出しています</span></span><span class="go" aria-hidden="true"></span></a>
+
+  <div class="box before-only">
+    <p><span class="nk">LINEかメールに登録すると、</span><span class="nk">配信の日に</span><span class="nk">図解と○×3問が届きます。</span><br><span class="nk">登録は無料です。</span></p>
+    <p class="gift"><span class="nk">LINEに登録された方へ、</span><span class="nk">読み物「だから、そうなっているのか。」を</span><span class="nk">お届けします。</span><br><span class="nk">宅建のルールの「そうなった理由」を、</span><span class="nk">7話にまとめたPDFです。</span></p>
+    ${exits}
+  </div>
+
+  <div class="box after-only">
     <p><span class="nk">LINEかメールに登録すると、</span><span class="nk">毎週月曜に</span><span class="nk">図解と○×3問が届きます。</span><br><span class="nk">登録は無料です。</span></p>
     <p class="gift"><span class="nk">LINEに登録された方へ、</span><span class="nk">読み物「だから、そうなっているのか。」を</span><span class="nk">お届けします。</span><br><span class="nk">宅建のルールの「そうなった理由」を、</span><span class="nk">7話にまとめたPDFです。</span></p>
     ${exits}

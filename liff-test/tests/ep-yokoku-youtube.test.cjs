@@ -14,7 +14,8 @@ test('yokoku page: YouTube episode says 準備中 first, then the audio date; no
     const before=h.split('<div class="box before-only">')[1].split('</div>')[0];
     assert.match(before,/準備中です。/,`ep ${n}`);
     assert.ok(before.indexOf('準備中')<before.indexOf('音声は、'),`ep ${n}: 準備中 comes first`);
-    assert.ok(before.indexOf('音声は、')<before.indexOf('LINEかメールに登録すると'),`ep ${n}: date before LINE`);
+    assert.ok(before.includes('音声は、'),`ep ${n}: audio date`);
+    assert.doesNotMatch(before,/LINEかメールに登録すると/,`ep ${n}: state box has no signup text`);
   }
   for (const n of [34, 35, 36]) {
     const h=read(path.join(prod,'ep',String(n),'index.html'));
@@ -47,10 +48,17 @@ test('exits (Kei 11/20): yokoku pages and the pre-date view of early episodes ca
   for (const n of [13, 34, 41]) {
     const h=read(path.join(prod,'ep',String(n),'index.html'));
     for (const cls of ['before-only','after-only']) {
-      const box=h.split(`<div class="box ${cls}">`)[1].split('\n  </div>')[0];
-      assert.ok(box.includes(LINE)&&box.includes(MAIL)&&box.includes(TO1)&&box.includes('第1回の「図解と3問」（見本）を見る'),`ep ${n} ${cls}`);
-      assert.match(box,/data-umami-event="ep-mail"/);
+      const boxes=h.split(`<div class="box ${cls}">`).slice(1).map(x=>x.split('\n  </div>')[0]);
+      assert.equal(boxes.length,2,`ep ${n} ${cls}: state box + signup box`);
+      const reg=boxes[1];
+      assert.ok(reg.includes(LINE)&&reg.includes(MAIL)&&reg.includes('LINEかメールに登録すると'),`ep ${n} ${cls}`);
+      assert.match(reg,/data-umami-event="ep-mail"/);
+      assert.ok(!reg.includes(TO1)&&!boxes[0].includes(TO1),`ep ${n} ${cls}: ep-to1 is outside the boxes`);
     }
+    assert.equal(h.split(TO1).length-1,1,`ep ${n}: one link to /ep/1`);
+    assert.ok(h.indexOf(TO1)<h.indexOf(LINE),`ep ${n}: ep-to1 before the LINE button`);
+    assert.ok(h.includes('<p class="now">いま試せるもの</p>')&&h.includes('<a class="prow" href="/ichimon" data-umami-event="ep-ichimon"'),`ep ${n}: now section + ichimon`);
+    assert.doesNotMatch(h,/第1回の「図解と3問」（見本）を見る/);
     assert.match(h,/href="\/roadmap"/);
     assert.doesNotMatch(h,/kounyu/);
   }
