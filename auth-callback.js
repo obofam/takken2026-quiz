@@ -17,8 +17,8 @@
   }catch{result='unavailable';}
   // ログインできたら、このブラウザに印を残す（記録の同期が、ログインしていない人に問い合わせないための印。中身は入れない）
   try{if(result==='ok')localStorage.setItem('takken2027-login-hint','1');}catch{}
-  // 戻り先（/ep/数字・/roadmap・/kounyu.html・/ichimon だけ）の優先：メールのリンクのクエリ（別のブラウザでも効く）→ このブラウザに預けた印 → 学習ロードマップ（既定）
-  const OK=/^(\/ep\/\d{1,3}|\/roadmap|\/kounyu\.html|\/ichimon)$/;
+  // 戻り先（/ep/数字・/roadmap・/kounyu.html・/ichimon・/kakomon だけ）の優先：メールのリンクのクエリ（別のブラウザでも効く）→ このブラウザに預けた印 → 学習ロードマップ（既定）
+  const OK=/^(\/ep\/\d{1,3}|\/roadmap|\/kounyu\.html|\/ichimon|\/kakomon)$/;
   let target='/roadmap';
   if(typeof queryNext==='string'&&OK.test(queryNext))target=queryNext;
   else try{

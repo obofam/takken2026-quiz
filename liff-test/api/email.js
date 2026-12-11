@@ -9,7 +9,7 @@ module.exports=s.endpoint(['POST'],async(req,res)=>{
   // Explicit callback for both hosted and local flows; never fall back to Site URL.
   // 戻り先（next）はメールのリンク自体に載せる：別のブラウザ（メールアプリ内など）で開いても戻れる。許可リスト外は黙って無視。
   const next=req.body.next;
-  const redirect=s.origin(req)+'/auth-callback.html'+(typeof next==='string'&&/^(\/ep\/\d{1,3}|\/roadmap|\/kounyu\.html|\/ichimon)$/.test(next)?'?next='+encodeURIComponent(next):'');
+  const redirect=s.origin(req)+'/auth-callback.html'+(typeof next==='string'&&/^(\/ep\/\d{1,3}|\/roadmap|\/kounyu\.html|\/ichimon|\/mondai\/(?:(?:[1-9]|[12][0-9]|3[0-9]|h[1-3]|gyoho|kenri|horei)\/(?:marubatsu|kakomon))?|\/matome|\/kakomon|\/youten\/(?:1[3-9]|2[0-7]))$/.test(next)?'?next='+encodeURIComponent(next):'');
   await s.supabase('/auth/v1/otp?redirect_to='+encodeURIComponent(redirect),{method:'POST',body:{email:address,create_user:true}});
   if(linkToken)s.setCookie(req,res,'mimiobo_email_flow',s.sign({purpose:'email',email:address,linkToken,exp:Math.floor(Date.now()/1000)+600}),600);
   else s.setCookie(req,res,'mimiobo_email_flow','',0);

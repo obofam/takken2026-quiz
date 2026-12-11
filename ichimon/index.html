@@ -304,7 +304,7 @@ function renderCta(){
   var ma=el("a","btn","メールで受け取る"); ma.href="https://mimiobo.substack.com/subscribe"; ma.target="_blank"; ma.rel="noopener"; ma.setAttribute("data-umami-event","ichimon-mail-add");
   bw.appendChild(ma); c.appendChild(bw);
   /* 登録済の方の入口（LINE の外で開いた登録者向け。Kei 11/30）。本番は /login?next=/ichimon、試し用は /account.html */
-  var lp=el("p","login-line"); var la=el("a",null,"登録済の方はこちら"); la.href=(location.hostname==="takken.mimiobo.com")?"/login?next=/ichimon":"/account.html";
+  var lp=el("p","login-line"); var la=el("a",null,"登録済の方はこちら"); la.href=(location.hostname==="takken.mimiobo.com")?"/login?next=/ichimon":"/account.html?next="+encodeURIComponent("/ichimon");
   la.setAttribute("data-umami-event","ichimon-login"); lp.appendChild(la); lp.appendChild(document.createTextNode("（初回は認証画面が出ます）")); c.appendChild(lp);
 }
 /* 記録の見え方の見本（登録なしの人にだけ。数字は見本で、本人の記録ではない。Kei 11/30） */
