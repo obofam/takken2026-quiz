@@ -1133,7 +1133,7 @@ ${sheetJs}
   var d = new Date(), t = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
   if (t < 20270104) {
     document.getElementById('lineHead').innerHTML = '<span class="nb">始まったら、</span><span class="nb">LINEかメールでお知らせします</span>';
-    document.getElementById('lineBody').innerHTML = '<span class="nb">図解の続きと過去問1選を、</span><span class="nb">毎週月曜にお届けします（予定）。</span><br><span class="nb">登録無料です。</span>';
+    document.getElementById('lineBody').innerHTML = '<span class="nb">図解の続きと過去問1選を、</span><span class="nb">毎週月曜にお届けします（予定）。</span><br><span class="nb">届く中身は、LINEもメールも同じです。</span><br><span class="nb">登録無料です。</span>';
   }
 })();
 `;
@@ -1197,8 +1197,8 @@ ${CFG.UMAMI_SCRIPT.trimEnd()}
   <section class="line-cta">
     <div class="over">LINE・メール</div>
     <p class="head" id="lineHead"><span class="nb">図解の続きと過去問1選は、</span><span class="nb">LINEかメールで</span></p>
-    <p class="body" id="lineBody"><span class="nb">毎週月曜に、こちらからお届けします。</span><br><span class="nb">登録無料です。</span></p>
-    <p class="body" id="lineGift"><span class="nb">LINEに登録された方へ、</span><span class="nb">読み物「だから、そうなっているのか。」を</span><span class="nb">お届けします。</span><br><span class="nb">宅建のルールの「そうなった理由」を、</span><span class="nb">7話にまとめたPDFです。</span></p>
+    <p class="body" id="lineBody"><span class="nb">毎週月曜に、こちらからお届けします。</span><br><span class="nb">届く中身は、LINEもメールも同じです。</span><br><span class="nb">登録無料です。</span></p>
+    <p class="body" id="lineGift"><span class="nb">登録された方へ、</span><span class="nb">7日間の「今日はこれだけ」を</span><span class="nb">お届けします。</span><br><span class="nb">その日にやることを、</span><span class="nb">1日1つずつご案内します。</span></p>
     <div class="btns"><a class="btn" href="https://lin.ee/r6uYtnE" target="_blank" rel="noopener" data-umami-event="text-line" data-umami-event-ep="1">LINEで受け取る</a><a class="btn" href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="text-mail" data-umami-event-ep="1">メールで受け取る</a></div>
   </section>
 

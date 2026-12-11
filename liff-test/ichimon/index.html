@@ -291,18 +291,20 @@ function renderCta(){
   var c=document.getElementById("cta"); clear(c);
   c.hidden = !isGuest();
   if(!isGuest()) return;
-  c.appendChild(el("h2",null,"続きは、LINE登録（無料）で"));
+  c.appendChild(el("h2",null,"続きは、LINEかメールの登録（無料）で"));
   c.appendChild(el("p",null,"これまでの問題・記録・復習が使えます。"));
   /* 登録すると届くもの（Kei 11/30）。7日間は11/30から配信中・放送は2027-01-04から */
   var ul=el("ul","cta-list");
-  ["登録から7日間、毎朝「今日はこれだけ」が1つ届きます。",
+  ["登録した日から7日間、「今日はこれだけ」で、その日にやることを1つずつお届けします。",
    "1月4日からは毎週月曜に、音声と図解、テーマに沿った○×3問が届きます。学習のペースづくりに。",
-   "毎日の○×1問も、LINEから開けます。"].forEach(function(t){ ul.appendChild(el("li",null,t)); });
+   "届く中身は、LINEもメールも同じです。"].forEach(function(t){ ul.appendChild(el("li",null,t)); });
   c.appendChild(ul);
   var a=el("a","btn","LINEで友だち追加する"); a.href=ICHIMON_LINE_URL; a.target="_blank"; a.rel="noopener"; a.setAttribute("data-umami-event","ichimon-line-add");
   c.appendChild(a);
+  var ma=el("a","btn","メールで受け取る"); ma.href="https://mimiobo.substack.com/subscribe"; ma.target="_blank"; ma.rel="noopener"; ma.style.marginLeft="8px"; ma.setAttribute("data-umami-event","ichimon-mail-add");
+  c.appendChild(ma);
   /* 登録済の方の入口（LINE の外で開いた登録者向け。Kei 11/30）。本番は /login?next=/ichimon、試し用は /account.html */
-  var lp=el("p","login-line"); var la=el("a",null,"LINEの友だちの方はこちら"); la.href=(location.hostname==="takken.mimiobo.com")?"/login?next=/ichimon":"/account.html";
+  var lp=el("p","login-line"); var la=el("a",null,"登録済の方はこちら"); la.href=(location.hostname==="takken.mimiobo.com")?"/login?next=/ichimon":"/account.html";
   la.setAttribute("data-umami-event","ichimon-login"); lp.appendChild(la); lp.appendChild(document.createTextNode("（初回は認証画面が出ます）")); c.appendChild(lp);
 }
 /* 記録の見え方の見本（登録なしの人にだけ。数字は見本で、本人の記録ではない。Kei 11/30） */
