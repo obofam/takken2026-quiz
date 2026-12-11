@@ -140,6 +140,11 @@
   .pills{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
   .pills li{background:#fff;border:1px solid var(--accent);color:#0A6477;font-size:14px;font-weight:700;border-radius:999px;padding:6px 14px;line-height:1.5}
   .pills-note{text-align:center;font-size:15px;color:var(--muted)}
+  .plans{margin:0 auto 14px;max-width:520px;background:#fff;border:1px solid var(--accent);border-radius:14px;padding:4px 16px}
+  .plans div{display:flex;flex-wrap:wrap;gap:2px 12px;padding:10px 0;border-top:1px solid #E3EEF1;align-items:baseline}
+  .plans div:first-child{border-top:0}
+  .plans dt{flex:none;color:#0A6477;font-size:15px;font-weight:700}
+  .plans dd{margin:0;font-size:15px;line-height:1.6}
   .notice{display:grid;grid-template-columns:1fr;gap:16px;margin:24px 0 0}
   .notice .mail{margin:0}
   @media(min-width:640px){.mini{grid-template-columns:repeat(3,1fr)}.notice{grid-template-columns:1fr 1fr}}
@@ -264,13 +269,14 @@
         <div class="card"><p class="label">LINE</p><p class="t">LINE</p><p>図解の続きと過去問は、毎週月曜にお届けします。</p></div>
       </div>
       <p class="sub-head">2027年に用意しているもの</p>
-      <ul class="pills">
-        <li>やさしいテキスト</li>
-        <li>春の8週・夏の8週</li>
-        <li>ラスト30日プログラム</li>
-        <li>全部入り</li>
-        <li>伴走</li>
-      </ul>
+      <dl class="plans">
+        <div><dt>やさしいテキスト</dt><dd>放送を聴きながら開く、はじめての方向けのテキスト</dd></div>
+        <div><dt>春の8週</dt><dd>宅建業法の基礎固め</dd></div>
+        <div><dt>夏の8週</dt><dd>全分野を確認して、弱点を洗い出す</dd></div>
+        <div><dt>ラスト30日プログラム</dt><dd>本試験前の30日の仕上げ</dd></div>
+        <div><dt>全部入り</dt><dd>伴走以外をまとめたセット</dd></div>
+        <div><dt>伴走</dt><dd>担当者と毎週やりとりする少人数制</dd></div>
+      </dl>
       <!--uriba:pass-note--><p class="pills-note">やさしいテキストは、売り場で購入できます。ほかの値段は、始まるときに、LINEとメールでお知らせします。</p>
       <p style="text-align:center;margin-top:14px"><a class="btn-outline" href="https://takken.mimiobo.com/kounyu.html" data-umami-event="pass2027_kounyu_click">やさしいテキストの売り場</a></p><!--/uriba:pass-note-->
       <p style="text-align:center;margin-top:18px"><a class="btn-outline" href="https://takken.mimiobo.com/roadmap" data-umami-event="pass2027_roadmap_click">2027年の予定と第1回の見本</a></p>
