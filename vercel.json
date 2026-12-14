@@ -12,7 +12,8 @@
     { "source": "/roadmap/:mark((?!index$)[A-Za-z0-9-]+)", "destination": "/roadmap?utm_source=stf&utm_content=:mark", "permanent": false }
   ],
   "headers": [
-    { "source": "/naze/dakara-sou-natteirunoka.pdf", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    { "source": "/naze/dakara-sou-natteirunoka.pdf", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/calendar/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ],
   "crons": [{ "path": "/api/products?keepalive=1", "schedule": "30 21 * * *" },
     { "path": "/api/products?nudge=1", "schedule": "0 23 * * 0" }],
