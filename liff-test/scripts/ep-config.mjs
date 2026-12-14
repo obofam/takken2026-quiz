@@ -88,3 +88,6 @@ export const OKURU_OPEN = true;
 
 // 図解と3問の改善版（scripts/ep-kaizen.mjs）を、本番（リポジトリ直下）の出力にも当てるか。いまは試し用だけ（Kei が試し用で見てから true にする）。
 export const KAIZEN_PROD = true;
+
+// やさしいテキスト（第2回・第11回の本文・見本・text-view.kz の部品）の改善版（scripts/ep-kaizen-text.mjs）を本番にも当てるか。試し用には常に当たる。
+export const KAIZEN_TEXT_PROD = true;

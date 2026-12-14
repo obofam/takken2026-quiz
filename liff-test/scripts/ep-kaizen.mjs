@@ -5,6 +5,12 @@
 // CSS と動きの本体は ep-kaizen-css.mjs、過去問1選の動きの置き換え一覧は ep-kaizen-kk.mjs。
 import { FIG_CSS, EP2_FIG_CSS, PAGE_CSS, KK_CSS, KZ_JS } from './ep-kaizen-css.mjs';
 import { KK_JS_EDITS } from './ep-kaizen-kk.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/* 有料の本文の断片を含む置き換えの記録は、公開リポジトリの外（材料の置き場。build-ep.mjs の MATERIAL と同じ）に置く */
+export const OPS_FILE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '6_有料PDF', 'やさしいテキスト_2027', '_改善版', '本文の置き換え.json');
 
 const OXO = '<svg class="oxg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg>';
 const OXX = '<svg class="oxg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
@@ -14,12 +20,12 @@ const CHK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 /* ---------- 小さい道具（元の rep・rex と同じ：当たった数が違えば失敗） ---------- */
 const count = (s, sub) => s.split(sub).length - 1;
-function rep(s, old, neu, n = 1) {
+export function rep(s, old, neu, n = 1) {
   const c = count(s, old);
   if (c !== n) throw new Error(`ep-kaizen: 当たった数が違う ${c}≠${n}: ${old.slice(0, 80)}`);
   return s.split(old).join(neu);
 }
-function rex(s, re, f) {
+export function rex(s, re, f) {
   const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
   const c = (s.match(g) || []).length;
   if (c !== 1) throw new Error(`ep-kaizen: 正規表現の当たりが1つでない ${c}: ${re.source.slice(0, 80)}`);
@@ -63,12 +69,20 @@ function fig2(svg, label) {
       <text x="208" y="163" font-size="13" font-weight="900" fill="#5A626B">預けない</text>
     </svg>`;
 }
+/* 第2回の有料の図3：行の字などの材料は有料の本文の断片なので、リポジトリの外（_改善版/本文の置き換え.json の FIG3）から読む */
+let _fig3;
+function fig3Data() {
+  if (!_fig3) {
+    if (!fs.existsSync(OPS_FILE)) throw new Error('ep-kaizen: 第2回の有料の図3の材料が見つからない（有料の本文の断片を含むのでリポジトリの外に置いてある）: ' + OPS_FILE);
+    _fig3 = JSON.parse(fs.readFileSync(OPS_FILE, 'utf8')).FIG3;
+    if (!_fig3) throw new Error('ep-kaizen: 置き換えの記録に FIG3 が無い: ' + OPS_FILE);
+  }
+  return _fig3;
+}
 function fig3(svg, label) {
-  const rows = [['国債', 250, 0, '100%', '1,000万円', '（額面どおり）'],
-    ['地方債・政府保証債', 225, 25, '90%', '900万円', '（100万円足りない）'],
-    ['それ以外の債券', 200, 0, '80%', '800万円', '']];
+  const { rows, top } = fig3Data();
   const out = [`<svg ${ST} viewBox="0 0 340 164" role="img" aria-label="${label}">`,
-    '<text x="250" y="12" font-size="13" font-weight="700" fill="#3D444C" text-anchor="middle">本店分 1,000万円</text>',
+    `<text x="250" y="12" font-size="13" font-weight="700" fill="#3D444C" text-anchor="middle">${top}</text>`,
     '<path d="M250 17 V164" stroke="#0A6477" stroke-width="1.5" stroke-dasharray="4 3"/>'];
   rows.forEach(([name, w, lack, pct, amt, note], k) => {
     const y = 22 + k * 48;
@@ -99,12 +113,14 @@ function fig7(svg, label) {
       <text x="170" y="142" font-size="14" font-weight="900" fill="#0A6477" text-anchor="middle">どちらも、還付を受けられる範囲（1,000万円まで）</text>
     </svg>`;
 }
-const FIG_RULES = [['本店1,000万円、支店ごとに500万円。', fig2], ['額面1,000万円のとき、国債は1,000万円', fig3], ['A社は供託所に1,000万円、B社は保証協会に60万円', fig7]];
+const FIG_RULES = [['本店1,000万円、支店ごとに500万円。', fig2], ['A社は供託所に1,000万円、B社は保証協会に60万円', fig7]];
 const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /* 横に動かす幅584pxの図を、スマホ幅に収まる形に組み直す。(html, 直した数) */
-export function narrowFigs(html) {
+export function narrowFigs(html, paid = false) {
   let n = 0;
-  for (const [head, fn] of FIG_RULES) {
+  /* paid＝購入ずみの本文（第2回）：有料の図3も組み直す。公開ページ（未登録・登録ずみ）では使わない */
+  const rules = paid ? [FIG_RULES[0], [fig3Data().head, fig3], FIG_RULES[1]] : FIG_RULES;
+  for (const [head, fn] of rules) {
     const re = new RegExp('<svg style="width:584px;max-width:none;height:auto" viewBox="[^"]*" width="100%" role="img" aria-label="(' + escRe(head) + '[^"]*)">.*?\\n    </svg>', 'gs');
     html = html.replace(re, (all, label) => { n += 1; return fn(all, label); });
   }
@@ -114,14 +130,14 @@ export function narrowFigs(html) {
 /* 第2回の図1の灰色の補足を、条件ごとの2行に */
 const CHIP2 = /<div class="chip" style="flex:1\.4">免許から<b class="nw">3か月<\/b>以内に届出がなければ催告。催告が届いて<b class="nw">1か月<\/b>以内になければ、取消しが<b>できる<\/b>（義務ではない）<\/div>/g;
 const CHIP3 = /<div class="chip" style="flex:1\.4">免許から(<b class="nw rs"[^>]*>3か月<\/b>)以内に届出がなければ催告。催告が届いて(<b class="nw rs"[^>]*>1か月<\/b>)以内になければ、取消しが(<b class="rs"[^>]*>できる<\/b>)（義務ではない）<\/div>/g;
-function ep2Chip(html) {
+export function ep2Chip(html) {
   html = html.replace(CHIP2, () => '<div class="chip" style="flex:1.4"><div><span class="nw">免許から3か月以内に届出がなければ</span></div><div><span class="nw">→ <b>催告</b></span></div><div><span class="nw">催告から1か月以内になければ</span></div><div><span class="nw">→ <span class="nw">取消しが<b>できる</b></span>（義務ではない）</span></div></div>');
   html = html.replace(CHIP3, (m, a, b, c) => '<div class="chip" style="flex:1.4"><div><span class="nw">免許から' + a + '以内に届出がなければ</span></div><div><span class="nw">→ 催告</span></div><div><span class="nw">催告から' + b + '以内になければ</span></div><div><span class="nw">→ 取消しが' + c + '（義務ではない）</span></div></div>');
   return html;
 }
 
 /* 第11回の図2の4列の表を価格帯ごとの3段に・図3の棒の上の字に96万円・192万円を足す */
-function kzRebuild(html) {
+export function kzRebuild(html) {
   html = html.replace(/<div class="kz">\s*(.*?)\n    <\/div>\n  <\/figure>/gs, (all, inner) => {
     const rows = [...inner.matchAll(/<div>([^<]*?)<small>([^<]*)<\/small><\/div><div>(.*?)<\/div><div class="g">(.*?)<\/div><div class="g">(.*?)<\/div>/gs)];
     if (rows.length !== 3) return all;
@@ -135,14 +151,14 @@ function kzRebuild(html) {
 
 /* ---------- CSS をページに足す ---------- */
 function figCssFor(ep) { return FIG_CSS + '\n/* H12 無料のページの図は丸数字を外す（飛んで見えるため）。題だけで見せる */\n.fig > .cap > .n{display:none}\n.fig > .cap,.page.p2 .fig > .cap{padding-left:0 !important;min-height:0}\n' + (ep === 2 ? EP2_FIG_CSS : ''); }
-function styleAdd(html, markerAfter, css) {
+export function styleAdd(html, markerAfter, css) {
   const i = html.indexOf(markerAfter);
   if (i < 0) throw new Error('ep-kaizen: 目印が無い ' + markerAfter);
   const j = html.indexOf('</style>', i);
   if (j < 0) throw new Error('ep-kaizen: </style> が無い');
   return html.slice(0, j) + css + html.slice(j);
 }
-function addHeadBody(html, css, js) {
+export function addHeadBody(html, css, js) {
   html = rep(html, '</head>', '<style id="kaizen">' + css + '</style>\n</head>');
   html = rep(html, '</body>', '<script id="kaizen">\n' + js + '\n</script>\n</body>');
   return html;
@@ -264,6 +280,12 @@ function patchIndex(html, n, ctx) {
 export function kaizenIndex(html, n, ctx) {
   if (n === 1) return kaizenIndex1(html);
   html = patchIndex(html, n, ctx);
+  if (ctx.kzText) {
+    // やさしいテキストの改善版（ep-kaizen-text.mjs）を使う回：購入ずみの本文を text-view.kz で見せる。帯まわりの動き（KZ_JS）は window.__kzText が立つ回だけ
+    const LOAD_OLD = "return Promise.all([loadCss('/ep/_shared/text-view.css'), loadScript('/ep/_shared/text-view.js')])";
+    const LOAD_NEW = "window.__kzText = true; return Promise.all([loadCss('/ep/_shared/text-view.kz.css'), loadScript('/ep/_shared/text-view.kz.js')])";
+    html = rep(html, LOAD_OLD, LOAD_NEW);
+  }
   html = styleAdd(html, '<template id="nk-fig1">', figCssFor(n));
   html = narrowFigs(html)[0];
   html = ep2Chip(html);

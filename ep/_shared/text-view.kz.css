@@ -1,0 +1,99 @@
+/* 自動生成：liff-test/scripts/build-ep1-text.mjs（正本は liff-test/ep1-3dan.html と、見本ページと同じ部品）。直さない。
+   やさしいテキスト購入者の見え方のCSS（上の近道・赤シートの帯・印刷用ボタン）。有料の中身は入れない。 */
+:root{--navh:48px}
+.jump{position:sticky;top:0;z-index:30;box-sizing:border-box;height:var(--navh);margin-left:-16px;margin-right:-16px;padding:4px 16px;display:flex;align-items:center;gap:6px;background:var(--bg);border-bottom:1px solid var(--line)}
+.jb{flex:1 1 0;min-width:0;text-align:center;font-size:14px;font-weight:700;line-height:1.4;color:var(--ink);background:#fff;border:1.5px solid var(--sky);border-radius:999px;padding:0 4px;min-height:40px;display:flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+.jb:active{background:var(--soft)}
+.jb:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+@media (min-width:820px){.jump{margin-left:-32px;margin-right:-32px;padding:4px 32px}}
+.is-buyer .tcard,.is-buyer .past.txt,.is-buyer #zukai,.is-buyer #maru{display:none}
+.thost{display:block}
+.textwrap{display:flex;flex-direction:column;gap:12px}
+
+.sbar2{position:sticky;top:var(--navh);z-index:20;box-sizing:border-box;height:36px;display:flex;align-items:center;flex-wrap:nowrap;gap:10px;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:0 16px}
+/* 赤シートのスイッチ（左右にずらす形）。右＝オン（赤）、左＝オフ。押せる範囲は見た目より少し広い */
+.sb2{appearance:none;-webkit-appearance:none;position:relative;box-sizing:border-box;width:40px;height:22px;padding:0;margin:0;border:0;border-radius:999px;background:#CDD2D7;cursor:pointer;flex:0 0 auto;transition:background-color .18s;-webkit-tap-highlight-color:transparent}
+.sb2::before{content:"";position:absolute;left:-8px;right:-8px;top:-7px;bottom:-7px}
+.sb2 .sw-k{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(20,27,33,.3);transition:transform .18s}
+.sb2[aria-checked="true"]{background:var(--sheet)}
+.sb2[aria-checked="true"] .sw-k{transform:translateX(18px)}
+@media (prefers-reduced-motion:reduce){.sb2,.sb2 .sw-k{transition:none}}
+.sb2-lab{font-size:13px;font-weight:700;color:var(--sheet);white-space:nowrap;flex:0 0 auto;cursor:pointer}
+.sb2-cnt{margin-left:auto;font-size:12px;font-weight:700;line-height:1.3;color:var(--sheet);white-space:nowrap;flex:0 0 auto}
+.sb2-cnt.is-note{font-size:11px;font-weight:700;line-height:1.3;text-align:right;white-space:normal;flex:0 1 auto;min-width:0}
+.sb2-cnt.is-note .nk{display:inline-block}
+.shint{margin:0;font-size:14px;line-height:1.7;color:#4F5963}
+.pdfrow{display:block;margin:4px 0 0;text-align:center}
+.pdfbtn{display:inline-block;box-sizing:border-box;min-height:44px;line-height:1.4;padding:10px 20px;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none}
+@media (min-width:820px){.sbar2{margin:0 -32px;padding:0 32px}}
+.sb2:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.is-buyer .only-a,.is-buyer .line-card{display:none !important}
+
+/* ===== 改善版（試し）：やさしいテキストの画面（購入ずみ・見本）===== */
+/* R9 見出しが上の固定の帯に隠れない：帯の実際の高さ＋20px（高さは動きの側が --kz-sm に入れる） */
+#text1,#text2,#numbers,#honban,#point,.qset,.sec{scroll-margin-top:var(--kz-sm,100px)}
+.is-buyer #text1,.is-buyer #text2,.is-buyer #numbers,.is-buyer #honban,.is-buyer .qset{scroll-margin-top:var(--kz-sm,100px)}
+/* R24 上の帯は1段：前半｜後半｜過去問1選＋右端に赤シートのスイッチ。帯の下の細い1行は、赤シートがかかっている間だけ */
+.jump.kz-withsw{gap:4px}
+.jump.kz-withsw .jb{flex:1 1 auto;font-size:13px;padding:0 6px;min-width:0}
+.jump .sb2-lab{font-size:12px;margin-left:8px;flex:0 0 7em;width:7em;text-align:right;white-space:nowrap}
+.jump .sb2{margin-left:0}
+.sbar2{height:auto;min-height:26px;padding-top:2px;padding-bottom:2px;background:#EAF6F9;border-bottom:0;padding:0 16px;justify-content:center;gap:0}
+.sbar2 .sb2-cnt{margin:0;flex:1 0 100%;font-size:min(14px,3.3vw);line-height:1.5;font-weight:700;color:#3D444C;white-space:nowrap;text-align:left}
+.shint > span:first-child{display:none}
+/* K10 帯の下：2行の間4px・下に6pxと細い下線 */
+.sbar2:not(:has(.sb2-cnt.is-note)){padding-bottom:6px !important;border-bottom:1px solid #B9D3DA}
+.sbar2:not(:has(.sb2-cnt.is-note)) .sb2-cnt{margin-top:4px}
+/* K13 過去問1選の頭は、帯の下20〜32pxから */
+#honban,.is-buyer #honban{scroll-margin-top:var(--kz-smh,100px) !important}
+.sbar2.kz-off{visibility:hidden}
+.sbar2:has(.sb2-cnt:empty):not(:has(.kz-numlink)){display:none}
+.sbar2{flex-wrap:wrap;justify-content:flex-start;column-gap:16px;row-gap:0}
+.shint{display:none !important}
+.sbar2 .kz-sh{display:none;font-size:12px;line-height:1.5;color:#4F5963;margin-left:auto;white-space:nowrap}
+/* 帯が3行になるので、一言は帯に出さない */
+.sbar2:has(.sb2-cnt.is-note){position:static;height:auto;background:none;justify-content:space-between;align-items:center;padding:0 16px}
+.sbar2 .sb2-cnt.is-note{font-size:12px;font-weight:400;line-height:1.5;color:#4F5963;text-align:right;white-space:normal}
+.jb .jn{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.jump .jb.is-cur{background:#E3F8FC;border:2px solid #0A6477;color:#0A6477;font-weight:900;box-shadow:none}
+/* G19 予告の行の左に「今回の数字へ」／購入ずみは右上に「印刷用PDF」 */
+.sbar2 .kz-pdf2{display:none;font-size:14px;font-weight:700;color:#0A6477;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sbar2 .kz-pdf2{display:inline-block}
+.sbar2:has(.sb2-cnt.is-note){flex-wrap:wrap;row-gap:0;justify-content:flex-start}
+.sbar2 .sb2-cnt.is-note{flex:1 0 100%;text-align:right}
+.sbar2 .kz-numlink{display:none;font-size:14px;font-weight:700;color:#0A6477;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sbar2 .kz-numlink{display:inline-block}
+.top .kz-pdf{margin-left:auto;margin-right:8px;font-size:12px;font-weight:700;color:#0A6477;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.is-buyer .top .smp{margin-left:0;white-space:nowrap}
+.is-buyer .page>.top{flex-wrap:nowrap;gap:6px}
+.is-buyer .page>.top>span:first-child{flex:1 1 auto;min-width:0;font-size:14px}
+.is-buyer .top .smp{font-size:12px;padding:1px 8px}
+/* G21 見本の表の見出しは折り返さない */
+.tt th{white-space:nowrap}
+/* B7 重なった「今日のポイント」2枚は出さない */
+#point{display:none}
+/* C2 買った人の見え方では、過去問1選の下の「第1回の見本」の箱ごと出さない／C3 見出しの丸数字は外す */
+.is-buyer .tbox{display:none}
+.is-buyer #honban>.sec-h::before{display:none}
+.is-buyer #honban>.sec-h{gap:0}
+/* R23 印刷用のA4版は、購入ずみではメニューの1か所だけ */
+.is-buyer .pdfrow{display:none}
+/* R25 購入ずみの頭：音声の所を低く */
+.is-buyer .page>.listen{min-height:40px;padding:6px 16px;margin-top:8px;font-size:15px}
+.is-buyer .page>.oapps{margin:4px 0 0;font-size:13px;line-height:1.5}
+/* R6 ボタンの色：濃い青緑の塗り＋白い字は「LINEで受け取る」「購入する」だけ。「後半の3問も解く」は淡い水色＋濃い青緑の枠 */
+.page .line-inv a.lbtn{background:#E3F8FC;color:var(--ink);border:2px solid var(--ink);font-weight:900;box-shadow:none}
+.hrow[hidden]{display:none}
+/* M4 赤シート中の上の固定の帯を 92px 以内に：1段目（節・赤シートを外す）48px／2段目 左＝今回の数字へ・印刷用PDF、右＝残り○か所／3段目 14px の一言。上の余白は5px（1行のときも） */
+.sbar2{padding-top:5px !important}
+.sbar2:not(:has(.sb2-cnt.is-note)){padding-top:5px !important;padding-bottom:5px !important}
+.sbar2:has(.kz-hint):not(:has(.sb2-cnt.is-note)){padding-bottom:2px !important}
+.sbar2:not(:has(.sb2-cnt.is-note)) .sb2-cnt{display:contents}
+.sbar2 .kz-rest{margin-left:auto;font-size:14px;line-height:19px;font-weight:700;color:#3D444C;white-space:nowrap}
+.sbar2 .kz-hint{flex:1 0 100%;margin-top:3px;font-size:14px;line-height:17px;font-weight:700;color:#3D444C;white-space:nowrap}
+.sbar2 .kz-numlink,.sbar2 .kz-pdf2{line-height:19px;text-underline-offset:2px}
+/* N3 帯は 90px：1段目 44px（ボタンの大きさ・字は同じ）＋ 2・3段目 46px */
+:root{--navh:44px}
+.jump{height:44px !important;padding-top:1px !important;padding-bottom:1px !important}
+.sbar2{top:44px !important}
+.sbar2:not(:has(.sb2-cnt.is-note)){padding-top:4px !important}

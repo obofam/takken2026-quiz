@@ -1931,7 +1931,7 @@ figure.fig{min-width:0}
   }
   function setText(t) { textState = t; render(); }
   function showText(html) {
-    return Promise.all([loadCss('/ep/_shared/text-view.css'), loadScript('/ep/_shared/text-view.js')]).then(function () {
+    window.__kzText = true; return Promise.all([loadCss('/ep/_shared/text-view.kz.css'), loadScript('/ep/_shared/text-view.kz.js')]).then(function () {
       if (!window.TakkenTextView) { throw new Error('テキストの表示の部品が動かない'); }
       /* 今日のポイント・過去問1選の差し込み（LINE・メールの見え方と同じ続き）がまだなら、先に入れる。入れられなくても、テキストは出す */
       return fullShown ? null : showFull().catch(function (e) { warn(e); lastErr = e; });

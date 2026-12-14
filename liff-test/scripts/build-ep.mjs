@@ -22,6 +22,7 @@ import { applyUriba } from './uriba-switch.mjs';
 import { loadEpisodes } from './build-ep-yokoku.mjs';
 import { EP1_CSS_TAIL, ep1FixPage2, ep1WrapTm } from './ep-legacy.mjs';
 import { kaizenIndex, kaizenTsuzuki, kaizenLineFullJs } from './ep-kaizen.mjs';
+import { kaizenTextBody, kaizenSample, kaizenViewCss, kaizenViewJs, KAIZEN_TEXT_EPS } from './ep-kaizen-text.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const TEST_ROOT = path.resolve(HERE, '..');
@@ -1258,25 +1259,31 @@ export function buildEp(ep, release, shared, opts = {}) {
     const base = mode === 'prod' ? '' : 'liff-test/';
     /* 図解と3問の改善版（scripts/ep-kaizen.mjs）。試し用には当てる。本番に当てるのは ep-config.mjs の KAIZEN_PROD を true にしたとき */
     const kz = mode === 'test' || CFG.KAIZEN_PROD;
-    const outIndex = kz ? kaizenIndex(pages.index, ep, { tsuzuki: ex.html, lineJs: pages.lineFullJs }) : pages.index;
-    const outTsuzuki = kz ? kaizenTsuzuki(ex.html, ep, mode === 'test' ? '' : CFG.SITE) : ex.html;
-    const outLineJs = kz ? kaizenLineFullJs(pages.lineFullJs, ep) : pages.lineFullJs;
+    /* やさしいテキストの改善版（scripts/ep-kaizen-text.mjs）：定義のある回（第2回・第11回）だけ。試し用には常に、本番は KAIZEN_TEXT_PROD のとき */
+    const kzt = (mode === 'test' || CFG.KAIZEN_TEXT_PROD) && KAIZEN_TEXT_EPS.includes(ep);
+    const outText = kzt ? text.jsModule.slice(0, text.jsModule.indexOf('module.exports = ') + 17) + JSON.stringify(kaizenTextBody(text.html, ep)) + ';\n' : text.jsModule;
+    /* 試し用には見本ページ（ep/1/text）を置かないので、「第1回の見本を見る」は本番の住所を指す。本番の出力は /ep/1/text のまま */
+    const toProdSample = x => (mode === 'test' ? x.split('href="/ep/1/text"').join('href="' + CFG.SITE + '/ep/1/text"') : x);
+    const outIndex0 = kz ? kaizenIndex(pages.index, ep, { tsuzuki: ex.html, lineJs: pages.lineFullJs, kzText: kzt }) : pages.index;
+    const outTsuzuki0 = kz ? kaizenTsuzuki(ex.html, ep, mode === 'test' ? '' : CFG.SITE) : ex.html;
+    const outLineJs0 = kz ? kaizenLineFullJs(pages.lineFullJs, ep) : pages.lineFullJs;
+    const outIndex = toProdSample(outIndex0), outTsuzuki = toProdSample(outTsuzuki0), outLineJs = toProdSample(outLineJs0);
     files.push(
       { rel: `${base}ep/${ep}/index.html`, data: outIndex },
       { rel: `${base}ep/${ep}/line-full.html`, data: pages.lineFullHtml },
       { rel: `${base}ep/${ep}/line-full.js`, data: outLineJs },
       { rel: `${base}ep/${ep}/tsuzuki.html`, data: outTsuzuki },
-      { rel: `${base}api/_ep-text/ep${ep}.js`, data: text.jsModule, secret: true },
+      { rel: `${base}api/_ep-text/ep${ep}.js`, data: outText, secret: true },
       { rel: `${base}api/_ep-text/ep${ep}.pdf`, data: pdf, secret: true },
       { rel: `${base}api/_ep-text/ep${ep}.meta.json`, data: meta, secret: true },
     );
   }
   if (ep === 1) {
-    if (inProd && !opts.shisaku) files.push({ rel: 'ep/1/text/index.html', data: buildSample(m, text, byMode.prod, shared).samplePage });
+    if (inProd && !opts.shisaku) files.push({ rel: 'ep/1/text/index.html', data: (CFG.KAIZEN_TEXT_PROD && !opts.plainSample ? kaizenSample : (x => x))(buildSample(m, text, byMode.prod, shared).samplePage) });
   }
   const report = {
     ep, sub: m.json.sub, prod: inProd,
-    figs: ex.counts, figTotal: m.json.figures.length, rs: text.rs, rsTotal: text.rs.reduce((a, b) => a + b, 0),
+    figs: ex.counts, figTotal: m.json.figures.length, rs: text.rs, rsTotal: KAIZEN_TEXT_EPS.includes(ep) ? (kaizenTextBody(text.html, ep).match(/class="[^"]*\brs\b/g) || []).length : text.rs.reduce((a, b) => a + b, 0),
     numbers: m.json.numbers.length, points: m.json.points.length, leakChecked: checked,
     pdfNote: m.json.files.pdf,
     note: text.note,
@@ -1313,7 +1320,13 @@ export function sharedFiles(shared, opts = {}) {
     { rel: 'ep/_shared/text-view.css', data: shared.viewCssOut, prodOnly: true },
     { rel: 'liff-test/ep/_shared/text-view.js', data: shared.viewJsOut },
     { rel: 'liff-test/ep/_shared/text-view.css', data: shared.viewCssOut },
-  ].filter(f => !(opts.shisaku && f.prodOnly));
+    /* やさしいテキストの改善版の部品（text-view の本体は変えない。第2回・第11回の画面だけが読む）。有料の本文は入っていない */
+    { rel: 'ep/_shared/text-view.kz.js', data: kaizenViewJs(shared.viewJsOut), prodOnly: true, kzProd: true },
+    { rel: 'ep/_shared/text-view.kz.css', data: kaizenViewCss(shared.viewCssOut), prodOnly: true, kzProd: true },
+    { rel: 'liff-test/ep/_shared/text-view.kz.js', data: kaizenViewJs(shared.viewJsOut) },
+    { rel: 'liff-test/ep/_shared/text-view.kz.css', data: kaizenViewCss(shared.viewCssOut) },
+  ].filter(f => !(opts.shisaku && f.prodOnly)).filter(f => !(f.kzProd && !CFG.KAIZEN_TEXT_PROD))
+    .map(f => { if (/text-view\.kz\./.test(f.rel) && (/class="[^"]*\brs\b|role="button"|_ep-text|api\/ep-text|駆け込み廃業/.test(f.data))) throw new Error('改善版の共通の部品に有料の中身が入っている: ' + f.rel); return f; });
 }
 
 export function parseEps(arg) {
