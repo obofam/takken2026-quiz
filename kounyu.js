@@ -67,6 +67,10 @@
   if(typeof document==='undefined')return core;
   const $=id=>document.getElementById(id);
   const qs=new URLSearchParams(location.search);
+  // クーポン（?code=LINE500）。ログインで行き来しても消えないように、このブラウザに預かる。効くかどうかはサーバー（/api/checkout）が Stripe で確かめる。買えたら消す。
+  const COUPON_KEY='takken2027-coupon';
+  let coupon=null;
+  try{const c=qs.get('code');if(c&&/^[A-Za-z0-9]{3,20}$/.test(c))localStorage.setItem(COUPON_KEY,c.toUpperCase());coupon=localStorage.getItem(COUPON_KEY);}catch(_){}
   const S={data:null,failed:false,loaded:false,checkout:qs.get('checkout'),verify:null,boughtNow:false,buyError:false,busy:false};
   if(S.checkout==='ok')S.verify='checking';
 
@@ -114,6 +118,7 @@
         row.appendChild(am);pc.appendChild(row);
       }else pc.appendChild(am);
       if(v.price.note)pc.appendChild(txt('p','price-note',v.price.note));
+      if(coupon&&v.button)pc.appendChild(txt('p','price-note','クーポン（'+coupon+'）は、期限内ならお支払いの画面で引かれます。'));
       const ul=txt('ul','notes','');v.price.lines.forEach(t=>ul.appendChild(txt('li','',t)));pc.appendChild(ul);
       if(v.button==='login'){
         pc.appendChild(link('btn primary block',v.login,'ログインして購入する'));
@@ -148,7 +153,7 @@
     const fail=()=>{S.busy=false;S.buyError=true;render();};
     getJson('/api/session').then(s=>{
       if(s.status===401||!s.json.userId){location.href=loginPath(location.hostname);return;}
-      return getJson('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Mimiobo-User':s.json.userId},body:JSON.stringify({product:PRODUCT})}).then(r=>{
+      return getJson('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Mimiobo-User':s.json.userId},body:JSON.stringify(coupon?{product:PRODUCT,code:coupon}:{product:PRODUCT})}).then(r=>{
         if(r.status===200&&r.json.url){location.href=r.json.url;return;}
         if(r.status===401){location.href=loginPath(location.hostname);return;}
         if(r.status===409){S.busy=false;S.boughtNow=true;render();return;}
@@ -160,6 +165,7 @@
   function verifyLoop(tries){
     if(isOwned()){
       S.verify='ok';
+      try{localStorage.removeItem(COUPON_KEY);}catch(_){}coupon=null;
       try{const u=new URL(location.href);u.searchParams.delete('checkout');u.searchParams.delete('product');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);}catch(_){}
       render();return;
     }
