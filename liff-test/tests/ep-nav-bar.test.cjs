@@ -20,11 +20,13 @@ test('nav bar: episode 3 has prev=2 and next=4 with links, open dates and umami 
   assert.match(b,/<a class="enb next" href="\/ep\/4" data-ep="4" data-umami-event="ep-nav" data-umami-event-to="next" data-umami-event-ep="3">第4回/);
   assert.doesNotMatch(b,/data-open=/);
   assert.match(b,/<button type="button" class="enb top" id="navTop" data-umami-event="ep-nav" data-umami-event-to="top" data-umami-event-ep="3">上に戻る<\/button>/);
-  assert.match(b,/<a class="enb top latest" id="navLatest" href="\/ep\/3" style="display:none" data-cur="3" data-eps="1:0,2:20270112,3:20270118,4:20270125[^"]*" data-umami-event="ep-nav" data-umami-event-to="latest" data-umami-event-ep="3">最新回へ<\/a>/);
+  // 改善版（試し用）：「最新回へ」は下の固定バーから、メニューのいちばん上の行（#latestRow）へ移った
+  assert.doesNotMatch(b,/navLatest/);
+  assert.match(trial(3),/<a class="hrow" id="latestRow" hidden href="\/ep\/3" data-cur="3" data-eps="1:0,2:20270112,3:20270118,4:20270125[^"]*" data-umami-event="ep-nav" data-umami-event-to="latest" data-umami-event-ep="3">/);
 });
 test('nav bar: 最新回へ picks the newest open episode by date and hides on that episode',()=>{
   const vm=require('node:vm');
-  const run=(n,today)=>{const b=bar(trial(n));const eps=b.match(/data-eps="([^"]+)"/)[1].split(',').map(x=>x.split(':').map(Number));let k=0;for(const [e,d] of eps)if(d<=today&&e>k)k=e;return k===n?null:k;};
+  const run=(n,today)=>{const b=trial(n);const eps=b.match(/id="(?:latestRow|navLatest)"[^>]*data-eps="([^"]+)"/)[1].split(',').map(x=>x.split(':').map(Number));let k=0;for(const [e,d] of eps)if(d<=today&&e>k)k=e;return k===n?null:k;};
   assert.equal(run(3,20261117),1);
   assert.equal(run(1,20261117),null);
   assert.equal(run(1,20270120),3);
@@ -54,7 +56,7 @@ test('nav bar: also in the production output (same prev/next/data-open, no arrow
   assert.match(tpl,/epnav/);
   for(let n=1;n<=9;n++){
     const bp=bar(prodHtml(n)),bt=bar(trial(n));
-    assert.equal(bp,bt,'ep'+n);// 前後の番号・data-open・ボタンは本番と試し用で同じ（バーの中は日付の比べ方に依らない）
+    const strip=x=>x.replace(/<a class="enb top latest"[\s\S]*?<\/a>/,'');assert.equal(strip(bp),strip(bt),'ep'+n);// 試し用は改善版：「最新回へ」はメニューの行へ移った（本番は KAIZEN_PROD=true にするまで下のバーに残る）// 前後の番号・data-open・ボタンは本番と試し用で同じ（バーの中は日付の比べ方に依らない）
     assert.doesNotMatch(bp,/[→←›‹▶◀▼▲]/,'ep'+n);
     assert.doesNotMatch(bp,/購入|買|円/,'ep'+n);
   }

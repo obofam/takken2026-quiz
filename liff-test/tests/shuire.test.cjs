@@ -45,7 +45,10 @@ test('shuire build: every episode with data carries r on exactly the listed choi
       assert.doesNotMatch(read(path.join(root,'ep',String(n),'index.html')),/sh-mk|sh-g/,'第'+n+'回');
     }
     // 本番にも試し用と同じ朱入れ
-    assert.equal(read(path.join(prod,'ep',String(n),'line-full.js')),js,'第'+n+'回 本番の過去問＝試し用');
+    // 試し用は改善版（scripts/ep-kaizen.mjs）。本番は KAIZEN_PROD=true にするまで古い形＝試し用から改善版を引いた形と同じであること
+    const prodJs=read(path.join(prod,'ep',String(n),'line-full.js'));
+    const K=await import(require('node:url').pathToFileURL(path.join(root,'scripts/ep-kaizen.mjs')).href);
+    assert.equal(prodJs===js?prodJs:K.kaizenLineFullJs(prodJs,n),js,'第'+n+'回 本番の過去問＝試し用');
     assert.equal(/sh-mk/.test(read(path.join(prod,'ep',String(n),'index.html'))),!!data[String(n)],'第'+n+'回 本番のCSS');
   }
 });
@@ -184,7 +187,7 @@ test('kk ○×: nothing before answering; shown on answer for every choice by it
   assert.equal((js.match(/shuire\(true\)/g)||[]).length,1);assert.equal((js.match(/shuire\(false\)/g)||[]).length,1);
   assert.match(js,/res\.hidden = false; shuire\(true\);/);
   // 解説の行（.kk-lines）には付けない
-  const lines=js.match(/var lines = k\.lines\.map[\s\S]*?\.join\(''\);/)[0];
+  const lines=js.match(/var lines = k\.lines[\s\S]*?\.join\(''\);/)[0];// 改善版は filter(...).map(liOf) になった
   assert.doesNotMatch(lines,/kk-jg|kk-no/);
   assert.match(js,/box\.querySelectorAll\('\.kk-item > \.kk-mark'\)/);
   // 動き：on で ok=true は○・false は×＋見えない字、off で番号だけに戻る

@@ -622,22 +622,229 @@ body{padding-bottom:calc(44px + env(safe-area-inset-bottom))}
   .line-card>p:first-of-type .nk:nth-child(5),.line-card>p:first-of-type .nk:nth-child(6){font-size:16px}
 }
 </style>
+<style id="kaizen">
+/* R7 登録ずみの画面だけの注記（既存の注記と同じ14px・色・左寄せ） */
+.reg-note{display:none;font-size:14px;line-height:1.65;color:#3D444C;text-align:left;margin:6px 0 4px}
+body.is-friend:not(.is-buyer) .reg-note{display:block}
+/* ===== 改善版（試し）：図解と3問のページ ===== */
+/* A1 上の帯：不透明の白＋下に細い線。いま見ている節を強調 */
+.jump{background:#fff;border-bottom:1px solid #C6DCE3}
+.jb.is-cur{background:var(--soft);color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+/* A2 いちばん上：音声番組＝白地＋水色の枠＋再生の印。上の箱まわりの余白を詰める */
+.listen{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:var(--ink);border:2px solid var(--sky);padding:9px 16px}
+.listen svg{flex:none;width:18px;height:18px}
+.page>.title{margin-top:8px}
+.page>.listen{margin-top:10px}
+.page>.oapps{margin-top:2px}
+/* A4 ○×の記号：同じ線の太さ・同じ色の丸とバツ */
+.oxg{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;margin:0 .04em}
+.sec-h .oxg{width:1.1em;height:1.1em}
+.jb .oxg{width:1.05em;height:1.05em}
+/* R1・R2 登録の箱（図の下・過去問1選）：中身を見せて、LINE＝濃い塗り／メール＝白地＋枠 */
+.page .next-box.only-a{background:#fff;border:1.5px solid #BFE3EC;border-radius:14px;padding:14px 14px 10px;text-align:left}
+.page>#honban .next-box.only-a{background:var(--soft);border:0;padding:16px 14px 10px}
+.page .next-box p.rg-src,.page .next-box p.rg-h{text-align:left}
+.rg-src{margin:0 0 10px;font-size:14.5px;line-height:1.7;font-weight:700;color:var(--text)}
+.rg-sub{margin:0 0 8px;font-size:12.5px;line-height:1.5;color:#4F5963}
+.page .next-box p.rg-sub{text-align:left}
+.rg-h{margin:0 0 6px;font-size:14px;line-height:1.5;font-weight:900;color:var(--ink)}
+.rg-list{list-style:none;margin:0 0 12px;padding:0}
+.rg-list li{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:14px;line-height:1.65;color:var(--text)}
+.rg-list li svg{flex:none;width:15px;height:15px;margin-top:4px;color:var(--ink)}
+.rg-list li span{min-width:0}
+.rg-same{margin:8px 0 0;font-size:12px;line-height:1.6;color:#4F5963;text-align:center}
+.page .next-box .lbtns{margin-top:0}
+.page .next-box .lbtns a[data-umami-event="ep-line"]{background:var(--ink);color:#fff}
+.page .next-box .lbtns a[data-umami-event="ep-mail"]{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+#zukai-next>p.login-line,.page>#honban .next-box .login-line{display:block;margin:4px 0 0;text-align:center;font-size:13px}
+.jtag{margin-left:4px;font-size:10px;font-weight:700;line-height:1;padding:2px 4px;border:1px solid var(--ink);border-radius:6px;color:var(--ink);background:#fff;white-space:nowrap}
+#kirokuBox{display:none !important}
+/* S1 3問のあと・未登録：淡い地の小さい1枚 */
+#oxRoad{background:#F3FAFC;border-radius:12px;padding:8px 14px;margin:12px 0 24px}
+#zukai-next>p.rg-same{text-align:center}
+#oxRoad .nxs{margin:0}
+#oxRoad .nxl{display:block;padding:8px 0}
+#oxRoad .nxl.nxl-rec{display:inline;padding:0;margin-left:6px}
+.nbk{white-space:nowrap}
+.rg-src{white-space:nowrap}
+
+.kz-qhint{margin:-2px 0 8px;font-size:13px;line-height:1.5;color:#4F5963}
+.hrow[hidden]{display:none}
+.page .line-inv a.lbtn{background:#E3F8FC;color:var(--ink);border:2px solid var(--ink);font-weight:900;box-shadow:none}
+#zukai,#maru,#honban,.qset{scroll-margin-top:var(--kz-sm,72px)}
+.epnav .enb{font-size:14px}
+
+/* ===== 改善版4：未登録・3問のあと・登録ずみ ===== */
+/* G1 ページの頭：音声のボタンは高さ40px（購入ずみと同じ形）／題の下の小さい登録リンク */
+.page>.listen{min-height:40px;padding:6px 16px;margin-top:8px;font-size:15px}
+.page>.oapps{margin:4px 0 0;font-size:13px;line-height:1.5}
+.reg-top{margin:8px 0 0;font-size:15px;font-weight:900;line-height:1.5}
+.reg-top .rt1{display:block;font-size:15px;font-weight:500;color:var(--text)}
+.reg-top a{display:inline-flex;align-items:center;min-height:36px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.top-login a{font-size:13px}
+/* G2 図の下の登録の囲み：図1の枠と区切る */
+#zukai-next{background:#F3FAFC !important;border:0 !important;border-top:1px solid #BFE3EC !important;border-radius:12px;margin-top:20px}
+.page .next-box p.rg-h1{font-size:17px;font-weight:900;line-height:1.5;color:var(--ink);margin:0 0 4px}
+/* H2 未登録の頭の音声：枠なしの文字リンク1行 */
+.qres .zk{display:none}
+body.is-friend .qres .zk,body.is-buyer .qres .zk{display:block}
+.aud{margin:8px 0 0;font-size:14px;line-height:1.7;color:#3D444C;text-align:left}
+.aud .aud-l,.aud .aud-k{display:block}
+.aud .aud-k{white-space:nowrap;font-size:min(14px,3.6vw)}
+body.is-friend:not(.is-buyer) .aud{display:none}
+.jb .jn{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+body.is-buyer .page>.listen,body.is-buyer .page>.oapps{display:none}
+.pnote.haishin{text-align:left;padding:0}
+.aud a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+body:not(.is-friend) .page>.listen,body:not(.is-friend) .page>.oapps{display:none}
+body:not(.is-friend):not(.is-buyer) .pnote.haishin{margin:0;font-size:12.5px;line-height:1.5}
+/* H3 登録の囲みの内側の余白16px・ボタンの下の字との間10px */
+.page .next-box.only-a{padding:16px !important}
+.page .next-box .rg-same{margin-top:10px}
+.page .next-box p.rg-src2{text-align:left}
+.rg-src2{margin:2px 0 0;font-size:15px;font-weight:900;color:var(--text)}
+.rg-list2 li{font-size:13.5px;color:#4F5963}
+.page .next-box .rg-same{font-size:14px}
+.page .next-box .login-line,#zukai-next>p.login-line,.page>#honban .next-box .login-line{font-size:15px}
+.page .next-box .login-line a{display:inline-block;padding:8px 0}
+.rg-sub.rg-sub2{font-size:13px;font-weight:900;color:var(--ink);margin:8px 0 4px}
+/* H8 登録ずみの「後半の3問も解く」は濃い青緑の塗り＋白字 */
+body.is-friend .page .line-inv a.lbtn,body.is-buyer .page .line-inv a.lbtn{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* H11 1問まちがいの細い案内 */
+.tnote{display:block;padding:10px 14px}
+.tnote .tn-h{display:block;font-size:15px;font-weight:900;color:var(--text)}
+.tnote .tn-b{display:block;margin-top:2px;font-size:14px;line-height:1.6}
+/* G5 未登録のやさしいテキストの1枚は小さく */
+.tsmall{margin-top:28px;padding:0 4px}
+.tsmall .ts-t{margin:0;font-size:16px;font-weight:900;color:var(--text)}
+.tsmall .ts-d{margin:2px 0 0;font-size:14px;line-height:1.6;color:#3D444C}
+.tsmall a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+body:not(.is-friend):not(.is-buyer) .tbox{display:none}
+/* G6 3問のあと・未登録の記録の1枚／「後半の3問も解く」は白地＋枠（登録ずみは今の淡い水色のまま） */
+#oxRoad .ox-h{margin:0;font-size:17px;font-weight:900;line-height:1.5;color:var(--text)}
+#oxRoad .ox-s{margin:2px 0 8px;font-size:15px;line-height:1.6;color:#3D444C}
+#oxRoad .ox-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 22px;background:var(--ink);color:#fff;border-radius:999px;font-weight:900;font-size:15px;text-decoration:none}
+#oxRoad .nxl{display:block;margin-top:6px}
+#oxRoad .lbtns a.lbtn{display:flex}
+#oxRoad .lbtns a[data-umami-event="ep-line"]{background:var(--ink);color:#fff}
+#oxRoad .lbtns a[data-umami-event="ep-mail"]{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+body:not(.is-friend):not(.is-buyer) .page .line-inv a.lbtn{background:#fff}
+#q1 .score + #oxRoad{margin-top:12px}
+/* G7 登録ずみ：「3問済」＋大きい数字＋進み具合の線 */
+#oxNext{background:#fff;border-radius:12px;padding:10px 14px}
+#oxNext .nxs{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;color:var(--text)}
+#oxNext .oc-l{flex:1 0 100%;font-size:14px;font-weight:700}
+#oxNext .oc-n{font-size:28px;font-weight:900;line-height:1.1;color:var(--ink)}
+#oxNext .oc-t{font-size:14px;color:#4F5963}
+#oxNext .oc-bar{flex:1 0 100%;height:6px;border-radius:3px;background:#E3F8FC;overflow:hidden;margin-top:6px}
+#oxNext .oc-bar i{display:block;height:100%;background:var(--ink)}
+#oxNext #oxNextLink{display:block;margin-top:4px}
+#oxNext #oxNextLink[hidden]{display:none}
+/* G12 今日のポイント：地の文はふつうの太さ */
+.core p{font-weight:500}
+.core p .mk,.core p b{font-weight:900}
+/* A8 いちばん下の登録カードは出さない（配信前の「第1回を見る」だけ残す） */
+.line-card.only-a{background:none;border:0;padding:0;margin-top:0}
+/* A11 フッターは中央ぞろえ */
+.foot{text-align:center}
+/* A12 下の固定バー：押せる高さ44px以上 */
+.epnav .enb{min-height:44px}
+.epnav .enb.top{position:relative;min-height:44px;border:0;padding:0 14px}
+.epnav .enb.top::before{display:none}
+.epnav .enb.top::after{content:"";position:absolute;left:0;right:0;top:5px;bottom:5px;border:1px solid #D9DDE1;border-radius:999px;pointer-events:none}
+/* A13 ○×：選んだ誤答は濃い灰色の枠＋灰色の地、正しい方にライムのチェック。赤は使わない */
+.page .pill.chosen.is-ng:disabled{background:#E6E8EA;border:2px solid #3D444C;color:#3D444C}
+.page .qres .verdict{font-size:17px;color:#1F2A33}
+.page .qres.ng .verdict{color:#3D444C}
+.page .qres.ok .verdict{color:var(--lime-dark)}
+.page .qbtns .pill{position:relative}
+.page .qbtns .pill .sm1{position:absolute;right:12px;top:50%;margin-top:-12px}
+.qres .answer .oxg{width:1em;height:1em;vertical-align:-.15em}
+/* A14 結果の行：「もう一度」を右端へ */
+.page .score .pill.ghost{margin-left:auto}
+/* A15 3問のあと・未登録：記録を残す */
+.nx .nxl-rec{margin-left:8px;font-weight:700}
+/* A17・A18 細い案内の1枚 */
+.gsum .nk,.tnote .nk{display:inline-block}
+.gsum,.tnote{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:14px;line-height:1.65;color:#3D444C}
+.gsum a,.tnote a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tnote{margin-top:12px}
+
+/* A19 過去問1選：選択肢の区切り・答えのチェック・結果・解説 */
+.kk-item{margin:0 0 10px}
+.kk-item + .kk-item{border-top:1px solid #DCE7EB;padding-top:10px}
+.kk-btns .pill{position:relative}
+.kk-btns .pill .kk-chk{position:absolute;right:6px;top:50%;margin-top:-10px;width:20px;height:20px;border-radius:50%;background:#D6F034;color:#4F6300;display:grid;place-items:center}
+.kk-btns .pill.is-answer{border-color:#4F6300;background:#F4FBD2}
+.kk .qres .verdict{font-size:18px;line-height:1.5;color:#1F2A33}
+.kk .qres .vsep{margin:0 .25em;font-weight:400;color:#5A626B}
+.kk .qres.ok .verdict{color:#1F2A33}
+.kk-lines li.kk-hit{background:#fff;border:1px solid #BFD4DA;border-radius:8px;padding:6px 8px;margin-left:-8px;margin-right:-8px}
+.kk-more{margin:6px 0 0}
+.kk-more summary{display:flex;align-items:center;min-height:44px;color:var(--ink,#0A6477);font-weight:700;font-size:14px;cursor:pointer}
+.kk-more summary::marker{color:var(--ink,#0A6477)}
+.kk-law{font-size:13px;color:#4F5963}
+.kk-law-b{display:block;margin-top:3px;margin-left:-.5em;font-size:13px;line-height:1.5}
+.kk-concl{font-weight:900}
+.kk-sub{display:block;font-size:14px;font-weight:900;line-height:1.5;color:#0A6477;margin-bottom:1px}
+.kk-sub.you{color:#3D444C}
+/* R13 過去問1選の選択肢・解説は、文節の折り返しをやめてふつうの折り返し（行の右がそろう） */
+.kk,.kk *{word-break:normal;overflow-wrap:break-word;text-wrap:wrap}
+/* R14 答えたあと：結果の行に左の太い線／選んだ誤答は灰色の枠＋×／解説の正答の肢に「正答」の札 */
+.kk .qres .verdict{border-left:5px solid #3D444C;padding-left:10px}
+.kk .qres.ok .verdict{border-left-color:#D6F034}
+.kk-btns .pill.chosen.is-wrong,.kk-btns .pill.chosen.is-wrong:disabled{border:2px solid #5A626B;background:#EEF0F2;color:#3D444C}
+.kk-btns .pill .kk-x{position:absolute;right:6px;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:50%;background:#5A626B;color:#fff;display:grid;place-items:center}
+.kk-lines .kk-mark{flex:0 0 1.2em;min-width:0}
+
+/* G9 問い方の太字・回答ボタンの上の1行 */
+.kk-stem b{font-weight:900}
+/* K7 ○×の印は番号の右下に小さく（番号は読める） */
+.kk-no .kk-jg{left:auto !important;top:auto !important;right:-12px !important;bottom:-7px !important;transform:none !important;width:15px !important;height:15px !important;z-index:1}
+.kk-no .kk-jg-o{border-width:2px}
+.kk-no .kk-jg-x{width:14px !important;height:14px !important}
+.kk-no .kk-jg-x::before,.kk-no .kk-jg-x::after{height:2px;margin-top:-1px}
+/* K8 */
+.kk-onair-l{border-top:1px solid #D5DBE0;margin-top:12px !important;padding-top:12px}
+.kk-ask{margin:12px 0 0;font-size:13px;line-height:1.5;color:#4F5963}
+/* G10 決め手の印は赤ではなく濃い青緑（赤は赤シートだけの色） */
+.kk-jg-o{border-color:#0A6477 !important}
+.kk-jg-x::before,.kk-jg-x::after{background:#0A6477 !important}
+.kk-item .sh-mk{text-decoration-color:#0A6477 !important}
+.kk-item del{text-decoration-color:#0A6477 !important}
+.kk-item ins{color:#0A6477 !important}
+/* G11 他の肢の解説：行ぜんたいが押せる・開閉の山形 */
+.kk-more summary{list-style:none;justify-content:space-between;padding:0 4px}
+.kk-more summary::-webkit-details-marker{display:none}
+.kk-more summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid #0A6477;border-bottom:2.5px solid #0A6477;transform:rotate(45deg);margin:-4px 6px 0 0}
+.kk-more[open] summary::after{transform:rotate(-135deg);margin:4px 6px 0 0}
+.kk-more .kk-close-t{display:none}
+.kk-more[open] .kk-open-t{display:none}
+.kk-more[open] .kk-close-t{display:inline}
+/* G23 今日の放送のどこで解けるか：1つずつの行 */
+.kk-onair-ls{list-style:none;margin:2px 0 0;padding:0}
+.kk-onair-ls li{display:block;padding-left:1em;text-indent:-1em;font-size:14px;line-height:1.7}
+.kk-onair-ls li::before{content:"・"}
+.kk-badge{display:inline-block;margin-right:6px;vertical-align:1px;font-size:12px;font-weight:900;line-height:1.4;padding:0 7px;border-radius:6px;background:#fff;border:1px solid #0A6477;color:#0A6477}
+</style>
 </head>
 <body>
 <div class="page">
 
-  <div class="top"><span>第11回　2027年3月15日（月）予定</span><span class="smp smp-b">やさしいテキスト</span><span class="top-login only-a">無料ページ（<a href="/login?next=/ep/11" data-umami-event="ep-login" data-umami-event-ep="11">登録済の方はこちら</a>）</span></div>
+  <div class="top"><span>2027年3月15日（月）配信予定</span><span class="smp smp-b">やさしいテキスト</span><span class="top-login only-a"><a href="/login?next=/ep/11" data-umami-event="ep-login" data-umami-event-ep="11">登録済の方はこちら</a></span></div>
   <div class="title">
     <div class="row"><span class="no">第11回</span><h1>3,000万円の家、<br>報酬はいくら？</h1></div>
     <div class="side">報酬額の制限</div>
   </div>
-  <a class="listen" href="https://open.spotify.com/show/4UjPh6TOoRFcVUATL9IiE1?si=YPUXM29jTiGEwx5IO0ovFQ" target="_blank" rel="noopener" data-umami-event="ep-spotify-show" data-umami-event-ep="11">音声番組を聴く（Spotify）</a>
+  <p class="reg-top only-a"><span class="rt1">図解1枚と○×3問は、このまますぐできます。</span><a href="#zukai-next" data-umami-event="ep-top-reg" data-umami-event-ep="11">無料登録で、過去問1選と図解の抜粋 ›</a></p>
+  <p class="aud"><span class="aud-l">▶ 音声番組を聴く：</span><span class="aud-k"><a href="https://open.spotify.com/show/4UjPh6TOoRFcVUATL9IiE1?si=YPUXM29jTiGEwx5IO0ovFQ" target="_blank" rel="noopener" data-umami-event="ep-spotify-show" data-umami-event-ep="11">Spotify</a> / <a href="https://podcasts.apple.com/jp/podcast/id1886337945" target="_blank" rel="noopener" data-umami-event="ep-app" data-umami-event-app="apple">Apple</a> / <a href="https://music.amazon.co.jp/podcasts/79590722-f7ad-462f-bc00-a121b3affb1d" target="_blank" rel="noopener" data-umami-event="ep-app" data-umami-event-app="amazon">Amazon</a> / <a href="https://stand.fm/channels/69b1fa4b75c28fe6990cf326" target="_blank" rel="noopener" data-umami-event="ep-app" data-umami-event-app="standfm">stand.fm</a></span></p>
+  <a class="listen" href="https://open.spotify.com/show/4UjPh6TOoRFcVUATL9IiE1?si=YPUXM29jTiGEwx5IO0ovFQ" target="_blank" rel="noopener" data-umami-event="ep-spotify-show" data-umami-event-ep="11"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>音声番組を聴く（Spotify）</a>
   <p class="oapps">他：<a href="https://podcasts.apple.com/jp/podcast/id1886337945" target="_blank" rel="noopener" data-umami-event="ep-app" data-umami-event-app="apple">Apple</a> / <a href="https://music.amazon.co.jp/podcasts/79590722-f7ad-462f-bc00-a121b3affb1d" target="_blank" rel="noopener" data-umami-event="ep-app" data-umami-event-app="amazon">Amazon</a> / <a href="https://stand.fm/channels/69b1fa4b75c28fe6990cf326" target="_blank" rel="noopener" data-umami-event="ep-app" data-umami-event-app="standfm">stand.fm</a></p>
   <!-- 配信が始まったら（2027年3月15日以降）この注記は要らない。外す -->
-  <p class="pnote haishin"><span class="nk">この回の配信は</span> <span class="nk">2027年3月15日（月）から（予定）。</span><span class="nk">いまは番組のページが開きます。</span></p>
+  <p class="pnote haishin"><span class="nk">配信前は、番組のページが開きます。</span></p>
 
   <nav class="jump" id="jump" aria-label="この回のページの節">
-    <a class="jb" href="#zukai"><span class="jn">1</span>図解</a><a class="jb" href="#maru"><span class="jn">2</span>○×3問</a><a class="jb" href="#honban"><span class="jn">3</span>過去問1選</a>
+    <a class="jb" href="#zukai"><span class="jn">1</span>図解</a><a class="jb" href="#maru"><span class="jn">2</span><span><svg class="oxg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg><svg class="oxg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>3問</span></a><a class="jb" href="#honban"><span class="jn">3</span>過去問1選<span class="jtag only-a">登録</span></a>
   </nav>
 
   <!-- 節1：図解 -->
@@ -645,6 +852,7 @@ body{padding-bottom:calc(44px + env(safe-area-inset-bottom))}
     <h2 class="sec-h">図解</h2>
 <div class="half">
   <div class="half-h">前半　報酬の天井</div>
+  <p class="reg-note">ここの図解は、やさしいテキストからの抜粋です。</p>
 
   <div class="slot" id="slot-core1"></div>
   
@@ -1046,6 +1254,61 @@ figure.fig{min-width:0}
 
 .fig .cmp:has(> .h){grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:3px 8px !important}
 .fig .cmp:has(> .h) > .k{grid-column:1/-1}
+
+/* ===== 改善版（試し）：図の中 ===== */
+/* A3 図の番号：節の番号（濃い丸）と見分けがつくよう、白地＋濃い青緑の線＋一回り小さい丸 */
+.fig > .cap > .n{background:#fff;color:var(--ink);border:1.5px solid var(--ink);width:22px;height:22px;flex:0 0 22px;font-size:12px;line-height:1;top:0}
+/* A5 図の下の灰色の注記：地の字はふつうの太さ、強調の語だけ太字 */
+.chip,.small,.note1{font-weight:500}
+.chip b,.small b,.note1 b{font-weight:900}
+.stp .no{font-size:12px;background:#E3F8FC;color:var(--ink);border:1px solid #9ADDEC;border-radius:6px;padding:0 8px}
+/* A21 第11回の表：右の列が枠にくっつかない */
+.kz{grid-template-columns:minmax(0,1.45fr) minmax(0,1.1fr) minmax(0,.85fr) minmax(0,1.25fr)}
+.kz > div:nth-child(4n){padding-right:12px}
+.kz > div:nth-child(4n+2){padding-right:6px}
+.kz > div:nth-child(4n+3){padding-left:12px;padding-right:2px}
+/* G13 第11回の図3：媒介の帯は50%（左ぞろえ）、代理は100% */
+.fig .brow .bw[style]{display:grid !important;grid-template-columns:1fr 1fr !important}
+.fig .brow .bw > .bar{grid-column:1;width:100%}
+/* G15 図の中の説明の字は14px以上・行間1.6、ふつうの太さ（数字・期限・結論の語だけ太字）。寄り道の本文は絵の下まで横幅を使う */
+.chip,.small,.note1,.pnl .m{font-size:15px;line-height:1.6;font-weight:500}
+/* K3 計算の枠の中の式は16px・行の高さ25px／K9 税込額は少し大きく／K17 図の中の字は14px以上 */
+.stp{font-size:16px;line-height:25px}
+.brow .lb small{font-size:15px;margin-top:4px;white-space:nowrap}
+.cmp .c::before,.cmp .k,.fig .st span{font-size:14px}
+.fig .nl,.brow .lb{font-size:15px}
+.chip b,.small b,.note1 b,.pnl .m b{font-weight:900}
+.aside{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:10px;row-gap:0}
+.aside > div{display:contents}
+.aside svg{grid-column:1;grid-row:1 / 3;width:44px;height:44px;margin-top:2px}
+.aside .l{grid-column:2;grid-row:1;align-self:end}
+.aside h3{grid-column:2;grid-row:2}
+.aside p{grid-column:1 / -1}
+/* G12 今日のポイント：地の文はふつうの太さ、色つきの下線の語だけ太字 */
+.key{font-weight:500}
+.key .l{font-weight:900}
+.key .mk,.key b{font-weight:900}
+/* G14 第11回の図2：価格帯ごとの3段（上＝価格帯と式、下＝例） */
+.kz{display:block !important;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.kz > div.kzr{display:block !important;flex-direction:row !important;padding:8px 12px !important;border:0 !important;border-top:1px solid var(--line) !important}
+.kz > div.kzr:first-child{border-top:0 !important}
+.kz .kzr-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kzr-p{font-size:15px;font-weight:900}
+.kzr-h .f{font-size:17px;font-weight:900;color:var(--ink);white-space:nowrap}
+.kzr-e{margin-top:2px;font-size:14px;line-height:1.6;color:var(--sub);font-weight:700}
+.kzr-e .g{font-size:14px;color:var(--text);font-weight:900}
+.kzr-e .kzr-l{display:block}
+/* R11 第11回の図1：段の中の途中の行はふつうの太さ、結論の式だけ太字 */
+.stp{font-weight:500}
+.stp .h,.stp .res,.stp .res b{font-weight:900}
+/* R17 図の中の札：濃い塗りはボタン専用。札は「淡い水色の地＋濃い青緑の字」、対になる側は「白地＋灰色の枠＋灰色の字」（角丸6px） */
+.fig .pill,.fig .tag{border-radius:6px}
+.fig .pill.ok,.fig .tag.on{background:#E3F8FC;color:var(--ink);border:1px solid #9ADDEC}
+.fig .pill.ng,.fig .tag.off{background:#fff;color:#5A626B;border:1.5px solid #8A949C}
+
+/* H12 無料のページの図は丸数字を外す（飛んで見えるため）。題だけで見せる */
+.fig > .cap > .n{display:none}
+.fig > .cap,.page.p2 .fig > .cap{padding-left:0 !important;min-height:0}
 </style><div class="tx" data-fig="1"><figure class="fig">
     <div class="cap"><span class="n">1</span>計算は3段<span class="capsub">3,000万円の中古マンションを媒介した場合</span></div>
     <div class="steps">
@@ -1063,26 +1326,27 @@ figure.fig{min-width:0}
   </div>
 </div>
 <div class="slot" id="slot-half2"></div>
-<div class="next-box only-a" id="zukai-next"><p class="zn-line"><span class="nk">図解の続きは、</span><span class="nk"><a href="https://lin.ee/q7FbZoo" target="_blank" rel="noopener" data-umami-event="ep-line" data-umami-event-ep="11" data-umami-event-pos="zukai">LINE</a>か<a href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="ep-mail" data-umami-event-ep="11" data-umami-event-pos="zukai">メール</a>でお届けします</span><span class="nk">（無料）。</span></p><p class="login-line"><a href="/login?next=/ep/11" data-umami-event="ep-login" data-umami-event-ep="11">登録済の方はこちら</a></p></div>
+<div class="next-box only-a" id="zukai-next"><p class="rg-h rg-h1">無料登録で、過去問1選と図解の抜粋</p><p class="rg-sub"><span class="nk">図解は、</span><span class="nk">やさしいテキスト（有料）からの抜粋です。</span></p><ul class="rg-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>代金で選ぶ3つの式</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>代理は、媒介の○倍まで</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>同じ天井の切り分け方</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>貸借は、物差しが借賃に変わる</span></li></ul><div class="lbtns"><a class="lbtn" href="https://lin.ee/q7FbZoo" target="_blank" rel="noopener" data-umami-event="ep-line" data-umami-event-ep="11" data-umami-event-pos="zukai">LINEで無料登録</a><a class="lbtn" href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="ep-mail" data-umami-event-ep="11" data-umami-event-pos="zukai">メールで無料登録</a></div><p class="rg-same"><span class="nk">3問の記録が残ります。</span><span class="nk">毎週月曜に、新しい回をお届けします。</span></p><p class="login-line"><a href="/login?next=/ep/11" data-umami-event="ep-login" data-umami-event-ep="11">登録済の方はこちら</a></p></div>
   </section>
 
   <!-- 節2：○×3問 -->
   <section class="sec" id="maru">
-    <h2 class="sec-h">○×3問</h2>
+    <h2 class="sec-h"><span><svg class="oxg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg><svg class="oxg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>3問</span></h2>
     <div id="quizBox"></div>
-    <div class="nx" id="oxNext" data-total="41" hidden><p class="nxs" id="oxCount"></p><a class="nxl" href="/ep/12" data-umami-event="ep-ox-next" data-umami-event-ep="11">次は 第12回　免許が消える日</a><p class="nxs">2027年3月23日（火）</p></div>
+    <div class="nx" id="oxNext" data-total="41" hidden><p class="nxs" id="oxCount"></p><a class="nxl" id="oxNextLink" hidden href="/ep/12" data-umami-event="ep-ox-next" data-umami-event-ep="11">次の回：第12回 免許が消える日 ›</a></div>
     <div class="nx" id="oxKakunin" hidden><a class="nxl" id="oxKakuninA" href="#text1" data-umami-event="ep-ox-kakunin" data-umami-event-ep="11">テキストで確かめる</a></div>
-    <div class="nx" id="oxRoad" hidden><p class="nxs">この回に「3問済」の印がつきました。</p><a class="nxl" href="/roadmap" data-umami-event="ep-ox-roadmap" data-umami-event-ep="11">学習ロードマップで見る</a></div>
+    <div class="nx" id="oxRoad" hidden><p class="ox-h">この3問の記録を残す</p><p class="ox-s">いまは、この端末にだけ残ります。無料登録すると、機種を変えても記録が残ります。同じ登録で、この回の過去問1選も解けます。</p><div class="lbtns"><a class="lbtn" href="https://lin.ee/q7FbZoo" target="_blank" rel="noopener" data-umami-event="ep-line" data-umami-event-ep="11" data-umami-event-pos="zukai">LINEで無料登録</a><a class="lbtn" href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="ep-mail" data-umami-event-ep="11" data-umami-event-pos="zukai">メールで無料登録</a></div><a class="nxl" href="/roadmap" data-umami-event="ep-ox-roadmap" data-umami-event-ep="11">学習ロードマップを見る</a></div>
   </section>
 
   <!-- 節3：過去問1選 -->
   <section class="sec" id="honban">
     <h2 class="sec-h">過去問1選</h2>
-    <div class="next-box only-a"><p><span class="nk">LINEかメールに登録すると、</span><span class="nk">この回のテーマに沿った過去問を</span><span class="nk">解いていただけます。</span><span class="nk">無料です。</span></p><div class="lbtns"><a class="lbtn" href="https://lin.ee/q7FbZoo" target="_blank" rel="noopener" data-umami-event="ep-line" data-umami-event-ep="11" data-umami-event-pos="kakomon">LINEで受け取る</a><a class="lbtn" href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="ep-mail" data-umami-event-ep="11" data-umami-event-pos="kakomon">メールで受け取る</a></div><p class="login-line"><a href="/login?next=/ep/11" data-umami-event="ep-login" data-umami-event-ep="11">登録済の方はこちら</a></p></div>
-    <p class="pnote early-note"><span class="nk">この回の図の続きと</span><span class="nk">過去問1選は、</span><span class="nk">3月15日（月）の配信から</span><span class="nk">開きます。</span></p>
+    <div class="next-box only-a"><p class="rg-h rg-h1">無料登録で、この回の過去問を解く</p><p class="rg-src2">令和2年10月 問30</p><p class="rg-sub rg-sub2">あわせてお届けするもの</p><ul class="rg-list rg-list2"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>やさしいテキストの図解（抜粋）</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>読み物「だから、そうなっているのか。」<span class="nbk">（7話のPDF）</span></span></li></ul><div class="lbtns"><a class="lbtn" href="https://lin.ee/q7FbZoo" target="_blank" rel="noopener" data-umami-event="ep-line" data-umami-event-ep="11" data-umami-event-pos="kakomon">LINEで無料登録</a><a class="lbtn" href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="ep-mail" data-umami-event-ep="11" data-umami-event-pos="kakomon">メールで無料登録</a></div><p class="rg-same"><span class="nk">3問の記録が残ります。</span><span class="nk">毎週月曜に、新しい回をお届けします。</span></p><p class="login-line"><a href="/login?next=/ep/11" data-umami-event="ep-login" data-umami-event-ep="11">登録済の方はこちら</a></p></div>
+    <p class="pnote early-note"><span class="nk">この回の過去問1選と</span><span class="nk">図解の抜粋は、</span><span class="nk">3月15日（月）の配信から</span><span class="nk">開きます。</span></p>
     <div class="slot" id="slot-kk"></div>
+    <div class="tsmall only-a"><p class="ts-t">やさしいテキスト</p><p class="ts-d">放送を聴きながら見られるテキスト（有料）。</p><a href="/ep/1/text" data-umami-event="ep-text" data-umami-event-ep="11">第1回の見本を見る ›</a></div>
     <div class="tbox"><a class="tcard" href="/ep/1/text" data-umami-event="ep-text" data-umami-event-ep="11">
-      <span class="tlab">有料版の見本</span>
+      <span class="tlab">有料のテキスト</span>
       <span class="tbody"><img src="/ep/1/text/a4-p1.webp" alt="" width="800" height="1133" loading="lazy">
         <span class="tmid"><span class="tt">やさしいテキスト</span><span class="td"><span class="nk">放送を聴きながら</span><span class="nk">見られるテキストです。</span><br><span class="nk">図をすべて・</span><span class="nk">今回の数字・</span><span class="nk">赤シートつき。</span></span><span class="tcount"><span class="nk">この回は、</span><span class="nk">図解があと3枚、</span><span class="nk">赤シートが40か所。</span></span></span></span>
     </a>
@@ -1091,11 +1355,14 @@ figure.fig{min-width:0}
   </section>
 
   <section class="sec hoka" id="hoka">
-    <h2 class="hoka-h">MENU</h2>
+    <h2 class="hoka-h">メニュー</h2>
     <div class="hoka-card">
+      <a class="hrow only-a" id="regRow" href="#honban" data-umami-event="ep-menu-reg" data-umami-event-ep="11"><span class="hico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="hrow-m"><span class="hrow-t">LINEかメールで無料登録</span><span class="hrow-d">過去問1選・図解の抜粋・読み物</span></span></a>
+      <a class="hrow" id="nextRow" hidden href="/ep/12" data-umami-event="ep-ox-next" data-umami-event-ep="11"><span class="hico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="hrow-m"><span class="hrow-t">次の回：第12回 免許が消える日</span><span class="hrow-d">2027年3月23日（火）配信予定</span></span></a>
+      <a class="hrow" id="latestRow" hidden href="/ep/11" data-cur="11" data-eps="1:0,2:20270112,3:20270118,4:20270125,5:20270201,6:20270208,7:20270215,8:20270222,9:20270301,10:20270308,11:20270315,12:20270323,40:20271004" data-umami-event="ep-nav" data-umami-event-to="latest" data-umami-event-ep="11"><span class="hico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="hrow-m"><span class="hrow-t">最新の回へ</span><span class="hrow-d"></span></span></a>
       <a class="hrow" href="/roadmap" data-umami-event="ep-roadmap" data-umami-event-ep="11"><span class="hico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></span><span class="hrow-m"><span class="hrow-t">学習ロードマップ</span><span class="hrow-d">全41回の予定を見る・聴いた回を記録する</span></span></a>
-      <a class="hrow" href="https://open.spotify.com/episode/6UBzgN5AIbg3WfAotnHSFp" target="_blank" rel="noopener"><span class="hico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span><span class="hrow-m"><span class="hrow-t">去年の放送を聴く</span><span class="hrow-d">3%+6万円だけ覚えても解けない（2026年・Spotify）</span></span></a>
-      <a class="hrow" href="https://open.spotify.com/episode/4Nq34cjoPLKouBOLDyTRNu" target="_blank" rel="noopener"><span class="hico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span><span class="hrow-m"><span class="hrow-t">去年の放送を聴く</span><span class="hrow-d">3％プラス6万円と空家特例（2026年・サクッと復習・Spotify）</span></span></a>
+      <a class="hrow" href="https://open.spotify.com/episode/6UBzgN5AIbg3WfAotnHSFp" target="_blank" rel="noopener"><span class="hico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span><span class="hrow-m"><span class="hrow-t">去年の放送を聴く</span><span class="hrow-d">3%+6万円だけ覚えても解けない<br><span class="nbk">2026年・Spotify</span></span></span></a>
+      <a class="hrow" href="https://open.spotify.com/episode/4Nq34cjoPLKouBOLDyTRNu" target="_blank" rel="noopener"><span class="hico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span><span class="hrow-m"><span class="hrow-t">去年の放送を聴く（サクッと復習）</span><span class="hrow-d">3％プラス6万円と空家特例<br><span class="nbk">2026年・Spotify</span></span></span></a>
       <a class="hrow" id="kirokuBox" hidden href="/login?next=/ep/11" data-umami-event="ep-kiroku-nokosu" data-umami-event-ep="11"><span class="hico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="hrow-m"><span class="hrow-t">この記録を残す</span><span class="hrow-d">いまは、この端末にだけ残ります</span></span></a>
       <button type="button" class="hrow okuru-row" id="okuruRow" data-umami-event="ep-okuru" data-umami-event-ep="11"><span class="hico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13v6h14v-6"/></svg></span><span class="hrow-m"><span class="hrow-t">受験する方に、この3問を送る</span></span></button>
     </div>
@@ -1114,9 +1381,6 @@ figure.fig{min-width:0}
   });
 })();</script>
   <div class="line-card only-a">
-    <p><span class="nk">登録された方へ、</span><span class="nk">読み物「だから、そうなっているのか。」を</span><span class="nk">お届けします。</span><br><span class="nk">宅建のルールの「そうなった理由」を、</span><span class="nk">7話にまとめたPDFです。</span></p>
-    <p class="lnote"><span class="nk">図解の続きと過去問1選は、</span><span class="nk">LINEかメールで、</span><span class="nk">毎週月曜に届きます</span><span class="nk">（1月4日から・予定）。</span><br><span class="nk">届く中身は、LINEもメールも同じです。</span></p>
-    <div class="lcta"><a class="lbtn" href="https://lin.ee/q7FbZoo" target="_blank" rel="noopener" data-umami-event="ep-line" data-umami-event-ep="11" data-umami-event-pos="shita">LINEで受け取る</a><a class="mlink" href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="ep-mail" data-umami-event-ep="11" data-umami-event-pos="shita">メールで受け取る</a></div>
     <p class="early-to1"><a href="/ep/1" data-umami-event="ep-to1" data-umami-event-ep="11">第1回の「図解と3問」（見本）を見る</a></p>
   </div>
 
@@ -1132,7 +1396,7 @@ figure.fig{min-width:0}
 </div>
 <nav class="epnav" aria-label="回の移動"><div class="epnav-in">
   <div class="epnav-s"><a class="enb prev" href="/ep/10" data-ep="10" data-umami-event="ep-nav" data-umami-event-to="prev" data-umami-event-ep="11"><i class="chv l" aria-hidden="true"></i>第10回</a></div>
-  <div class="epnav-c"><button type="button" class="enb top" id="navTop" data-umami-event="ep-nav" data-umami-event-to="top" data-umami-event-ep="11">上に戻る</button><a class="enb top latest" id="navLatest" href="/ep/11" style="display:none" data-cur="11" data-eps="1:0,2:20270112,3:20270118,4:20270125,5:20270201,6:20270208,7:20270215,8:20270222,9:20270301,10:20270308,11:20270315,12:20270323,40:20271004" data-umami-event="ep-nav" data-umami-event-to="latest" data-umami-event-ep="11">最新回へ</a></div>
+  <div class="epnav-c"><button type="button" class="enb top" id="navTop" data-umami-event="ep-nav" data-umami-event-to="top" data-umami-event-ep="11">上に戻る</button></div>
   <div class="epnav-s r"><a class="enb next" href="/ep/12" data-ep="12" data-umami-event="ep-nav" data-umami-event-to="next" data-umami-event-ep="11">第12回<i class="chv r" aria-hidden="true"></i></a></div>
 </div></nav>
 <script>(function(){var n=new Date(),t=n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate();var as=document.querySelectorAll('.epnav a[data-open]');for(var i=0;i<as.length;i++){var a=as[i];if(t<+a.getAttribute('data-open')){var s=document.createElement('span');s.className=a.className+' off';s.setAttribute('aria-disabled','true');s.setAttribute('data-ep',a.getAttribute('data-ep'));s.innerHTML=a.innerHTML;a.parentNode.replaceChild(s,a);}}var b=document.getElementById('navTop');if(b){b.addEventListener('click',function(){var o=document.getElementById('toTop');if(o){o.click();}else{window.scrollTo(0,0);}});}var L=document.getElementById('navLatest');if(L){var k=0,ps=L.getAttribute('data-eps').split(',');for(var j=0;j<ps.length;j++){var q=ps[j].split(':');if(+q[1]<=t&&+q[0]>k)k=+q[0];}if(k&&k!==+L.getAttribute('data-cur')){L.href='/ep/'+k;L.style.display='';}}})();</script>
@@ -1226,7 +1490,7 @@ figure.fig{min-width:0}
     var box = document.getElementById('oxNext'), p = document.getElementById('oxCount');
     if (!box || !p || box.hidden) { return; }
     var tot = box.getAttribute('data-total'), n = oxDoneCount();
-    p.textContent = n > 0 ? (tot + '回中 ' + n + '回') : '';
+    p.innerHTML = n > 0 ? ('<span class="oc-l">前半の3問を解いた回</span><span class="oc-n">' + n + '回</span><span class="oc-t">／全' + tot + '回</span><span class="oc-bar" aria-hidden="true"><i style="width:' + Math.min(100, Math.round(n * 1000 / (tot || 1)) / 10) + '%"></i></span>') : '';
     p.hidden = n <= 0;
   }
   function oxApply() {
@@ -1238,6 +1502,8 @@ figure.fig{min-width:0}
       var nx = document.getElementById('oxNext');
       if (!nx) { return; }
       oxDid.next = true; nx.hidden = false; oxCount();
+      var nr = document.getElementById('nextRow'); if (nr) { nr.hidden = false; }
+      var nl = document.getElementById('oxNextLink'); if (nl) { nl.hidden = false; }
     } else if (buyer) {
       if (oxDid.kakunin) { return; }
       var kb = document.getElementById('oxKakunin'), ka = document.getElementById('oxKakuninA');
@@ -1250,9 +1516,10 @@ figure.fig{min-width:0}
       var cardA = document.querySelector('#honban a.tcard'), card = cardA && cardA.parentNode, qs = document.getElementById('q' + (oxResult.miss + 1)); /* 囲み（.tbox）ごと動かす。行き先は、間違えた組の末尾（結果の行・後半のボタンのすぐ下） */
       if (!cardA || !card || !qs) { return; }
       oxDid.card = true;
-      cardA.setAttribute('data-umami-event', 'ep-ox-text');
-      cardA.setAttribute('data-umami-event-score', oxResult.c + '/' + oxResult.t);
-      qs.appendChild(card);
+      var tn = document.createElement('div'); tn.className = 'tnote';
+      tn.innerHTML = '<span class="tn-h">この回の図をすべて見たい方へ</span><span class="tn-b">やさしいテキスト（有料）に収録しています。</span><a href="/ep/1/text" data-umami-event="ep-ox-text" data-umami-event-ep="11" data-umami-event-score="' + oxResult.c + '/' + oxResult.t + '">第1回の見本を見る ›</a>';
+      qs.appendChild(tn);
+      var nx2 = document.getElementById('oxNext'); if (nx2) { nx2.hidden = false; oxCount(); }
     }
   }
   try { if (window.MutationObserver) { new MutationObserver(oxApply).observe(document.body, {attributes: true, attributeFilter: ['class']}); } } catch (_) {}
@@ -1322,10 +1589,10 @@ figure.fig{min-width:0}
       var card = document.createElement('div');
       card.className = 'qcard';
       card.innerHTML =
-        '<div class="qhead"><span class="qno">Q' + (i + 1) + '</span><p class="qtext">' + nbt(q.q) + '</p></div>' +
+        '<div class="qhead"><span class="qno">Q' + (QUIZ.slice(0, idx).reduce(function (a, s) { return a + s.questions.length; }, 0) + i + 1) + '</span><p class="qtext">' + nbt(q.q) + '</p></div>' +
         '<div class="qbtns">' +
-        '<button type="button" class="pill" data-v="1" aria-label="○（正しい）">○</button>' +
-        '<button type="button" class="pill" data-v="0" aria-label="×（誤り）">×</button>' +
+        '<button type="button" class="pill" data-v="1" aria-label="○（正しい）">' + '<svg class="oxg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg>' + '</button>' +
+        '<button type="button" class="pill" data-v="0" aria-label="×（誤り）">' + '<svg class="oxg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>' + '</button>' +
         '</div>' +
         '<div class="qres" hidden aria-live="polite"></div>';
       var btns = card.querySelectorAll('.pill');
@@ -1335,12 +1602,13 @@ figure.fig{min-width:0}
           var ok = ((b.getAttribute('data-v') === '1') === q.a);
           Array.prototype.forEach.call(btns, function (x) { x.disabled = true; });
           b.classList.add('chosen', ok ? 'is-ok' : 'is-ng');
+          if (!ok) { Array.prototype.forEach.call(btns, function (x) { if ((x.getAttribute('data-v') === '1') === q.a) { x.classList.add('is-answer'); x.insertAdjacentHTML('beforeend', '<span class="sm1 o" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'); } }); }
           res.className = 'qres ' + (ok ? 'ok' : 'ng');
           res.innerHTML =
             '<p class="verdict">' + (ok ? '正解' : '不正解') + '</p>' +
-            '<p class="answer">正しい答え　' + (q.a ? '○' : '×') + '</p>' +
+            '<p class="answer">正しい答え　' + (q.a ? '<svg class="oxg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg>' : '<svg class="oxg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>') + '</p>' +
             '<p class="exp">' + nbt(q.exp) + '</p>' +
-            (ok ? '' : '<p class="zk"><a href="#zukai">図解で確かめる</a></p>');
+            (ok ? '' : '<p class="zk"><a href="#zukai">図解にもどる</a></p>');
           res.hidden = false;
           answered += 1;
           if (ok) { correct += 1; }
@@ -1355,7 +1623,7 @@ figure.fig{min-width:0}
         });
       });
       card._reset = function () {
-        Array.prototype.forEach.call(btns, function (x) { x.disabled = false; x.classList.remove('chosen', 'is-ok', 'is-ng'); });
+        Array.prototype.forEach.call(btns, function (x) { x.disabled = false; x.classList.remove('chosen', 'is-ok', 'is-ng', 'is-answer'); var sm = x.querySelector('.sm1'); if (sm) { sm.parentNode.removeChild(sm); } });
         res.hidden = true;
         res.innerHTML = '';
       };
@@ -1778,6 +2046,199 @@ figure.fig{min-width:0}
     return Promise.resolve(p).catch(function () {});
   };
   judged.then(goProgress, goProgress).then(textCheck).then(settleView, settleView);
+})();
+</script>
+<script id="kaizen">
+(function () {
+  'use strict';
+  function q(s, r) { return (r || document).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  /* 上の固定の帯の高さ（いま画面の上に貼りついているもの） */
+  function fixedH() {
+    var b = 0, j = q('#jump'), s = q('.sbar2');
+    if (j && /sticky|fixed/.test(getComputedStyle(j).position)) { b = j.offsetHeight; }
+    if (s && /sticky|fixed/.test(getComputedStyle(s).position) && s.offsetHeight) { b += s.offsetHeight; }
+    return b;
+  }
+  /* R7・R9 いま見ている節の項目を強調：節の頭が「帯の下＋数px」に入ったら切り替える。いちばん下まで来たら最後の節 */
+  function curNav() {
+    var jb = qa('#jump .jb');
+    var nb = fixedH();
+    document.documentElement.style.setProperty('--kz-sm', (nb + 20) + 'px');
+    var jj = q('#jump'); document.documentElement.style.setProperty('--kz-smh', ((jj && /sticky|fixed/.test(getComputedStyle(jj).position) ? jj.offsetHeight : 0) + 18) + 'px');
+    if (!jb.length) { return; }
+    var cur = null, last = null;
+    jb.forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      if (h.charAt(0) !== '#') { return; }
+      var t = document.getElementById(h.slice(1));
+      if (!t || !t.getClientRects().length) { return; }
+      last = a;
+      if (t.getBoundingClientRect().top <= nb + 0.35 * window.innerHeight) { cur = a; }
+    });
+    var de = document.documentElement;
+    if (last && window.innerHeight + window.pageYOffset >= de.scrollHeight - 2) { cur = last; }
+    jb.forEach(function (a) {
+      a.classList.toggle('is-cur', a === cur);
+      if (a === cur) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+    });
+  }
+  /* A20・R12 数字＋単位は行をまたがない */
+  var NW = /(税込\d[\d,]*万(?:\d[\d,]*千?)?円|\d[\d,]*万(?:\d[\d,]*千?)?円?|\d[\d,]*千円|\d[\d,]*(?:か月|ヶ月|週間|日間|年間|か所|倍|円|％|%|年|日|人|社|回|問|分))/;
+  var UNIT0 = /^(?:か月|ヶ月|週間|日間|年間|か所|万|千|倍|円|％|%|年|日|人|社|回|問|分)/;
+  /* S4 ○×の問題文は終わり5字ぶんが別の箱：数字が前の箱に残って単位と切れるので、数字を箱の中へ移す */
+  function mergeNk() {
+    qa('.qtext .nk, .exp .nk').forEach(function (nk) {
+      var pv = nk.previousSibling;
+      if (pv && pv.nodeType === 3 && UNIT0.test(nk.textContent)) {
+        var m = /(\d[\d,]*)$/.exec(pv.nodeValue);
+        if (m) { pv.nodeValue = pv.nodeValue.slice(0, -m[1].length); nk.insertBefore(document.createTextNode(m[1]), nk.firstChild); }
+      }
+    });
+  }
+  function nowrap(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], n;
+    while ((n = w.nextNode())) {
+      if (NW.test(n.nodeValue) && !(n.parentNode.closest && n.parentNode.closest('.kz-nw,script,style,button,svg'))) { list.push(n); }
+    }
+    list.forEach(function (t) {
+      var parts = t.nodeValue.split(NW), f = document.createDocumentFragment();
+      parts.forEach(function (p, i) {
+        if (!p) { return; }
+        if (i % 2) { var s = document.createElement('span'); s.className = 'kz-nw'; s.style.whiteSpace = 'nowrap'; s.textContent = p; f.appendChild(s); }
+        else { f.appendChild(document.createTextNode(p)); }
+      });
+      t.parentNode.replaceChild(f, t);
+    });
+  }
+  function nowrapAll() { mergeNk(); qa('.qres, .kk, .qtext').forEach(nowrap); }
+  /* B7 今日のポイントの節は出さないので、そこへのリンクは今回の数字へ */
+  function fixPoint() {
+    if (!q('#numbers')) { return; }
+    qa('a[href="#point"]').forEach(function (a) { a.setAttribute('href', '#numbers'); a.textContent = '今回の数字へ'; });
+  }
+  /* C4・R23 印刷用のA4版：購入ずみは、メニューのいちばん上の行の1か所だけ */
+  function pdfExtras() {
+    var pb = q('#pdfbtn') || q('.pdfbtn');
+    var hc = q('#hoka .hoka-card');
+    if (pb && hc && document.body.classList.contains('is-buyer') && !q('#pdfRow')) {
+      var a = document.createElement('a');
+      a.className = 'hrow'; a.id = 'pdfRow'; a.href = '#pdfbtn';
+      a.innerHTML = '<span class="hico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="hrow-m"><span class="hrow-t">印刷用のA4版（PDF）</span><span class="hrow-d">印刷して手元で使う方へ</span></span>';
+      a.addEventListener('click', function (e) { e.preventDefault(); pb.click(); });
+      hc.insertBefore(a, hc.firstChild);
+    }
+  }
+  /* R24 上の帯を1段に：赤シートのスイッチを、節の3つの右端へ。帯の下の細い1行には「かくれている N・押すと出ます」だけ（R10） */
+  function mergeBar() {
+    var j = q('#jump'), sb = q('.sbar2');
+    if (!j || !sb) { return; }
+    var lab = q('.sb2-lab', sb), sw = q('.sb2', sb);
+    if (lab && sw && lab.parentNode === sb) { j.appendChild(lab); j.appendChild(sw); j.classList.add('kz-withsw'); }
+  }
+  function fixCnt() {
+    var c = q('.sb2-cnt');
+    if (!c) { return; }
+    var m = /^かくれている (\d+)(?:・.*)?$/.exec(c.textContent);
+    if (m) {
+      window.__kzTot = Math.max(window.__kzTot || 0, +m[1]);
+      /* M4 2段目の右に「残り○か所」・3段目に一言（14px） */
+      c.innerHTML = '<span class="kz-rest">残り' + m[1] + 'か所</span><span class="kz-hint">' + (+m[1] > 0 ? (+m[1] < window.__kzTot ? 'もう一度押すと、またかくれます' : '赤い所を押すと答えが出ます') : 'すべて開いています') + '</span>';
+    }
+    if (c.classList.contains('is-note') && c.textContent.indexOf('赤シートは') < 0) { c.textContent = '赤シートは、最後まで読むと自動でかかります。'; }
+    /* G17 かかっている間、スイッチの左の字は「外す」 */
+    var sw = q('.sb2'), lab = q('.sb2-lab');
+    if (sw && lab) { var t = sw.getAttribute('aria-checked') === 'true' ? '赤シートを外す' : '赤シート'; if (lab.textContent !== t) { lab.textContent = t; } }
+    /* G19 予告の行の左に「今回の数字へ」 */
+    var sb = q('.sbar2');
+    if (sb && q('#numbers') && !q('.kz-numlink', sb)) {
+      var a = document.createElement('a'); a.className = 'kz-numlink'; a.href = '#numbers'; a.textContent = '今回の数字へ ›'; sb.insertBefore(a, sb.firstChild);
+    }
+    /* H24 「今回の数字へ ›」の右に「印刷用PDF ›」（同じ行）。赤シートの案内は次の行の右がわ */
+    var pb2 = q('#pdfbtn');
+    if (sb && pb2 && q('.kz-numlink', sb) && !q('.kz-pdf2', sb)) {
+      var b2 = document.createElement('a'); b2.className = 'kz-pdf2'; b2.href = '#pdfbtn'; b2.textContent = '印刷用PDF ›';
+      b2.addEventListener('click', function (e) { e.preventDefault(); pb2.click(); });
+      sb.insertBefore(b2, q('.kz-numlink', sb).nextSibling);
+    }
+    /* J9 赤シートがかかっている間の一言は、リンクの右（入らなければ次の行）に小さく */
+    if (sb && q('.kz-numlink', sb) && !q('.kz-sh', sb)) {
+      var sh = document.createElement('span'); sh.className = 'kz-sh'; sh.textContent = 'もう一度押すと、またかくれます。';
+      sb.insertBefore(sh, q('.sb2-cnt', sb));
+    }
+    /* S9 過去問1選の節に入ったら、細い行は出さない（場所はそのまま・見えなくする） */
+    var h = q('#honban');
+    if (sb && h && h.getClientRects().length) {
+      sb.classList.toggle('kz-off', h.getBoundingClientRect().top <= fixedH() + 0.35 * window.innerHeight);
+    }
+  }
+  /* R8 最新の回へ：下の固定バーからメニューの行へ */
+  function latestRow() {
+    var r = q('#latestRow');
+    if (!r || r.getAttribute('data-done')) { return; }
+    r.setAttribute('data-done', '1');
+    var n = new Date(), t = n.getFullYear() * 10000 + (n.getMonth() + 1) * 100 + n.getDate(), k = 0;
+    r.getAttribute('data-eps').split(',').forEach(function (p) { var x = p.split(':'); if (+x[1] <= t && +x[0] > k) { k = +x[0]; } });
+    if (k && k !== +r.getAttribute('data-cur')) { r.href = '/ep/' + k; var d = q('.hrow-d', r); if (d) { d.textContent = '第' + k + '回'; } r.hidden = false; }
+  }
+  /* R5・R20 3問のあと：前半の結果の行と「後半の3問も解く」のすぐ下に固定（後半が開いても下へ流さない） */
+  function placeNx() {
+    var inv = q('#q1 .line-inv');
+    if (!inv || !inv.parentNode) { return; }
+    var road = document.getElementById('oxRoad'), nxt = document.getElementById('oxNext');
+    if (road && road.parentNode !== inv.parentNode || (road && road.nextElementSibling !== inv)) { inv.parentNode.insertBefore(road, inv); }
+    if (nxt && inv.nextElementSibling !== nxt) { inv.parentNode.insertBefore(nxt, inv.nextSibling); }
+  }
+  /* R15 前半の見出しの下の一言（後半が開いたら外す） */
+  function qHint() {
+    var q1 = q('#q1'), q2 = q('#q2');
+    if (!q1 || !q2) { return; }
+    var lab = q('.qset-label', q1), h = q('.kz-qhint', q1);
+    if (!lab) { return; }
+    if (q2.hidden) {
+      if (!h) { h = document.createElement('p'); h.className = 'kz-qhint'; h.textContent = '答えると、後半の3問も開きます。'; lab.parentNode.insertBefore(h, lab.nextSibling); }
+    } else if (h) {
+      h.parentNode.removeChild(h);
+      /* H9 後半の見出しそのものを止まり先にして、レイアウトが落ち着くまで数回合わせ直す */
+      var stop = function () { try { var t = q('.qset-label', q2) || q2; window.scrollTo({top: Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - fixedH() - 16), behavior: 'auto'}); } catch (e) {} };
+      requestAnimationFrame(stop); setTimeout(stop, 250); setTimeout(stop, 700);
+    }
+  }
+  /* R25 購入ずみの配信前の注記は1行 */
+  function haishin() {
+    if (!document.body.classList.contains('is-buyer')) { return; }
+    var e = q('.pnote.haishin .nk');
+    if (e && e.textContent === 'この回の配信は') { e.textContent = '配信は'; }
+  }
+  /* M5・M10 図やテキストの中（Shadow DOM）のボタン：ひっかけの「答えと解説を見る」／見本の導入「続きを読む」 */
+  document.addEventListener('click', function (e) {
+    var p = e.composedPath ? e.composedPath() : [];
+    for (var i = 0; i < p.length; i += 1) {
+      var el = p[i];
+      if (!el || !el.classList) { continue; }
+      if (el.classList.contains('hk-btn')) {
+        var hk = el.closest('.hk');
+        if (hk) { hk.classList.toggle('hk-open'); el.setAttribute('aria-expanded', hk.classList.contains('hk-open') ? 'true' : 'false'); }
+        return;
+      }
+      if (el.classList.contains('ntl-more')) {
+        var nt = el.closest('.ntl');
+        if (nt) { nt.classList.toggle('open'); el.setAttribute('aria-expanded', nt.classList.contains('open') ? 'true' : 'false'); }
+        return;
+      }
+    }
+  });
+  function tick() { nowrapAll(); if (window.__kzText) { fixPoint(); pdfExtras(); mergeBar(); fixCnt(); } latestRow(); placeNx(); qHint(); curNav(); }
+  var sched = false;
+  function sch() {
+    if (sched) { return; }
+    sched = true;
+    requestAnimationFrame(function () { sched = false; try { tick(); } catch (e) { try { console.warn(e); } catch (_) {} } });
+  }
+  try { new MutationObserver(sch).observe(document.body, {childList: true, subtree: true}); } catch (_) {}
+  window.addEventListener('scroll', function () { try { curNav(); } catch (e) {} sch(); }, {passive: true});
+  window.addEventListener('resize', sch);
+  sch();
 })();
 </script>
 </body>

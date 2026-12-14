@@ -49,13 +49,14 @@
     var btnHtml = k.buttons.map(function (b, i) {
       return '<button type="button" class="pill" data-n="' + (i + 1) + '">' + esc(b) + '</button>';
     }).join('');
+    var askT = /誤っているもの/.test(k.stem) ? '誤っているものを1つ選ぶ' : (/正しいもの/.test(k.stem) ? '正しいものを1つ選ぶ' : '');
     box.innerHTML =
       '<div class="qcard">' +
       '<span class="kk-src">' + esc(k.year + ' 問' + k.no + (k.revised ? '（改題）' : '')) + '</span>' +
-      '<p class="kk-stem">' + esc(k.stem) + '</p>' +
+      '<p class="kk-stem">' + esc(k.stem).replace(/(誤っているもの|正しいもの)/, '<b>$1</b>') + '</p>' +
       '<div>' +
       items +
-      '<div class="kk-btns' + (wide ? ' wide' : '') + '">' + btnHtml + '</div>' +
+      (askT ? '<p class="kk-ask">' + askT + '</p>' : '') + '<div class="kk-btns' + (wide ? ' wide' : '') + '">' + btnHtml + '</div>' +
       '<div class="qres" hidden aria-live="polite"></div>' +
       '<div class="kk-again" hidden><button type="button" class="pill ghost">もう一度</button></div>' +
       '</div>' +
@@ -93,24 +94,29 @@
         saveKako(ok);
         Array.prototype.forEach.call(btns, function (x) { x.disabled = true; });
         b.classList.add('chosen');
-        var lines = k.lines.map(function (l) {
-          return '<li><span class="kk-mark">' + esc(l.m) + '</span><span>' + esc(l.t) + '</span></li>';
-        }).join('');
+        if (!ok) { b.classList.add('is-wrong'); b.insertAdjacentHTML('beforeend', '<span class="kk-x" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>'); }
+        Array.prototype.forEach.call(btns, function (x) { if (parseInt(x.getAttribute('data-n'), 10) === k.answer) { x.classList.add('is-answer'); x.insertAdjacentHTML('beforeend', '<span class="kk-chk" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'); } });
+        var ansM = String(k.buttons[k.answer - 1]);
+        var lawify = function (h) { return h.replace(/（((?:法|施行令|施行規則|告示|民法|借地借家法|区分所有法)[^）]*)）。/g, '。<span class="kk-law kk-law-b">（$1）</span>').replace(/（((?:法|施行令|施行規則|告示|民法|借地借家法|区分所有法)[^）]*)）/g, '<span class="kk-law">（$1）</span>'); };
+        var chM = String(k.buttons[parseInt(b.getAttribute('data-n'), 10) - 1]);
+        var liOf = function (l) { var m = String(l.m); var sub = m === ansM ? '<span class="kk-sub">' + esc(m) + 'が正答</span>' : (m === chM ? '<span class="kk-sub you">あなたの回答 ' + esc(m) + '</span>' : ''); return '<li' + (m === ansM ? ' class="kk-hit"' : '') + '>' + (sub ? '' : '<span class="kk-mark">' + esc(m) + '</span>') + '<span>' + sub + lawify(esc(l.t)).replace(/^(正しい|誤り)。/, '<b class="kk-concl">この記述は$1。</b>') + '</span></li>'; };
+        var lines = k.lines.filter(function (l) { return String(l.m) === ansM; }).map(liOf).join('') + k.lines.filter(function (l) { var m = String(l.m); return m === chM && m !== ansM; }).map(liOf).join('');
+        var restL = k.lines.filter(function (l) { var m = String(l.m); return m !== ansM && m !== chM; }).map(liOf).join('');
+        var more = restL ? '<details class="kk-more"><summary><span class="kk-open-t">他の肢の解説を見る</span><span class="kk-close-t">他の肢の解説を閉じる</span></summary><ul class="kk-lines">' + restL + '</ul></details>' : '';
         res.className = 'qres ' + (ok ? 'ok' : 'ng');
         res.innerHTML =
-          '<p class="verdict">' + (ok ? '正解' : '不正解') + '</p>' +
-          '<p class="answer">正答　' + esc(k.buttons[k.answer - 1]) + '</p>' +
-          '<ul class="kk-lines">' + lines + '</ul>' +
+          '<p class="verdict">' + (ok ? '正解' : '不正解<span class="vsep">／</span>正答 ' + esc(ansM)) + '</p>' +
+          '<ul class="kk-lines">' + lines + '</ul>' + more +
           (k.tail ? '<p class="kk-tail">' + esc(k.tail) + '</p>' : '') +
           '<p class="kk-onair-l">今日の放送のどこで解けるか</p>' +
-          '<p class="kk-onair">' + esc(k.onair) + '</p>';
+          '<div class="kk-onair">' + (function (t) { var m = /^(.*?)（(.*)）(。?)$/.exec(t); if (!m) { return esc(t); } return esc(m[1]) + '<ul class="kk-onair-ls">' + m[2].split('／').map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; })(k.onair) + '</div>';
         res.hidden = false; shuire(true);
         again.hidden = false;
         refresh();
       });
     });
     again.querySelector('button').addEventListener('click', function () {
-      Array.prototype.forEach.call(btns, function (x) { x.disabled = false; x.classList.remove('chosen'); });
+      Array.prototype.forEach.call(btns, function (x) { x.disabled = false; x.classList.remove('chosen', 'is-answer', 'is-wrong'); var c2 = x.querySelector('.kk-x'); if (c2) { c2.parentNode.removeChild(c2); } var c = x.querySelector('.kk-chk'); if (c) { c.parentNode.removeChild(c); } });
       res.hidden = true; res.innerHTML = ''; again.hidden = true; shuire(false);
       marks = marks.map(function () { return 0; });
       refresh();

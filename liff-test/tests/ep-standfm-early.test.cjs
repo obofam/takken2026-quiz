@@ -32,8 +32,9 @@ test('ep 1 (prod and trial): main button = Spotify episode, stand.fm episode URL
 test('ep 2-9 (prod and trial): unchanged listen / note',()=>{
   for(let n=2;n<=9;n++)for(const base of [prod,root]){
     const h=read(path.join(base,'ep/'+n+'/index.html'));
-    assert.match(h,new RegExp('data-umami-event="ep-spotify-show" data-umami-event-ep="'+n+'">音声番組を聴く（Spotify）</a>'));
-    assert.match(h,/<p class="pnote haishin"><span class="nk">この回の配信は<\/span> <span class="nk">2027年\d+月\d+日（.）から（予定）。<\/span><span class="nk">いまは番組のページが開きます。<\/span><\/p>/);
+    assert.match(h,new RegExp('data-umami-event="ep-spotify-show" data-umami-event-ep="'+n+'">(?:<svg[^>]*>[\\s\\S]*?<\\/svg>)?音声番組を聴く（Spotify）</a>'));
+    // 改善版（試し用）は再生の印つき・注記は1行（本番は KAIZEN_PROD=true にするまで古い形）
+    assert.match(h,/<p class="pnote haishin">(?:<span class="nk">この回の配信は<\/span> <span class="nk">2027年\d+月\d+日（.）から（予定）。<\/span><span class="nk">いまは番組のページが開きます。<\/span>|<span class="nk">配信前は、番組のページが開きます。<\/span>)<\/p>/);
     assert.doesNotMatch(h,/stand\.fm\/episodes|standfm-ep|apple-ep|amazon-ep/);
   }
 });

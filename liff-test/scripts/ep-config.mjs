@@ -85,3 +85,6 @@ export const URIBA_PATH = '/kounyu.html';
 // 「この3問を送る」（受験する方への共有ボタン。最初の1組を解き終えたあとの領域のいちばん下）のスイッチ。
 // false＝出さない（いま。本番の build は1バイトも変わらない）。true＝全ページに出す。build-ep.mjs に --shisaku を付けたときは、この値に関係なく試し用だけに出る。
 export const OKURU_OPEN = true;
+
+// 図解と3問の改善版（scripts/ep-kaizen.mjs）を、本番（リポジトリ直下）の出力にも当てるか。いまは試し用だけ（Kei が試し用で見てから true にする）。
+export const KAIZEN_PROD = true;

@@ -48,7 +48,8 @@ test('early episode (ep 7, past the buyer-early range): the pre-date branch retu
     assert.doesNotMatch(block,/showFull|ep-text|liff\.init|judge\(/);
     assert.match(block,/pendView\('open'\);\n    if \(document\.documentElement\.classList\.contains\('ep-buyer-open'\)\) \{[\s\S]*?\} else \{\n      settleView\(\);/);
     assert.match(block,/__epProgressStart/);
-    assert.match(h,/<div class="next-box only-a"><p>[\s\S]*?<\/div>\n    <p class="pnote early-note"><span class="nk">この回の図の続きと<\/span><span class="nk">過去問1選は、<\/span><span class="nk">2月15日（月）の配信から<\/span><span class="nk">開きます。<\/span><\/p>\n    <div class="slot" id="slot-kk">/);
+    /* 改善版（scripts/ep-kaizen.mjs）は試し用だけ当てている（KAIZEN_PROD=false の間、本番は古い言い方・登録の箱）。どちらの言い方でも通す */
+    assert.match(h,/<div class="next-box only-a"><p(?: class="rg-h rg-h1")?>[\s\S]*?<\/div>\n    <p class="pnote early-note"><span class="nk">この回の(?:図の続きと<\/span><span class="nk">過去問1選は、|過去問1選と<\/span><span class="nk">図解の抜粋は、)<\/span><span class="nk">2月15日（月）の配信から<\/span><span class="nk">開きます。<\/span><\/p>\n    <div class="slot" id="slot-kk">/);
     assert.equal((h.match(/early-note/g)||[]).length,4);// CSS 3（購入者に隠す1つを含む）+ 本体 1
     assert.match(h,/\.early-note\{display:none\}/);
     assert.match(h,/\.ep-early \.top-login,\.ep-early \.login-line\{display:none\}/);

@@ -396,6 +396,61 @@ figure.fig{min-width:0}
 
 .fig .cmp:has(> .h){grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:3px 8px !important}
 .fig .cmp:has(> .h) > .k{grid-column:1/-1}
+
+/* ===== 改善版（試し）：図の中 ===== */
+/* A3 図の番号：節の番号（濃い丸）と見分けがつくよう、白地＋濃い青緑の線＋一回り小さい丸 */
+.fig > .cap > .n{background:#fff;color:var(--ink);border:1.5px solid var(--ink);width:22px;height:22px;flex:0 0 22px;font-size:12px;line-height:1;top:0}
+/* A5 図の下の灰色の注記：地の字はふつうの太さ、強調の語だけ太字 */
+.chip,.small,.note1{font-weight:500}
+.chip b,.small b,.note1 b{font-weight:900}
+.stp .no{font-size:12px;background:#E3F8FC;color:var(--ink);border:1px solid #9ADDEC;border-radius:6px;padding:0 8px}
+/* A21 第11回の表：右の列が枠にくっつかない */
+.kz{grid-template-columns:minmax(0,1.45fr) minmax(0,1.1fr) minmax(0,.85fr) minmax(0,1.25fr)}
+.kz > div:nth-child(4n){padding-right:12px}
+.kz > div:nth-child(4n+2){padding-right:6px}
+.kz > div:nth-child(4n+3){padding-left:12px;padding-right:2px}
+/* G13 第11回の図3：媒介の帯は50%（左ぞろえ）、代理は100% */
+.fig .brow .bw[style]{display:grid !important;grid-template-columns:1fr 1fr !important}
+.fig .brow .bw > .bar{grid-column:1;width:100%}
+/* G15 図の中の説明の字は14px以上・行間1.6、ふつうの太さ（数字・期限・結論の語だけ太字）。寄り道の本文は絵の下まで横幅を使う */
+.chip,.small,.note1,.pnl .m{font-size:15px;line-height:1.6;font-weight:500}
+/* K3 計算の枠の中の式は16px・行の高さ25px／K9 税込額は少し大きく／K17 図の中の字は14px以上 */
+.stp{font-size:16px;line-height:25px}
+.brow .lb small{font-size:15px;margin-top:4px;white-space:nowrap}
+.cmp .c::before,.cmp .k,.fig .st span{font-size:14px}
+.fig .nl,.brow .lb{font-size:15px}
+.chip b,.small b,.note1 b,.pnl .m b{font-weight:900}
+.aside{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:10px;row-gap:0}
+.aside > div{display:contents}
+.aside svg{grid-column:1;grid-row:1 / 3;width:44px;height:44px;margin-top:2px}
+.aside .l{grid-column:2;grid-row:1;align-self:end}
+.aside h3{grid-column:2;grid-row:2}
+.aside p{grid-column:1 / -1}
+/* G12 今日のポイント：地の文はふつうの太さ、色つきの下線の語だけ太字 */
+.key{font-weight:500}
+.key .l{font-weight:900}
+.key .mk,.key b{font-weight:900}
+/* G14 第11回の図2：価格帯ごとの3段（上＝価格帯と式、下＝例） */
+.kz{display:block !important;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.kz > div.kzr{display:block !important;flex-direction:row !important;padding:8px 12px !important;border:0 !important;border-top:1px solid var(--line) !important}
+.kz > div.kzr:first-child{border-top:0 !important}
+.kz .kzr-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kzr-p{font-size:15px;font-weight:900}
+.kzr-h .f{font-size:17px;font-weight:900;color:var(--ink);white-space:nowrap}
+.kzr-e{margin-top:2px;font-size:14px;line-height:1.6;color:var(--sub);font-weight:700}
+.kzr-e .g{font-size:14px;color:var(--text);font-weight:900}
+.kzr-e .kzr-l{display:block}
+/* R11 第11回の図1：段の中の途中の行はふつうの太さ、結論の式だけ太字 */
+.stp{font-weight:500}
+.stp .h,.stp .res,.stp .res b{font-weight:900}
+/* R17 図の中の札：濃い塗りはボタン専用。札は「淡い水色の地＋濃い青緑の字」、対になる側は「白地＋灰色の枠＋灰色の字」（角丸6px） */
+.fig .pill,.fig .tag{border-radius:6px}
+.fig .pill.ok,.fig .tag.on{background:#E3F8FC;color:var(--ink);border:1px solid #9ADDEC}
+.fig .pill.ng,.fig .tag.off{background:#fff;color:#5A626B;border:1.5px solid #8A949C}
+
+/* H12 無料のページの図は丸数字を外す（飛んで見えるため）。題だけで見せる */
+.fig > .cap > .n{display:none}
+.fig > .cap,.page.p2 .fig > .cap{padding-left:0 !important;min-height:0}
 </style>
 <div data-slot="fig1">
 <div class="tx" data-fig="1"><figure class="fig">
@@ -413,18 +468,13 @@ figure.fig{min-width:0}
 <div data-slot="cards1">
 <div class="tx" data-fig="2"><figure class="fig" style="container-type:inline-size">
     <div class="cap"><span class="n">2</span>代金で選ぶ3つの式<span class="capsub">式の額は税抜き</span></div>
-    <div class="kz">
-      <div class="th">代金（例）</div><div class="th">式</div><div class="th">税抜き</div><div class="th">税込み</div>
-      <div>200万円以下<small>例 100万円</small></div><div><span class="f">5%</span></div><div class="g">5万円</div><div class="g">5万5千円</div>
-      <div>200万円超 400万円以下<small>例 300万円</small></div><div><span class="f">4%＋2万円</span></div><div class="g">14万円</div><div class="g">15万4千円</div>
-      <div>400万円超<small>例 3,000万円</small></div><div><span class="f">3%＋6万円</span></div><div class="g">96万円</div><div class="g">105万6千円</div>
-    </div>
+    <div class="kz"><div class="kzr"><div class="kzr-h"><span class="kzr-p">200万円以下</span><span class="f">5%</span></div><div class="kzr-e"><span class="kzr-l">例 100万円</span><span class="kzr-l">税抜 <span class="g">5万円</span> → 税込 <span class="g">5万5千円</span></span></div></div><div class="kzr"><div class="kzr-h"><span class="kzr-p">200万円超 400万円以下</span><span class="f">4%＋2万円</span></div><div class="kzr-e"><span class="kzr-l">例 300万円</span><span class="kzr-l">税抜 <span class="g">14万円</span> → 税込 <span class="g">15万4千円</span></span></div></div><div class="kzr"><div class="kzr-h"><span class="kzr-p">400万円超</span><span class="f">3%＋6万円</span></div><div class="kzr-e"><span class="kzr-l">例 3,000万円</span><span class="kzr-l">税抜 <span class="g">96万円</span> → 税込 <span class="g">105万6千円</span></span></div></div></div>
   </figure></div>
 <div class="tx" data-fig="3"><figure class="fig">
     <div class="cap"><span class="n">3</span>代理は、媒介の2倍まで<span class="capsub">物差しは媒介1人分</span></div>
-    <div class="brow"><div class="lb">媒介<small>税込105万6千円</small></div>
+    <div class="brow"><div class="lb">媒介　96万円<small>（税込105万6千円）</small></div>
       <div class="bw" style="display:grid;grid-template-columns:1fr 1fr"><div class="bar"><div class="seg" style="flex:1">1人分　96万円</div></div><div></div></div></div>
-    <div class="brow"><div class="lb">代理<small>税込211万2千円</small></div>
+    <div class="brow"><div class="lb">代理　192万円<small>（税込211万2千円）</small></div>
       <div class="bar"><div class="seg" style="flex:1">1人分　96万円</div><div class="seg" style="flex:1">もう1人分　96万円</div></div></div>
     <p class="note1">代理は<b>2倍</b>まで。3倍ではありません。</p>
   </figure></div>
@@ -448,7 +498,5 @@ figure.fig{min-width:0}
     </div>
     <p class="note1">貸借の<b>代理</b>は、借賃1か月分まで。2倍にはなりません。</p>
   </figure></div>
-<div class="gcard"><span class="gno">6</span><span class="gm"><span class="gt">権利金は、売買の代金とみなせる</span><span class="gn">この図は、<a href="https://takken.mimiobo.com/ep/1/text" data-umami-event="ep-text" data-umami-event-ep="11">やさしいテキスト（有料）</a>に <span style="white-space:nowrap">＊無料サンプルあり</span></span></span></div>
-<div class="gcard"><span class="gno">7</span><span class="gm"><span class="gt">低廉な空家等の特例</span><span class="gn">この図は、<a href="https://takken.mimiobo.com/ep/1/text" data-umami-event="ep-text" data-umami-event-ep="11">やさしいテキスト（有料）</a>に <span style="white-space:nowrap">＊無料サンプルあり</span></span></span></div>
-<div class="gcard"><span class="gno">8</span><span class="gm"><span class="gt">長期の空家等の貸借の特例</span><span class="gn">この図は、<a href="https://takken.mimiobo.com/ep/1/text" data-umami-event="ep-text" data-umami-event-ep="11">やさしいテキスト（有料）</a>に <span style="white-space:nowrap">＊無料サンプルあり</span></span></span></div>
+<div class="gsum"><span><span class="nk">やさしいテキストには、</span><span class="nk">この回の図解がすべて載っています。</span></span><a href="https://takken.mimiobo.com/ep/1/text" data-umami-event="ep-text" data-umami-event-ep="11">第1回の見本を見る ›</a></div>
 </div>

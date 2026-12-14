@@ -320,6 +320,68 @@ figure.fig{min-width:0}
 
 .fig .cmp:has(> .h){grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:3px 8px !important}
 .fig .cmp:has(> .h) > .k{grid-column:1/-1}
+
+/* ===== 改善版（試し）：図の中 ===== */
+/* A3 図の番号：節の番号（濃い丸）と見分けがつくよう、白地＋濃い青緑の線＋一回り小さい丸 */
+.fig > .cap > .n{background:#fff;color:var(--ink);border:1.5px solid var(--ink);width:22px;height:22px;flex:0 0 22px;font-size:12px;line-height:1;top:0}
+/* A5 図の下の灰色の注記：地の字はふつうの太さ、強調の語だけ太字 */
+.chip,.small,.note1{font-weight:500}
+.chip b,.small b,.note1 b{font-weight:900}
+.stp .no{font-size:12px;background:#E3F8FC;color:var(--ink);border:1px solid #9ADDEC;border-radius:6px;padding:0 8px}
+/* A21 第11回の表：右の列が枠にくっつかない */
+.kz{grid-template-columns:minmax(0,1.45fr) minmax(0,1.1fr) minmax(0,.85fr) minmax(0,1.25fr)}
+.kz > div:nth-child(4n){padding-right:12px}
+.kz > div:nth-child(4n+2){padding-right:6px}
+.kz > div:nth-child(4n+3){padding-left:12px;padding-right:2px}
+/* G13 第11回の図3：媒介の帯は50%（左ぞろえ）、代理は100% */
+.fig .brow .bw[style]{display:grid !important;grid-template-columns:1fr 1fr !important}
+.fig .brow .bw > .bar{grid-column:1;width:100%}
+/* G15 図の中の説明の字は14px以上・行間1.6、ふつうの太さ（数字・期限・結論の語だけ太字）。寄り道の本文は絵の下まで横幅を使う */
+.chip,.small,.note1,.pnl .m{font-size:15px;line-height:1.6;font-weight:500}
+/* K3 計算の枠の中の式は16px・行の高さ25px／K9 税込額は少し大きく／K17 図の中の字は14px以上 */
+.stp{font-size:16px;line-height:25px}
+.brow .lb small{font-size:15px;margin-top:4px;white-space:nowrap}
+.cmp .c::before,.cmp .k,.fig .st span{font-size:14px}
+.fig .nl,.brow .lb{font-size:15px}
+.chip b,.small b,.note1 b,.pnl .m b{font-weight:900}
+.aside{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:10px;row-gap:0}
+.aside > div{display:contents}
+.aside svg{grid-column:1;grid-row:1 / 3;width:44px;height:44px;margin-top:2px}
+.aside .l{grid-column:2;grid-row:1;align-self:end}
+.aside h3{grid-column:2;grid-row:2}
+.aside p{grid-column:1 / -1}
+/* G12 今日のポイント：地の文はふつうの太さ、色つきの下線の語だけ太字 */
+.key{font-weight:500}
+.key .l{font-weight:900}
+.key .mk,.key b{font-weight:900}
+/* G14 第11回の図2：価格帯ごとの3段（上＝価格帯と式、下＝例） */
+.kz{display:block !important;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.kz > div.kzr{display:block !important;flex-direction:row !important;padding:8px 12px !important;border:0 !important;border-top:1px solid var(--line) !important}
+.kz > div.kzr:first-child{border-top:0 !important}
+.kz .kzr-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kzr-p{font-size:15px;font-weight:900}
+.kzr-h .f{font-size:17px;font-weight:900;color:var(--ink);white-space:nowrap}
+.kzr-e{margin-top:2px;font-size:14px;line-height:1.6;color:var(--sub);font-weight:700}
+.kzr-e .g{font-size:14px;color:var(--text);font-weight:900}
+.kzr-e .kzr-l{display:block}
+/* R11 第11回の図1：段の中の途中の行はふつうの太さ、結論の式だけ太字 */
+.stp{font-weight:500}
+.stp .h,.stp .res,.stp .res b{font-weight:900}
+/* R17 図の中の札：濃い塗りはボタン専用。札は「淡い水色の地＋濃い青緑の字」、対になる側は「白地＋灰色の枠＋灰色の字」（角丸6px） */
+.fig .pill,.fig .tag{border-radius:6px}
+.fig .pill.ok,.fig .tag.on{background:#E3F8FC;color:var(--ink);border:1px solid #9ADDEC}
+.fig .pill.ng,.fig .tag.off{background:#fff;color:#5A626B;border:1.5px solid #8A949C}
+
+/* H12 無料のページの図は丸数字を外す（飛んで見えるため）。題だけで見せる */
+.fig > .cap > .n{display:none}
+.fig > .cap,.page.p2 .fig > .cap{padding-left:0 !important;min-height:0}
+
+/* G16 行ごとに札が付いたので、図の頭の凡例は外す */
+.fig > .cap > .lg{display:none !important}
+/* A22 行の頭の札（営業保証金／保証協会） */
+.fig:has(> .cap .lg) .cmp .c.a::before,.fig:has(> .cap .lg) .cmp .c.b::before{flex:0 0 100%;font-size:12px;font-weight:900;line-height:1.4;color:var(--ink)}
+.fig:has(> .cap .lg) .cmp .c.a::before{content:"営業保証金"}
+.fig:has(> .cap .lg) .cmp .c.b::before{content:"保証協会"}
 </style>
 <div data-slot="fig1">
 <div class="tx" data-fig="1"><figure class="fig">
@@ -335,38 +397,38 @@ figure.fig{min-width:0}
     </div>
     <div class="chips">
       <div class="chip" style="flex:1.45">営業開始後に<b>支店を出したとき</b>も同じ。<br>その分500万円を預け、届け出てからその支店で営業</div>
-      <div class="chip" style="flex:1.4">免許から<b class="nw">3か月</b>以内に届出がなければ催告。催告が届いて<b class="nw">1か月</b>以内になければ、取消しが<b>できる</b>（義務ではない）</div>
+      <div class="chip" style="flex:1.4"><div><span class="nw">免許から3か月以内に届出がなければ</span></div><div><span class="nw">→ <b>催告</b></span></div><div><span class="nw">催告から1か月以内になければ</span></div><div><span class="nw">→ <span class="nw">取消しが<b>できる</b></span>（義務ではない）</span></div></div>
     </div>
   </figure></div>
 </div>
 <div data-slot="cards1">
 <div class="tx" data-fig="2"><figure class="fig">
     <div class="cap"><span class="n">2</span>いくら預ける？　どこへ預ける？</div>
-    <div class="xs" tabindex="0"><svg style="width:584px;max-width:none;height:auto" viewBox="0 0 690 96" width="100%" role="img" aria-label="本店1,000万円、支店ごとに500万円。支店の分も、本店のもよりの供託所にまとめて預ける。本店と支店2つなら2,000万円">
+    <div class="xs" tabindex="0"><svg style="width:100%;max-width:400px;height:auto;display:block;margin:0 auto" viewBox="0 0 340 178" role="img" aria-label="本店1,000万円、支店ごとに500万円。支店の分も、本店のもよりの供託所にまとめて預ける。本店と支店2つなら2,000万円">
       <svg x="0" y="2" width="28" height="28" viewBox="0 0 48 48"><rect x="10" y="7" width="28" height="34" rx="2" fill="#E3F8FC" stroke="#0A6477" stroke-width="2.5"/><g fill="#0A6477"><rect x="15" y="12" width="5" height="5"/><rect x="28" y="12" width="5" height="5"/><rect x="15" y="21" width="5" height="5"/><rect x="28" y="21" width="5" height="5"/></g><rect x="20" y="31" width="8" height="10" fill="#0A6477"/><path d="M4 41 H44" stroke="#0A6477" stroke-width="2.5" stroke-linecap="round"/></svg>
       <text x="36" y="21" font-size="14" font-weight="900" fill="#111820">本店</text>
-      <text x="86" y="23" font-size="18" font-weight="900" fill="#0A6477">1,000万円</text>
+      <text x="80" y="23" font-size="18" font-weight="900" fill="#0A6477">1,000万円</text>
       <svg x="0" y="33" width="28" height="28" viewBox="0 0 48 48"><path d="M6 18 H42 L39 8 H9 Z" fill="#E3F8FC" stroke="#0A6477" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 18 V41 H39 V18" fill="#fff" stroke="#0A6477" stroke-width="2.5"/><rect x="14" y="26" width="9" height="15" fill="#0A6477"/><rect x="27" y="25" width="8" height="8" fill="#E3F8FC" stroke="#0A6477" stroke-width="2"/><path d="M4 41 H44" stroke="#0A6477" stroke-width="2.5" stroke-linecap="round"/></svg>
       <text x="36" y="52" font-size="14" font-weight="900" fill="#111820">支店</text>
-      <text x="86" y="54" font-size="18" font-weight="900" fill="#0A6477">500万円</text>
+      <text x="80" y="54" font-size="18" font-weight="900" fill="#0A6477">500万円</text>
       <svg x="0" y="64" width="28" height="28" viewBox="0 0 48 48"><path d="M6 18 H42 L39 8 H9 Z" fill="#E3F8FC" stroke="#0A6477" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 18 V41 H39 V18" fill="#fff" stroke="#0A6477" stroke-width="2.5"/><rect x="14" y="26" width="9" height="15" fill="#0A6477"/><rect x="27" y="25" width="8" height="8" fill="#E3F8FC" stroke="#0A6477" stroke-width="2"/><path d="M4 41 H44" stroke="#0A6477" stroke-width="2.5" stroke-linecap="round"/></svg>
       <text x="36" y="83" font-size="14" font-weight="900" fill="#111820">支店</text>
-      <text x="86" y="85" font-size="18" font-weight="900" fill="#0A6477">500万円</text>
-      <path d="M196 16 L282 47 M196 47 H282 M196 78 L282 47" fill="none" stroke="#0A6477" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M278 40 L289 47 L278 54 Z" fill="#0A6477"/>
-      <svg x="296" y="15" width="62" height="62" viewBox="0 0 48 48"><path d="M5 20 L24 7 L43 20 Z" fill="#E3F8FC" stroke="#0A6477" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 25 V37 M20 25 V37 M28 25 V37 M37 25 V37" stroke="#0A6477" stroke-width="3"/><path d="M5 42 H43" stroke="#0A6477" stroke-width="3" stroke-linecap="round"/></svg>
-      <text x="372" y="41" font-size="14" font-weight="900" fill="#111820">本店のもよりの</text>
-      <text x="372" y="60" font-size="14" font-weight="900" fill="#111820">供託所に、まとめて</text>
-      <text x="520" y="14" font-size="13" font-weight="700" fill="#3D444C">本店と支店2つなら</text>
-      <text x="520" y="31" font-size="14" font-weight="700" fill="#3D444C">1,000＋500×2</text>
-      <text x="520" y="51" font-size="18" font-weight="900" fill="#0A6477">＝2,000万円</text>
-      <rect x="520" y="58" width="168" height="36" rx="8" fill="#F1F2F4" stroke="#5A626B" stroke-width="1.5" stroke-dasharray="4 3"/>
-      <svg x="526" y="64" width="24" height="24" viewBox="0 0 48 48"><path d="M5 20 L24 7 L43 20 Z" fill="#fff" stroke="#5A626B" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 25 V37 M20 25 V37 M28 25 V37 M37 25 V37" stroke="#5A626B" stroke-width="3"/><path d="M5 42 H43" stroke="#5A626B" stroke-width="3" stroke-linecap="round"/></svg>
-      <text x="558" y="74" font-size="13" font-weight="900" fill="#5A626B">支店のもよりには</text>
-      <text x="558" y="89" font-size="13" font-weight="900" fill="#5A626B">預けない</text>
+      <text x="80" y="85" font-size="18" font-weight="900" fill="#0A6477">500万円</text>
+      <path d="M184 16 L232 44 M184 47 H232 M184 78 L232 50" fill="none" stroke="#0A6477" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M229 40 L240 47 L229 54 Z" fill="#0A6477"/>
+      <svg x="248" y="6" width="62" height="62" viewBox="0 0 48 48"><path d="M5 20 L24 7 L43 20 Z" fill="#E3F8FC" stroke="#0A6477" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 25 V37 M20 25 V37 M28 25 V37 M37 25 V37" stroke="#0A6477" stroke-width="3"/><path d="M5 42 H43" stroke="#0A6477" stroke-width="3" stroke-linecap="round"/></svg>
+      <text x="279" y="84" font-size="14" font-weight="900" fill="#111820" text-anchor="middle">本店のもよりの</text>
+      <text x="279" y="102" font-size="14" font-weight="900" fill="#111820" text-anchor="middle">供託所に、まとめて</text>
+      <path d="M0 116 H340" stroke="#D5DADF" stroke-width="1"/>
+      <text x="0" y="136" font-size="13" font-weight="700" fill="#3D444C">本店と支店2つなら</text>
+      <text x="0" y="153" font-size="14" font-weight="700" fill="#3D444C">1,000＋500×2</text>
+      <text x="0" y="173" font-size="18" font-weight="900" fill="#0A6477">＝2,000万円</text>
+      <rect x="170" y="130" width="168" height="40" rx="8" fill="#F1F2F4" stroke="#5A626B" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <svg x="176" y="136" width="24" height="24" viewBox="0 0 48 48"><path d="M5 20 L24 7 L43 20 Z" fill="#fff" stroke="#5A626B" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 25 V37 M20 25 V37 M28 25 V37 M37 25 V37" stroke="#5A626B" stroke-width="3"/><path d="M5 42 H43" stroke="#5A626B" stroke-width="3" stroke-linecap="round"/></svg>
+      <text x="208" y="147" font-size="13" font-weight="900" fill="#5A626B">支店のもよりには</text>
+      <text x="208" y="163" font-size="13" font-weight="900" fill="#5A626B">預けない</text>
     </svg></div>
   </figure></div>
-<div class="gcard"><span class="gno">3</span><span class="gm"><span class="gt">何で預ける？</span><span class="gn">この図は、<a href="https://takken.mimiobo.com/ep/1/text" data-umami-event="ep-text" data-umami-event-ep="2">やさしいテキスト（有料）</a>に <span style="white-space:nowrap">＊無料サンプルあり</span></span></span></div>
 <div class="tx" data-fig="4"><figure class="fig">
     <div class="cap"><span class="n">4</span>使われたら、補充する</div>
     <div class="row" style="gap:18px">
@@ -401,24 +463,24 @@ figure.fig{min-width:0}
       </div>
     </div>
   </figure></div>
-<div class="gcard"><span class="gno">5</span><span class="gm"><span class="gt">本店を移転したら</span><span class="gn">この図は、<a href="https://takken.mimiobo.com/ep/1/text" data-umami-event="ep-text" data-umami-event-ep="2">やさしいテキスト（有料）</a>に <span style="white-space:nowrap">＊無料サンプルあり</span></span></span></div>
-<div class="gcard"><span class="gno">6</span><span class="gm"><span class="gt">取り戻すとき</span><span class="gn">この図は、<a href="https://takken.mimiobo.com/ep/1/text" data-umami-event="ep-text" data-umami-event-ep="2">やさしいテキスト（有料）</a>に <span style="white-space:nowrap">＊無料サンプルあり</span></span></span></div>
 </div>
 <div data-slot="cards2">
 <div class="tx" data-fig="7"><figure class="fig">
     <div class="cap"><span class="n">7</span>同じ日に開業した2社<span class="capsub">どちらも本店だけ</span></div>
-    <div class="xs" tabindex="0"><svg style="width:584px;max-width:none;height:auto" viewBox="0 0 690 82" width="100%" role="img" aria-label="A社は供託所に1,000万円、B社は保証協会に60万円を納めた。お客さんが800万円の損をしても、どちらも還付を受けられる範囲に入っている">
-      <text x="0" y="19" font-size="14" font-weight="900" fill="#111820">A社　供託所に預けた</text>
-      <text x="416" y="19" font-size="14" font-weight="900" fill="#111820" text-anchor="middle">お客さんの損　800万円　<tspan fill="#0A6477">どちらも還付を受けられる範囲</tspan></text>
-      <rect x="0" y="25" width="520" height="17" rx="4" fill="#17C5E8"/>
-      <text x="528" y="39" font-size="16" font-weight="900" fill="#0A6477">1,000万円</text>
-      <text x="0" y="58" font-size="14" font-weight="900" fill="#111820">B社　保証協会に納めた</text>
-      <rect x="1" y="63.5" width="518" height="16" rx="4" fill="#fff" stroke="#0A6477" stroke-width="1.5" stroke-dasharray="4 3"/>
-      <rect x="1" y="63.5" width="31.2" height="16" rx="4" fill="#0A6477" stroke="#0A6477" stroke-width="1.5"/>
-      <text x="100" y="76" font-size="13" font-weight="900" fill="#0A6477">お客さんが受けられる範囲は、営業保証金と同じ1,000万円</text>
-      <text x="38" y="77" font-size="16" font-weight="900" fill="#0A6477">60万円</text>
-      <path d="M416 24 V63" stroke="#111820" stroke-width="2.5"/>
-      <circle cx="416" cy="24" r="4.5" fill="#111820"/>
+    <div class="xs" tabindex="0"><svg style="width:100%;max-width:400px;height:auto;display:block;margin:0 auto" viewBox="0 0 340 150" role="img" aria-label="A社は供託所に1,000万円、B社は保証協会に60万円を納めた。お客さんが800万円の損をしても、どちらも還付を受けられる範囲に入っている">
+      <text x="0" y="14" font-size="14" font-weight="900" fill="#111820">A社　供託所に預けた</text>
+      <rect x="0" y="22" width="250" height="18" rx="4" fill="#17C5E8"/>
+      <text x="258" y="37" font-size="16" font-weight="900" fill="#0A6477">1,000万円</text>
+      <text x="0" y="66" font-size="14" font-weight="900" fill="#111820">B社　保証協会に納めた</text>
+      <rect x="1" y="74" width="249" height="18" rx="4" fill="#fff" stroke="#0A6477" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <rect x="1" y="74" width="15" height="18" rx="4" fill="#0A6477" stroke="#0A6477" stroke-width="1.5"/>
+      <text x="24" y="89" font-size="16" font-weight="900" fill="#0A6477">60万円</text>
+      <text x="258" y="88" font-size="13" font-weight="900" fill="#0A6477">範囲は同じ</text>
+      <path d="M200 20 V96" stroke="#111820" stroke-width="2.5"/>
+      <circle cx="200" cy="20" r="4.5" fill="#111820"/>
+      <path d="M200 96 V104" stroke="#111820" stroke-width="2.5"/>
+      <text x="200" y="120" font-size="14" font-weight="900" fill="#111820" text-anchor="middle">お客さんの損　800万円</text>
+      <text x="170" y="142" font-size="14" font-weight="900" fill="#0A6477" text-anchor="middle">どちらも、還付を受けられる範囲（1,000万円まで）</text>
     </svg></div>
     <div class="chips">
       <div class="chip"><b>保証協会</b>＝宅建業者だけが社員の一般社団法人（国土交通大臣が指定）。入るのは自由で、1つにしか入れない。行わなければならない業務は<b>苦情の解決・研修・弁済業務</b></div>
@@ -438,6 +500,5 @@ figure.fig{min-width:0}
       <span class="c b"><span class="ct"><b>2週間以内</b>に納める。遅れると地位を失う</span></span>
     </div>
   </figure></div>
-<div class="gcard"><span class="gno">9</span><span class="gm"><span class="gt">使われたとき、補充するとき</span><span class="gn">この図は、<a href="https://takken.mimiobo.com/ep/1/text" data-umami-event="ep-text" data-umami-event-ep="2">やさしいテキスト（有料）</a>に <span style="white-space:nowrap">＊無料サンプルあり</span></span></span></div>
-<div class="gcard"><span class="gno">10</span><span class="gm"><span class="gt">取り戻すとき</span><span class="gn">この図は、<a href="https://takken.mimiobo.com/ep/1/text" data-umami-event="ep-text" data-umami-event-ep="2">やさしいテキスト（有料）</a>に <span style="white-space:nowrap">＊無料サンプルあり</span></span></span></div>
+<div class="gsum"><span><span class="nk">やさしいテキストには、</span><span class="nk">この回の図解がすべて載っています。</span></span><a href="https://takken.mimiobo.com/ep/1/text" data-umami-event="ep-text" data-umami-event-ep="2">第1回の見本を見る ›</a></div>
 </div>

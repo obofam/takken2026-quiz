@@ -21,6 +21,7 @@ import * as CFG from './ep-config.mjs';
 import { applyUriba } from './uriba-switch.mjs';
 import { loadEpisodes } from './build-ep-yokoku.mjs';
 import { EP1_CSS_TAIL, ep1FixPage2, ep1WrapTm } from './ep-legacy.mjs';
+import { kaizenIndex, kaizenTsuzuki, kaizenLineFullJs } from './ep-kaizen.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const TEST_ROOT = path.resolve(HERE, '..');
@@ -681,9 +682,9 @@ function gateVals(ep, iso, dateLabel, test, freeOnly) {
 }
 
 /* 登録なしの見え方に出す「登録済の方はこちら」の入口（上の行の右・図の下の囲み・過去問1選の囲み）。LINE・メール・購入者の見え方では .only-a ごと出ない。配信前で閉じているときも出さない。
-   リンク先：本番は /login?next=/ep/N。試し用には /login が無いので、試し用のログインの画面 /account.html（next は付けない）。 */
+   リンク先：本番は /login?next=/ep/N。試し用には /login が無いので、試し用のログインの画面 /account.html（next=/ep/N を付ける）。 */
 function loginVals(ep, sample, test) {
-  const href = test ? '/account.html' : `/login?next=/ep/${ep}`;
+  const href = test ? `/account.html?next=/ep/${ep}` : `/login?next=/ep/${ep}`;
   const a = `<a href="${href}" data-umami-event="ep-login" data-umami-event-ep="${ep}">登録済の方はこちら</a>`;
   return {
     TOP_LOGIN: `<span class="top-login only-a${sample ? ' top-login2' : ''}">無料ページ（${a}）</span>`,
@@ -764,7 +765,7 @@ function oxNextLink(ep) {
 }
 function epVals(m, text, ex, built, test) {
   const ep = m.ep;
-  const loginHref = test ? '/account.html' : `/login?next=/ep/${ep}`;
+  const loginHref = test ? `/account.html?next=/ep/${ep}` : `/login?next=/ep/${ep}`;
   const openAll = CFG.OPEN_ALL_EPS.includes(ep);
   return {
     OPEN_ALL: openAll ? 'true' : 'false',
@@ -995,7 +996,7 @@ export function buildSample(m, text, pages, shared, uriba = CFG.URIBA_OPEN) {
   const cores = [pages.points.c1, pages.points.c2].map(p => pointCore(p.text));
   [p1, p2].forEach((p, i) => { if (plain(keyText(p)) !== plain(cores[i].replace(/<h2>[^<]*<\/h2>/, ''))) throw new Error('見本ページ：今日のポイントが芯と違う ' + (i + 1)); });
   const road = applyUriba(read('../roadmap/index.html'), ['road-thead'], uriba).replace(/<!--\/?uriba:[a-z-]+-->/g, ''); /* 表の「有料・準備中」も、売り場への入口のスイッチに合わせる（印の注記は見本に持ち込まない） */
-  const tiers = must(road.match(/<section class="tiers"[\s\S]*?<\/section>/), 'roadmap の表')[0].replace(/\s*<p class="tt-note">[\s\S]*?<\/p>/, '');
+  const tiers = must(road.match(/<section class="tiers"[\s\S]*?<\/section>/), 'roadmap の表')[0].replace(/\s*<p class="tt-note">[\s\S]*?<\/p>/, '').replace('<span class="nb">続き</span><span class="nb">あり</span>', '<span class="nb">抜粋</span>'); /* 言い方：「続きあり」→「抜粋」（roadmap/index.html の表は本番の物なので、ここで直す） */
   if ((tiers.match(/<tbody>[\s\S]*<\/tbody>/)[0].match(/<tr>/g) || []).length !== 7) throw new Error('見本ページ：表の行は7つのはず');
   /* ○×3問・過去問1選：本番（ep/1/index.html・ep/1/line-full.js）のデータと動きとCSSをそのまま取り込む（手で二重に持たない） */
   const idxHtml = pages.index, lineFullJs = pages.lineFullJs.replace(/\r\n?/g, '\n').trim();
@@ -1133,7 +1134,7 @@ ${sheetJs}
   var d = new Date(), t = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
   if (t < 20270104) {
     document.getElementById('lineHead').innerHTML = '<span class="nb">始まったら、</span><span class="nb">LINEかメールでお知らせします</span>';
-    document.getElementById('lineBody').innerHTML = '<span class="nb">図解の続きと過去問1選を、</span><span class="nb">毎週月曜にお届けします（予定）。</span><br><span class="nb">届く中身は、LINEもメールも同じです。</span><br><span class="nb">登録無料です。</span>';
+    document.getElementById('lineBody').innerHTML = '<span class="nb">過去問1選と図解の抜粋を、</span><span class="nb">毎週月曜にお届けします（予定）。</span><br><span class="nb">届く中身は、LINEもメールも同じです。</span><br><span class="nb">登録無料です。</span>';
   }
 })();
 `;
@@ -1196,7 +1197,7 @@ ${CFG.UMAMI_SCRIPT.trimEnd()}
 
   <section class="line-cta">
     <div class="over">LINE・メール</div>
-    <p class="head" id="lineHead"><span class="nb">図解の続きと過去問1選は、</span><span class="nb">LINEかメールで</span></p>
+    <p class="head" id="lineHead"><span class="nb">過去問1選と図解の抜粋は、</span><span class="nb">LINEかメールで</span></p>
     <p class="body" id="lineBody"><span class="nb">毎週月曜に、こちらからお届けします。</span><br><span class="nb">届く中身は、LINEもメールも同じです。</span><br><span class="nb">登録無料です。</span></p>
     <p class="body" id="lineGift"><span class="nb">登録された方へ、</span><span class="nb">7日間の「今日はこれだけ」を</span><span class="nb">お届けします。</span><br><span class="nb">その日にやることを、</span><span class="nb">1日1つずつご案内します。</span></p>
     <div class="btns"><a class="btn" href="https://lin.ee/r6uYtnE" target="_blank" rel="noopener" data-umami-event="text-line" data-umami-event-ep="1">LINEで受け取る</a><a class="btn" href="https://mimiobo.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="text-mail" data-umami-event-ep="1">メールで受け取る</a></div>
@@ -1255,11 +1256,16 @@ export function buildEp(ep, release, shared, opts = {}) {
     byMode[mode] = pages;
     checked += checkPublic(m, text, ex, pages);
     const base = mode === 'prod' ? '' : 'liff-test/';
+    /* 図解と3問の改善版（scripts/ep-kaizen.mjs）。試し用には当てる。本番に当てるのは ep-config.mjs の KAIZEN_PROD を true にしたとき */
+    const kz = mode === 'test' || CFG.KAIZEN_PROD;
+    const outIndex = kz ? kaizenIndex(pages.index, ep, { tsuzuki: ex.html, lineJs: pages.lineFullJs }) : pages.index;
+    const outTsuzuki = kz ? kaizenTsuzuki(ex.html, ep, mode === 'test' ? '' : CFG.SITE) : ex.html;
+    const outLineJs = kz ? kaizenLineFullJs(pages.lineFullJs, ep) : pages.lineFullJs;
     files.push(
-      { rel: `${base}ep/${ep}/index.html`, data: pages.index },
+      { rel: `${base}ep/${ep}/index.html`, data: outIndex },
       { rel: `${base}ep/${ep}/line-full.html`, data: pages.lineFullHtml },
-      { rel: `${base}ep/${ep}/line-full.js`, data: pages.lineFullJs },
-      { rel: `${base}ep/${ep}/tsuzuki.html`, data: ex.html },
+      { rel: `${base}ep/${ep}/line-full.js`, data: outLineJs },
+      { rel: `${base}ep/${ep}/tsuzuki.html`, data: outTsuzuki },
       { rel: `${base}api/_ep-text/ep${ep}.js`, data: text.jsModule, secret: true },
       { rel: `${base}api/_ep-text/ep${ep}.pdf`, data: pdf, secret: true },
       { rel: `${base}api/_ep-text/ep${ep}.meta.json`, data: meta, secret: true },
