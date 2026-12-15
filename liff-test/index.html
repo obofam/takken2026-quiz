@@ -11,8 +11,19 @@ h2{font-size:15px;color:#0A6477;margin:28px 0 10px;font-weight:700}
 .list a{display:block;border:1px solid #ececec;border-radius:12px;padding:14px 16px;text-decoration:none;color:#141B21;box-shadow:0 2px 8px rgba(20,27,33,.04)}
 .list a b{display:block;font-size:17px}.list a span{display:block;color:#6B6B76;font-size:14px;line-height:1.6}
 .list a:hover,.list a:focus-visible{border-color:#17C5E8;outline:none}
-</style></head>
-<body><header><span>耳で覚える宅建</span><small>試し用のサイト</small></header><main>
+html.via main{display:none}.moving{display:none;text-align:center;color:#6B6B76;padding:64px 20px}html.via .moving{display:block}
+</style>
+<script>
+// このページは LINE（LIFF）の出入口も兼ねる。LINE から来たときは、下の初期化が行き先のページへ送る。消さない。
+if(/liff\.|[?&]code=|access_token=/.test(location.search+location.hash))document.documentElement.classList.add('via');
+</script>
+<script defer src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script><script defer src="config.js"></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const show=()=>document.documentElement.classList.remove('via');
+  if(!window.liff||!window.TEST_LIFF_ID){show();return;}
+  liff.init({liffId:window.TEST_LIFF_ID}).then(()=>setTimeout(show,2500),show);});
+</script></head>
+<body><header><span>耳で覚える宅建</span><small>試し用のサイト</small></header><p class="moving">移動しています。</p><main>
 <p class="over">TEST SITE</p><h1>試し用の入口</h1><p class="lead">本番に出す前の確認用のサイトです。</p>
 <h2>要点まとめと問題（2027）</h2>
 <div class="list">
