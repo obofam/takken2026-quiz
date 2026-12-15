@@ -1027,6 +1027,12 @@
    "dest": "note.com",
    "group": "buy"
   },
+  "mihon_set3_kounyu": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "購入ページ（要点まとめと問題）",
+   "group": "buy"
+  },
   "mondai-entry": {
    "stage": "確かめる",
    "label": "問題集・クイズの操作",

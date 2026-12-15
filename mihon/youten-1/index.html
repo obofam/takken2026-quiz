@@ -77,13 +77,22 @@ a{color:var(--ink);text-underline-offset:2px}
 <p>「要点まとめと問題」は、宅建業法、権利関係、法令上の制限・税その他の3分野をまとめた3冊セットです。この見本は、宅建業法の第1回です。</p>
 <p>あとから追加した分も、購入した方に届きます。</p>
 <div class="btns">
-<a class="dbtn on" href="https://note.com/fond_bison5155/m/m373c85a7e952" target="_blank" rel="noopener" data-umami-event="mihon_set3_note"><span>3冊セット</span><span class="soon">noteで見る</span></a>
-<p class="bnote">いまは2026年版です。年が明けたら、同じ記事が2027年版に変わります。</p>
+<a class="dbtn on" id="set3" href="https://note.com/fond_bison5155/m/m373c85a7e952" target="_blank" rel="noopener" data-umami-event="mihon_set3_note"><span>3冊セット</span><span class="soon">noteで見る</span></a>
+<p class="bnote" id="set3note">いまは2026年版です。年が明けたら、同じ記事が2027年版に変わります。</p>
 <button type="button" class="dbtn" disabled aria-disabled="true"><span>全部入り</span><span class="soon">準備中</span></button>
 </div>
 </section>
 <a class="back" href="/ep/1">第1回の「図解と3問」へ戻る</a>
 <p class="foot">耳で覚える宅建 2027</p>
 </main>
+<script>
+// 売り出しが始まったら（/api/products に matome が出たら）、3冊セットのボタンを自分のサイトの購入ページへ替える。それまでは note（2026年版）のまま。
+fetch('/api/products').then(function(r){return r.ok?r.json():null;}).then(function(d){
+  if(!d||!(d.products||[]).some(function(x){return x&&x.code==='matome';}))return;
+  var a=document.getElementById('set3'),n=document.getElementById('set3note');if(!a)return;
+  a.href='/kounyu.html?product=matome';a.removeAttribute('target');a.removeAttribute('rel');a.setAttribute('data-umami-event','mihon_set3_kounyu');
+  a.lastElementChild.textContent='価格と購入';if(n)n.hidden=true;
+}).catch(function(){});
+</script>
 </body>
 </html>
