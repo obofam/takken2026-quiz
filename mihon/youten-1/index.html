@@ -60,7 +60,7 @@ a{color:var(--ink);text-underline-offset:2px}
 <h2>スマホで学べるページつき</h2>
 <p>同じ内容を、スマホの画面で読んで、解けます。第1回を試せます。</p>
 <div class="btns two">
-<a class="tbtn" id="tryRead" href="/youten/1" data-umami-event="mihon_try_manabu" hidden>スマホで学ぶ</a>
+<a class="tbtn tryRead" href="/youten/1" data-umami-event="mihon_try_manabu" hidden>スマホで学ぶ</a>
 <a class="tbtn" href="/mondai/1/marubatsu?otameshi=1" data-umami-event="mihon_try_marubatsu">○×を5問解く</a>
 </div>
 </section>
@@ -88,6 +88,14 @@ a{color:var(--ink);text-underline-offset:2px}
 <div class="pg"><img src="/mihon/youten-1/p19.webp" width="860" height="1717" alt="要点まとめと問題 第1回 19ページ目" loading="lazy"></div>
 </section>
 <section class="card">
+<h2>スマホでも試せます</h2>
+<p>同じ内容を、スマホの画面で読んで、解けます。</p>
+<div class="btns two">
+<a class="tbtn tryRead" href="/youten/1" data-umami-event="mihon_try_manabu_shita" hidden>スマホで学ぶ</a>
+<a class="tbtn" href="/mondai/1/marubatsu?otameshi=1" data-umami-event="mihon_try_marubatsu_shita">○×を5問解く</a>
+</div>
+</section>
+<section class="card">
 <h2>この教材について</h2>
 <p>「要点まとめと問題」は、宅建業法、権利関係、法令上の制限・税その他の3分野をまとめた3冊セットです。この見本は、宅建業法の第1回です。</p>
 <p>あとから追加した分も、購入した方に届きます。</p>
@@ -110,7 +118,7 @@ fetch('/api/products').then(function(r){return r.ok?r.json():null;}).then(functi
 }).catch(function(){});
 // 「学ぶ」の第1回が開く所でだけ、ボタンを出す（ページが本番に出たら自動で出る）。
 fetch('/api/ep-text?youten=1',{cache:'no-store'}).then(function(r){if(r.status!==200)return null;return r.json();}).then(function(d){
-  var b=document.getElementById('tryRead');if(b&&d&&typeof d.html==='string')b.hidden=false;
+  if(d&&typeof d.html==='string')[].forEach.call(document.querySelectorAll('.tryRead'),function(b){b.hidden=false;});
 }).catch(function(){});
 </script>
 </body>

@@ -1423,7 +1423,19 @@
    "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
    "group": "material"
   },
+  "mihon_try_marubatsu_shita": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
   "mihon_try_manabu": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "mihon_try_manabu_shita": {
    "stage": "教材を見る",
    "label": "教材を見た（見本・教材一覧）",
    "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
