@@ -1362,6 +1362,36 @@
    "stage": "確かめる",
    "label": "○×を1セット解いた",
    "dest": "ep-ox-set"
+  },
+  "kyozai_cta_mail_footer": {
+   "stage": "登録する",
+   "label": "メール登録のボタン",
+   "dest": "substack",
+   "group": "reg_mail"
+  },
+  "kyozai_cta_youten": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "kounyu.html",
+   "group": "buy"
+  },
+  "kyozai_cta_haru": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "kounyu.html",
+   "group": "buy"
+  },
+  "kyozai_cta_natsu": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "kounyu.html",
+   "group": "buy"
+  },
+  "thanks_coupon_text": {
+   "stage": "買う",
+   "label": "購入のボタン",
+   "dest": "kounyu.html",
+   "group": "buy"
   }
  },
  "prefixes": {
