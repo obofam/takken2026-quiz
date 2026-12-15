@@ -35,6 +35,10 @@ a{color:var(--ink);text-underline-offset:2px}
 .dbtn.on{background:#17C5E8;border-color:#17C5E8;color:#fff;text-decoration:none;cursor:pointer}
 .dbtn.on .soon{color:#fff}
 .bnote{font-size:13px;line-height:1.7;color:#6B6B76;margin:-2px 0 4px}
+.tbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 20px;border-radius:999px;border:1.5px solid var(--sky);background:#fff;color:var(--ink);font-size:16px;font-weight:700;text-decoration:none}
+.tbtn:active{background:var(--soft)}
+.tbtn:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.tbtn[hidden]{display:none}
 .back{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--sky);background:#fff;color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}
 .back:active{background:var(--soft)}
 .back:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
@@ -50,6 +54,14 @@ a{color:var(--ink);text-underline-offset:2px}
 <p class="smp-lead">有料の教材「要点まとめと問題」（宅建業法）から、表紙・使い方と、第1回の19ページをそのまま載せています。</p>
 <p class="smp-prep">2027年度版の準備稿です。法令は2026年4月1日時点。2027年4月に照合し直します。</p>
 </header>
+<section class="card">
+<h2>スマホで学べるページつき</h2>
+<p>同じ内容を、スマホの画面で読んで、解けます。第1回を試せます。</p>
+<div class="btns">
+<a class="tbtn" href="/mondai/1/marubatsu" data-umami-event="mihon_try_marubatsu">第1回の○×を解いてみる</a>
+<a class="tbtn" id="tryRead" href="/youten/1" data-umami-event="mihon_try_manabu" hidden>第1回を「学ぶ」で読む</a>
+</div>
+</section>
 <section class="pages" aria-label="第1回のページ">
 <div class="pg"><img src="/mihon/youten-1/c01.webp" width="860" height="1717" alt="要点まとめと問題 表紙"></div>
 <div class="pg"><img src="/mihon/youten-1/h01.webp" width="860" height="1717" alt="要点まとめと問題 使い方 1ページ目"></div>
@@ -93,6 +105,10 @@ fetch('/api/products').then(function(r){return r.ok?r.json():null;}).then(functi
   var a=document.getElementById('set3'),n=document.getElementById('set3note');if(!a)return;
   a.href='/kounyu.html?product=matome';a.removeAttribute('target');a.removeAttribute('rel');a.setAttribute('data-umami-event','mihon_set3_kounyu');
   a.lastElementChild.textContent='価格と購入';if(n)n.hidden=true;
+}).catch(function(){});
+// 「学ぶ」の第1回が開く所でだけ、ボタンを出す（ページが本番に出たら自動で出る）。
+fetch('/api/ep-text?youten=1',{cache:'no-store'}).then(function(r){if(r.status!==200)return null;return r.json();}).then(function(d){
+  var b=document.getElementById('tryRead');if(b&&d&&typeof d.html==='string')b.hidden=false;
 }).catch(function(){});
 </script>
 </body>
