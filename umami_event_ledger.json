@@ -1434,6 +1434,12 @@
    "label": "教材を見た（見本・教材一覧）",
    "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
    "group": "material"
+  },
+  "kounyu_matome_sample": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
   }
  },
  "prefixes": {
