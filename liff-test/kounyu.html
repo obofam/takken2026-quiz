@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>やさしいテキスト｜耳で覚える宅建 2027</title>
+<script>(function(){var p='text';try{var q=new URLSearchParams(location.search).get('product');if(q==='matome'||q==='text'){p=q;}else{var s=JSON.parse(localStorage.getItem('takken2027-kounyu-product')||'null');if(s&&s.p==='matome'&&Date.now()-s.t<1800000){p='matome';}}}catch(_){}document.documentElement.setAttribute('data-product',p);})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -88,21 +89,36 @@ footer a{color:var(--sub);text-decoration:none;display:inline-block;padding:8px 
 .got b{font-weight:700}
 .got small{font-size:13.5px;line-height:1.7;color:#3d4750;margin-top:2px}
 [hidden]{display:none!important}
+html[data-product="matome"] [data-for="text"],html[data-product="text"] [data-for="matome"]{display:none!important}
+.mihon.tall img{aspect-ratio:5/4}
 </style>
 </head>
 <body>
 <header class="head"><div class="head-in"><a class="brand" href="/roadmap">耳で覚える宅建 2027</a><a class="head-link" href="https://takken.mimiobo.com/kyozai.html">教材一覧</a></div></header>
 <div class="hero"><div class="hero-in">
+<div data-for="text">
 <span class="over">TEXT 2027</span>
 <h1>やさしいテキスト</h1>
 <p class="lead"><b>放送を聴きながら開く、専用のテキストです。</b></p>
+</div>
+<div data-for="matome">
+<span class="over">SUMMARY &amp; DRILL 2027</span>
+<h1>要点まとめと問題</h1>
+<p class="lead"><b>要点を整理して、解いて点につなげる3冊セットです。</b></p>
+</div>
 </div></div>
 <main>
 <div id="thanks" class="card" hidden role="status"></div>
 
-<a class="mihon" id="sample" href="/ep/1/text" data-umami-event="kounyu_sample">
+<a class="mihon" data-for="text" id="sample" href="/ep/1/text" data-umami-event="kounyu_sample">
   <span class="mihon-tag">見本</span>
   <img src="https://takken.mimiobo.com/ep/1/text/a4-p1.webp" width="800" height="1133" alt="やさしいテキスト 第1回 1ページ目">
+  <span class="mihon-go"><span>第1回の見本を見る</span></span>
+</a>
+
+<a class="mihon tall" data-for="matome" href="https://takken.mimiobo.com/mihon/youten-1" data-umami-event="kounyu_matome_sample">
+  <span class="mihon-tag">見本</span>
+  <img src="https://takken.mimiobo.com/mihon/youten-1/p01.webp" width="860" height="1717" alt="要点まとめと問題 第1回 1ページ目">
   <span class="mihon-go"><span>第1回の見本を見る</span></span>
 </a>
 
@@ -114,13 +130,45 @@ footer a{color:var(--sub);text-decoration:none;display:inline-block;padding:8px 
 
 <section class="card" id="owned" hidden>
   <span class="owned-badge">購入済みです</span>
-  <div class="btns"><a class="btn ghost sm" href="/ep/1/">第1回</a><a class="btn ghost sm" href="/ep/2/">第2回</a><a class="btn ghost sm" href="/ep/3/">第3回</a><a class="btn ghost sm" href="/ep/4/">第4回</a><a class="btn ghost sm" href="/ep/5/">第5回</a></div>
+  <div class="btns" data-for="matome"><a class="btn ghost" href="/matome">要点まとめと問題を開く</a></div>
+  <div class="btns" data-for="text"><a class="btn ghost sm" href="/ep/1/">第1回</a><a class="btn ghost sm" href="/ep/2/">第2回</a><a class="btn ghost sm" href="/ep/3/">第3回</a><a class="btn ghost sm" href="/ep/4/">第4回</a><a class="btn ghost sm" href="/ep/5/">第5回</a></div>
 </section>
 <div id="buy" hidden></div>
+<p class="small" data-for="matome">2026年版の3冊セットをお持ちの方は、noteで2027年版に差し替わります。追加の支払いはありません。</p>
 
-<h2 class="sec">どんなテキストですか</h2>
+<h2 class="sec" data-for="matome">どんな教材ですか</h2>
 
-<section class="card">
+<section class="card" data-for="matome">
+  <span class="over">FOR</span>
+  <h2>再挑戦の方、本試験の点数につなげたい方へ</h2>
+  <p class="plain">回のはじめに、直近の本試験でどう問われたかを、年度と問番号つきで載せています。出題のされ方を見てから要点を読み、そのまま問題で確かめる作りです。</p>
+</section>
+
+<section class="card" data-for="matome">
+  <span class="over">HOW TO USE</span>
+  <h2>使い方</h2>
+  <ul class="use">
+    <li><b>はじめに</b><span>出題のされ方を見る</span></li>
+    <li><b>読む</b><span>要点まとめで整理する</span></li>
+    <li><b>解く</b><span>○×と過去問で確かめる</span></li>
+  </ul>
+</section>
+
+<section class="card" data-for="matome">
+  <span class="over">CONTENTS</span>
+  <h2>入っているもの</h2>
+  <ul class="items got">
+    <li><b>3冊のPDF</b><small>宅建業法、権利関係、法令上の制限・税・その他。</small></li>
+    <li><b>出題のされ方</b><small>直近の本試験でどう問われたかを、年度と問番号つきで。</small></li>
+    <li><b>スマホでできるWeb問題集</b><small>同じ中身を、スマホで「学ぶ・○×・過去問」に切り替えて使えます。</small></li>
+    <li><b>更新版</b><small>2027年4月1日の法令確認のあと、更新版を1回お届けします。</small></li>
+  </ul>
+  <p class="honest">冊子は届きません。PDFとWebのページで使う教材です。法令は2026年4月1日時点の内容で、2027年4月に照合し直します。</p>
+</section>
+
+<h2 class="sec" data-for="text">どんなテキストですか</h2>
+
+<section class="card" data-for="text">
   <span class="over">VOICE</span>
   <h2>2026年度、こんな声がありました</h2>
   <div class="koe"><p>音声講座はとても助かったのですが、私の場合は結局その音声講座をノートに書き起こして内容を更に理解していました。</p></div>
@@ -129,7 +177,7 @@ footer a{color:var(--sub);text-decoration:none;display:inline-block;padding:8px 
   <p class="kotae"><span>書き起こす手間を、テキストにしました。</span></p>
 </section>
 
-<section class="card">
+<section class="card" data-for="text">
   <span class="over">HOW TO USE</span>
   <h2>使い方</h2>
   <ul class="use">
@@ -139,7 +187,7 @@ footer a{color:var(--sub);text-decoration:none;display:inline-block;padding:8px 
   </ul>
 </section>
 
-<section class="card">
+<section class="card" data-for="text">
   <span class="over">CONTENTS</span>
   <h2>入っているもの</h2>
   <ul class="items got">
