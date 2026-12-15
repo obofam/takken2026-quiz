@@ -94,9 +94,10 @@
   // クーポン（?code=LINE500）。ログインで行き来しても消えないように、このブラウザに預かる。効くかどうかはサーバー（/api/checkout）が Stripe で確かめる。買えたら消す。
   const COUPON_KEY='takken2027-coupon';
   // 画面に出すクーポンの中身（引く額と最後の日・日本時間）。ここに無いコードや最後の日を過ぎたコードは、画面に何も出さない（効くかどうかはサーバーが決める）。
-  // product＝そのクーポンが効く商品。until が無いクーポンは、終わりの日を決めていない（やめるときは Stripe でコードを止めて、ここからも消す）。
-  const COUPONS={LINE500:{name:'ご登録の方へのクーポン',off:500,until:'2027-01-12',product:'text'},MATOME500:{name:'ご登録の方へのクーポン',off:500,until:null,product:'matome'}};
-  function couponNow(code){const c=code&&COUPONS[code];if(!c||c.product!==P)return null;if(!c.until)return c;const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);return today<=c.until?c:null;}
+  // product＝そのクーポンが効く商品。クーポンは、決めた時期（from〜until）だけ出す。until が無いクーポンは出さない（Kei 12/15）。
+  // 時期を決めたら：ここに from・until を入れる＋Stripe のコードを有効にして、同じ終わりの日を入れる。
+  const COUPONS={LINE500:{name:'ご登録の方へのクーポン',off:500,from:null,until:'2027-01-12',product:'text'},MATOME500:{name:'ご登録の方へのクーポン',off:500,from:null,until:null,product:'matome'}};
+  function couponNow(code){const c=code&&COUPONS[code];if(!c||c.product!==P||!c.until)return null;const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);return (!c.from||today>=c.from)&&today<=c.until?c:null;}
   // 預かる場所は商品ごと（やさしいテキストは今までの名前のまま）
   const CKEY=P===PRODUCT?COUPON_KEY:COUPON_KEY+'-'+P;
   let coupon=null;
@@ -160,7 +161,7 @@
         const box=txt('div','coupon-box','');
         box.appendChild(txt('b','',cp.name+'：さらに'+yen(cp.off)+'引き'));
         const base=P===PRODUCT?(S.data&&S.data.offers&&S.data.offers[PRODUCT]&&S.data.offers[PRODUCT].price):((S.data&&S.data.products||[]).filter(x=>x&&x.code===P)[0]||{}).price;
-        box.appendChild(txt('span','',(cp.until?dateShort(cp.until)+'まで。':'')+'お支払いの画面で引かれ'+(typeof base==='number'?'、'+yen(base-cp.off)+'になります。':'ます。')));
+        box.appendChild(txt('span','',dateShort(cp.until)+'まで。お支払いの画面で引かれ'+(typeof base==='number'?'、'+yen(base-cp.off)+'になります。':'ます。')));
         pc.appendChild(box);
       }
       const ul=txt('ul','notes','');v.price.lines.forEach(t=>ul.appendChild(txt('li','',t)));pc.appendChild(ul);
@@ -197,7 +198,7 @@
     const fail=()=>{S.busy=false;S.buyError=true;render();};
     getJson('/api/session').then(s=>{
       if(s.status===401||!s.json.userId){location.href=loginPath(location.hostname);return;}
-      return getJson('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Mimiobo-User':s.json.userId},body:JSON.stringify(coupon?{product:P,code:coupon}:{product:P})}).then(r=>{
+      return getJson('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Mimiobo-User':s.json.userId},body:JSON.stringify(couponNow(coupon)?{product:P,code:coupon}:{product:P})}).then(r=>{
         if(r.status===200&&r.json.url){location.href=r.json.url;return;}
         if(r.status===401){location.href=loginPath(location.hostname);return;}
         if(r.status===409){S.busy=false;S.boughtNow=true;render();return;}
