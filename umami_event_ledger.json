@@ -1392,6 +1392,48 @@
    "label": "購入のボタン",
    "dest": "kounyu.html",
    "group": "buy"
+  },
+  "kounyu_sample": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kounyu_to_price": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_web_marubatsu": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_web_manabu": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_next_bansou": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_map_text": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
+  },
+  "kyozai_map_youten": {
+   "stage": "教材を見る",
+   "label": "教材を見た（見本・教材一覧）",
+   "dest": "/mihon/ ・ /ep/N/text ・ kyozai",
+   "group": "material"
   }
  },
  "prefixes": {
