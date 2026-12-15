@@ -39,6 +39,8 @@ a{color:var(--ink);text-underline-offset:2px}
 .tbtn:active{background:var(--soft)}
 .tbtn:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .tbtn[hidden]{display:none}
+.btns.two{flex-direction:row}
+.btns.two .tbtn{flex:1 1 0;min-width:0;padding:0 8px;font-size:15px}
 .back{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--sky);background:#fff;color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}
 .back:active{background:var(--soft)}
 .back:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
@@ -57,9 +59,9 @@ a{color:var(--ink);text-underline-offset:2px}
 <section class="card">
 <h2>スマホで学べるページつき</h2>
 <p>同じ内容を、スマホの画面で読んで、解けます。第1回を試せます。</p>
-<div class="btns">
-<a class="tbtn" href="/mondai/1/marubatsu" data-umami-event="mihon_try_marubatsu">第1回の○×を解いてみる</a>
-<a class="tbtn" id="tryRead" href="/youten/1" data-umami-event="mihon_try_manabu" hidden>第1回を「学ぶ」で読む</a>
+<div class="btns two">
+<a class="tbtn" id="tryRead" href="/youten/1" data-umami-event="mihon_try_manabu" hidden>スマホで学ぶ</a>
+<a class="tbtn" href="/mondai/1/marubatsu?otameshi=1" data-umami-event="mihon_try_marubatsu">○×を5問解く</a>
 </div>
 </section>
 <section class="pages" aria-label="第1回のページ">

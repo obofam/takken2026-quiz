@@ -78,6 +78,15 @@ a{color:var(--ink);text-underline-offset:2px}
 </main>
 <script>
 (function(){
+  // おためし（?otameshi=1）：16問から5問だけ選んで出す（見本ページから来た方向け・Kei 12/15）
+  if(/[?&]otameshi=1(?:&|$)/.test(location.search)){
+    var all=[].slice.call(document.querySelectorAll('.qcard')),idx=all.map(function(_,i){return i;}),i,j,t;
+    for(i=idx.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=idx[i];idx[i]=idx[j];idx[j]=t;}
+    var keep={};idx.slice(0,5).forEach(function(k){keep[k]=1;});var n=0;
+    all.forEach(function(c,k){if(!keep[k]){c.parentNode.removeChild(c);return;}n++;var q=c.querySelector('.qno');if(q)q.textContent='問'+n;});
+    var tag=document.querySelector('.smp-tag');if(tag)tag.textContent='無料おためし';
+    var lead=document.querySelector('.smp-lead');if(lead)lead.textContent='5問だけ試せます。正しければ○、誤りなら×を選んでください。';
+  }
   var cards=[].slice.call(document.querySelectorAll('.qcard'));
   var score=document.getElementById('score');
   var done=0,right=0;
