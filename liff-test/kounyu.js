@@ -93,10 +93,13 @@
   // クーポン（?code=LINE500）。ログインで行き来しても消えないように、このブラウザに預かる。効くかどうかはサーバー（/api/checkout）が Stripe で確かめる。買えたら消す。
   const COUPON_KEY='takken2027-coupon';
   // 画面に出すクーポンの中身（引く額と最後の日・日本時間）。ここに無いコードや最後の日を過ぎたコードは、画面に何も出さない（効くかどうかはサーバーが決める）。
-  const COUPONS={LINE500:{name:'ご登録の方へのクーポン',off:500,until:'2027-01-12'}};
-  function couponNow(code){const c=code&&COUPONS[code];if(!c)return null;const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);return today<=c.until?c:null;}
+  // product＝そのクーポンが効く商品。until が無いクーポンは、終わりの日を決めていない（やめるときは Stripe でコードを止めて、ここからも消す）。
+  const COUPONS={LINE500:{name:'ご登録の方へのクーポン',off:500,until:'2027-01-12',product:'text'},MATOME500:{name:'ご登録の方へのクーポン',off:500,until:null,product:'matome'}};
+  function couponNow(code){const c=code&&COUPONS[code];if(!c||c.product!==P)return null;if(!c.until)return c;const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);return today<=c.until?c:null;}
+  // 預かる場所は商品ごと（やさしいテキストは今までの名前のまま）
+  const CKEY=P===PRODUCT?COUPON_KEY:COUPON_KEY+'-'+P;
   let coupon=null;
-  try{const c=qs.get('code');if(c&&/^[A-Za-z0-9]{3,20}$/.test(c))localStorage.setItem(COUPON_KEY,c.toUpperCase());coupon=localStorage.getItem(COUPON_KEY);}catch(_){}
+  try{const c=qs.get('code');if(c&&/^[A-Za-z0-9]{3,20}$/.test(c))localStorage.setItem(CKEY,c.toUpperCase());coupon=localStorage.getItem(CKEY);}catch(_){}
   const S={data:null,failed:false,loaded:false,checkout:qs.get('checkout'),verify:null,boughtNow:false,buyError:false,busy:false};
   if(S.checkout==='ok')S.verify='checking';
 
@@ -151,12 +154,12 @@
         row.appendChild(am);pc.appendChild(row);
       }else pc.appendChild(am);
       if(v.price.note)pc.appendChild(txt('p','price-note',v.price.note));
-      const cp=v.button&&P===PRODUCT?couponNow(coupon):null; // いまのクーポンは やさしいテキスト だけ
+      const cp=v.button?couponNow(coupon):null; // その商品に効くクーポンだけ出す
       if(cp){
         const box=txt('div','coupon-box','');
         box.appendChild(txt('b','',cp.name+'：さらに'+yen(cp.off)+'引き'));
-        const base=S.data&&S.data.offers&&S.data.offers[PRODUCT]&&S.data.offers[PRODUCT].price;
-        box.appendChild(txt('span','',dateShort(cp.until)+'まで。お支払いの画面で引かれ'+(typeof base==='number'?'、'+yen(base-cp.off)+'になります。':'ます。')));
+        const base=P===PRODUCT?(S.data&&S.data.offers&&S.data.offers[PRODUCT]&&S.data.offers[PRODUCT].price):((S.data&&S.data.products||[]).filter(x=>x&&x.code===P)[0]||{}).price;
+        box.appendChild(txt('span','',(cp.until?dateShort(cp.until)+'まで。':'')+'お支払いの画面で引かれ'+(typeof base==='number'?'、'+yen(base-cp.off)+'になります。':'ます。')));
         pc.appendChild(box);
       }
       const ul=txt('ul','notes','');v.price.lines.forEach(t=>ul.appendChild(txt('li','',t)));pc.appendChild(ul);
@@ -193,7 +196,7 @@
     const fail=()=>{S.busy=false;S.buyError=true;render();};
     getJson('/api/session').then(s=>{
       if(s.status===401||!s.json.userId){location.href=loginPath(location.hostname);return;}
-      return getJson('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Mimiobo-User':s.json.userId},body:JSON.stringify(coupon&&P===PRODUCT?{product:P,code:coupon}:{product:P})}).then(r=>{
+      return getJson('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Mimiobo-User':s.json.userId},body:JSON.stringify(coupon?{product:P,code:coupon}:{product:P})}).then(r=>{
         if(r.status===200&&r.json.url){location.href=r.json.url;return;}
         if(r.status===401){location.href=loginPath(location.hostname);return;}
         if(r.status===409){S.busy=false;S.boughtNow=true;render();return;}
@@ -205,7 +208,7 @@
   function verifyLoop(tries){
     if(isOwned()){
       S.verify='ok';
-      try{localStorage.removeItem(COUPON_KEY);}catch(_){}coupon=null;
+      try{localStorage.removeItem(CKEY);}catch(_){}coupon=null;
       try{const u=new URL(location.href);u.searchParams.delete('checkout');if(P===PRODUCT)u.searchParams.delete('product');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);}catch(_){}
       render();return;
     }

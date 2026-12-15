@@ -127,7 +127,9 @@ test('要点まとめと問題：ページの出し分け（data-for）と、値
   assert.ok(html.includes('html[data-product="matome"] [data-for="text"]')&&html.includes('html[data-product="text"] [data-for="matome"]'));
   assert.ok(html.includes('data-for="matome"')&&html.includes('/mihon/youten-1'));
   for(const n of ['3480','3980','3,480','3,980']){assert.ok(!html.includes(n),'html '+n);assert.ok(!js.includes(n),'js '+n);}
-  assert.ok(js.includes("const cp=v.button&&P===PRODUCT?couponNow(coupon):null;"),'クーポンは やさしいテキスト だけ');
-  assert.ok(js.includes("coupon&&P===PRODUCT?{product:P,code:coupon}:{product:P}"));
+  // クーポンは商品ごと：LINE500＝やさしいテキスト（1/12まで）、MATOME500＝要点まとめと問題（終わりの日なし）。預かる場所も商品ごと
+  assert.ok(js.includes("LINE500:{name:'ご登録の方へのクーポン',off:500,until:'2027-01-12',product:'text'}")&&js.includes("MATOME500:{name:'ご登録の方へのクーポン',off:500,until:null,product:'matome'}"));
+  assert.ok(js.includes("if(!c||c.product!==P)return null;")&&js.includes("const CKEY=P===PRODUCT?COUPON_KEY:COUPON_KEY+'-'+P;"));
+  assert.ok(js.includes("coupon?{product:P,code:coupon}:{product:P}"));
   assert.ok(js.includes("if(v.state!=='loading'||P!==PRODUCT)clear(pc);"),'要点まとめのページに、テキストの値段を出さない');
 });
