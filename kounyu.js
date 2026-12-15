@@ -26,15 +26,16 @@
   // 値段のカードの中身（行の並び）
   function priceLines(offer,validUntil,loggedIn){
     if(!offer||typeof offer.price!=='number')return null;
-    const out={early:false,was:'',off:'',amount:'',note:'',lines:[]};
+    const out={early:false,label:'',was:'',off:'',amount:'',note:'',lines:[]};
     if(offer.kind==='start'){
       out.early=true;out.amount=yen(offer.price);
       out.was=yen(offer.listPrice);out.off=yen(offer.listPrice-offer.price)+'OFF';
-      if(offer.basis==='open'&&offer.until)out.note=dateLong(offer.until)+'までは、どなたでもこの価格です。以降は、登録から7日間が対象です。';
+      out.label='スタート価格';
+      if(offer.basis==='open'&&offer.until){out.label=dateShort(offer.until)+'まで スタート価格';out.note='そのあとは、登録から7日間がこの価格です。';}
       else if(offer.basis==='touroku'&&offer.until)out.note='登録から7日間は、この価格でご購入いただけます。（'+dateShort(offer.until)+'まで）';
     }else{
       out.amount=yen(offer.price);
-      if(!loggedIn&&typeof offer.startPrice==='number')out.lines.push('登録から7日間は、早割 '+yen(offer.startPrice)+'でご購入いただけます。対象かどうかは、ログイン後に表示されます。');
+      if(!loggedIn&&typeof offer.startPrice==='number')out.lines.push('登録から7日間は、スタート価格 '+yen(offer.startPrice)+'でご購入いただけます。対象かどうかは、ログイン後に表示されます。');
     }
     if(validUntil)out.lines.push('利用期間は、'+dateLong(validUntil)+'（本試験日）までです。');
     out.lines.push('お支払いはクレジットカードです。決済はStripeの画面で行います。');
@@ -101,6 +102,7 @@
     // 値段・ボタン・購入ずみ
     $('cancel').hidden=!v.cancel;
     $('priceCard').hidden=v.owned;
+    const tp=$('toPrice');if(tp)tp.hidden=v.owned;
     $('trial').hidden=!v.trial||!v.price;
     const pc=$('price');
     // 読み込み中は、HTML に最初からある通常価格の表示をそのまま残す
@@ -114,20 +116,18 @@
       pc.hidden=false;
       const am=txt('p','price-amount',v.price.amount.replace(/円$/,''));am.appendChild(txt('span','','円（税込）'));
       if(v.price.early){
+        pc.appendChild(txt('span','price-label',v.price.label));
         const row=txt('div','price-row','');
-        row.appendChild(txt('p','price-was',v.price.was));
-        const off=txt('p','price-off','');off.appendChild(txt('small','','早割'));off.appendChild(document.createTextNode(v.price.off));row.appendChild(off);
-        row.appendChild(txt('i','price-arrow',''));
+        const was=txt('span','was','通常 ');was.appendChild(txt('s','',v.price.was));row.appendChild(was);
         row.appendChild(am);pc.appendChild(row);
       }else pc.appendChild(am);
       if(v.price.note)pc.appendChild(txt('p','price-note',v.price.note));
       const cp=v.button?couponNow(coupon):null;
       if(cp){
         const box=txt('div','coupon-box','');
-        box.style.cssText='border:1.5px solid #C8372D;background:#FFF6F5;border-radius:10px;padding:10px 12px;margin:0 0 14px;text-align:center';
-        const h=txt('p','',cp.name+'：さらに'+yen(cp.off)+'引き');h.style.cssText='margin:0;font-weight:900;color:#C8372D';box.appendChild(h);
+        box.appendChild(txt('b','',cp.name+'：さらに'+yen(cp.off)+'引き'));
         const base=S.data&&S.data.offers&&S.data.offers[PRODUCT]&&S.data.offers[PRODUCT].price;
-        const d=txt('p','',dateShort(cp.until)+'まで。お支払いの画面で引かれ'+(typeof base==='number'?'、'+yen(base-cp.off)+'になります。':'ます。'));d.style.cssText='margin:2px 0 0;font-size:13px;color:#C8372D';box.appendChild(d);
+        box.appendChild(txt('span','',dateShort(cp.until)+'まで。お支払いの画面で引かれ'+(typeof base==='number'?'、'+yen(base-cp.off)+'になります。':'ます。')));
         pc.appendChild(box);
       }
       const ul=txt('ul','notes','');v.price.lines.forEach(t=>ul.appendChild(txt('li','',t)));pc.appendChild(ul);
