@@ -70,7 +70,7 @@
   // クーポン（?code=LINE500）。ログインで行き来しても消えないように、このブラウザに預かる。効くかどうかはサーバー（/api/checkout）が Stripe で確かめる。買えたら消す。
   const COUPON_KEY='takken2027-coupon';
   // 画面に出すクーポンの中身（引く額と最後の日・日本時間）。ここに無いコードや最後の日を過ぎたコードは、画面に何も出さない（効くかどうかはサーバーが決める）。
-  const COUPONS={LINE500:{name:'LINE友だちクーポン',off:500,until:'2027-01-12'}};
+  const COUPONS={LINE500:{name:'ご登録の方へのクーポン',off:500,until:'2027-01-12'}};
   function couponNow(code){const c=code&&COUPONS[code];if(!c)return null;const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);return today<=c.until?c:null;}
   let coupon=null;
   try{const c=qs.get('code');if(c&&/^[A-Za-z0-9]{3,20}$/.test(c))localStorage.setItem(COUPON_KEY,c.toUpperCase());coupon=localStorage.getItem(COUPON_KEY);}catch(_){}
